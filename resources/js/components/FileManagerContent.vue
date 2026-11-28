@@ -147,6 +147,7 @@
                 :locale="editLocale"
                 @loaded="onEditedFileLoaded"
                 @saved="onEditedFileSaved"
+                @submit="saveAndClose()"
             ></file-edit-form>
         </div>
         <div v-show="!editedFile" class="filemanager-body">

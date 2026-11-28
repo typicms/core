@@ -7,7 +7,15 @@
         <div v-else>
             <div v-if="isFolder" class="mb-5">
                 <label :for="formId + '-name'" class="form-label">{{ t('Name') }}</label>
-                <input :id="formId + '-name'" v-model="form.name" :class="{ 'is-invalid': error('name') }" class="form-control" type="text" autocomplete="off" @keydown.enter.prevent="save()" />
+                <input
+                    :id="formId + '-name'"
+                    v-model="form.name"
+                    :class="{ 'is-invalid': error('name') }"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    @keydown.enter.prevent="emit('submit')"
+                />
                 <div v-if="error('name')" class="invalid-feedback">{{ error('name') }}</div>
             </div>
 
@@ -34,7 +42,7 @@
                                 :class="{ 'is-invalid': error(field.name + '.' + locale.short) }"
                                 class="form-control"
                                 type="text"
-                                @keydown.enter.prevent="save()"
+                                @keydown.enter.prevent="emit('submit')"
                             />
                             <div v-if="error(field.name + '.' + locale.short)" class="invalid-feedback">{{ error(field.name + '.' + locale.short) }}</div>
                         </div>
@@ -49,7 +57,7 @@
                             class="form-control"
                             type="text"
                             autocomplete="off"
-                            @keydown.enter.prevent="save()"
+                            @keydown.enter.prevent="emit('submit')"
                         />
                         <div v-if="error('name')" class="invalid-feedback">{{ error('name') }}</div>
                     </div>
@@ -147,7 +155,7 @@ const props = defineProps({
     },
 });
 
-const emit = defineEmits(['loaded', 'saved']);
+const emit = defineEmits(['loaded', 'saved', 'submit']);
 
 const translatableFields = computed(() => {
     const fields = [
