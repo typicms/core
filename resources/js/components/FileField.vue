@@ -22,6 +22,7 @@
                         <folder-icon v-if="file.type === 'f'" size="72" stroke-width="1.25" />
                     </div>
                     <div class="filemanager-item-name">{{ file.name }}</div>
+                    <button class="filemanager-item-edit-button btn-outline theme-primary btn-xs rounded-pill" type="button" @click="editFile">{{ t('Edit') }}</button>
                     <button class="filemanager-item-removable-button btn-close" type="button" :aria-label="t('Remove')" @click="remove"></button>
                 </div>
             </div>
@@ -90,6 +91,16 @@ watch(
     },
     { immediate: true },
 );
+
+emitter.on('fileUpdated', (updatedFile) => {
+    if (file.value?.id === updatedFile.id) {
+        file.value = { ...file.value, ...updatedFile, ...updatedFile.translations };
+    }
+});
+
+function editFile() {
+    emitter.emit('editFile', file.value);
+}
 
 function remove() {
     file.value = null;

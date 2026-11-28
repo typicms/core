@@ -126,6 +126,7 @@
                             <folder-icon v-if="modelValue.type === 'f'" size="72" stroke-width="1.25" />
                         </div>
                         <div class="filemanager-item-name">{{ modelValue.name }}</div>
+                        <button class="filemanager-item-edit-button btn-outline theme-primary btn-xs rounded-pill" type="button" @click="editFile">{{ t('Edit') }}</button>
                         <button class="filemanager-item-removable-button btn-close" type="button" :aria-label="t('Remove')" @click="remove"></button>
                     </div>
                 </div>
@@ -142,7 +143,7 @@
 
 <script setup>
 import { CirclePlusIcon, FileIcon, FileMusicIcon, FileVideo2Icon, FolderIcon } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
@@ -214,6 +215,22 @@ emitter.on('fileAdded', (file) => {
     }
     choosingFile.value = false;
 });
+
+function onFileUpdated(updatedFile) {
+    if (props.modelValue?.id === updatedFile.id) {
+        emit('update:modelValue', { ...props.modelValue, ...updatedFile, ...updatedFile.translations });
+    }
+}
+
+emitter.on('fileUpdated', onFileUpdated);
+
+onBeforeUnmount(() => {
+    emitter.off('fileUpdated', onFileUpdated);
+});
+
+function editFile() {
+    emitter.emit('editFile', props.modelValue);
+}
 
 function remove() {
     emit('update:modelValue', null);

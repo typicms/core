@@ -154,6 +154,20 @@
                 }
             }
 
+            &-edit-button {
+                flex-shrink: 0;
+                margin-inline-start: auto;
+                pointer-events: auto;
+
+                & + .filemanager-item-removable-button {
+                    margin-inline-start: var(--spacer-2);
+                }
+            }
+
+            &-removable:not(:hover) &-edit-button:not(:focus-visible) {
+                opacity: 0;
+            }
+
             &-wrapper {
                 display: flex;
                 flex-direction: column;

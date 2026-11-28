@@ -27,6 +27,7 @@
                             <folder-icon v-if="element.type === 'f'" size="72" stroke-width="1.25" />
                         </div>
                         <div class="filemanager-item-name">{{ element.name }}</div>
+                        <button class="filemanager-item-edit-button btn-outline theme-primary btn-xs rounded-pill" type="button" @click="editFile(element)">{{ t('Edit') }}</button>
                         <button class="filemanager-item-removable-button btn-close" type="button" :aria-label="t('Remove')" @click="remove(element)"></button>
                     </div>
                 </div>
@@ -69,6 +70,14 @@ emitter.on('filesAdded', (addedFiles) => {
 });
 
 const fileIds = computed(() => files.value.map((file) => file.id));
+
+emitter.on('fileUpdated', (updatedFile) => {
+    files.value = files.value.map((file) => (file.id === updatedFile.id ? { ...file, ...updatedFile, ...updatedFile.translations } : file));
+});
+
+function editFile(file) {
+    emitter.emit('editFile', file);
+}
 
 function openFilePicker() {
     emitter.emit('openFilePicker', { multiple: true });

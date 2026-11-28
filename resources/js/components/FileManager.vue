@@ -1,7 +1,14 @@
 <template>
     <div id="filemanager">
         <dialog v-if="modal" id="filemanager-modal" class="filemanager-dialog dialog dialog-xl" aria-labelledby="filemanagerLabel">
-            <file-manager-content :single="options.single" :type="options.type" :select-single-file="options.selectSingleFile" :multiple="options.multiple" :modal="modal"></file-manager-content>
+            <file-manager-content
+                :single="options.single"
+                :type="options.type"
+                :select-single-file="options.selectSingleFile"
+                :multiple="options.multiple"
+                :file-to-edit="options.fileToEdit"
+                :modal="modal"
+            ></file-manager-content>
         </dialog>
         <div v-else>
             <file-manager-content :single="options.single" :type="options.type" :select-single-file="options.selectSingleFile" :multiple="options.multiple"></file-manager-content>
@@ -55,6 +62,11 @@ watch(
 
 emitter.on('openFilePicker', (opts) => {
     options.value = opts;
+    show.value = true;
+});
+
+emitter.on('editFile', (file) => {
+    options.value = { fileToEdit: { ...file } };
     show.value = true;
 });
 

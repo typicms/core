@@ -3,7 +3,7 @@
         <div class="filemanager-header filemanager-header-bordered">
             <div class="filemanager-header-top">
                 <div v-if="editedFile">
-                    <button type="button" class="btn-link btn-back" @click="closeEditForm()">
+                    <button v-if="!editingOnly" type="button" class="btn-link btn-back" @click="closeEditForm()">
                         <arrow-left-icon size="15" stroke-width="1.75" />
                         <span class="btn-back-label">
                             {{ path.length > 0 ? path[path.length - 1].name : t('Files') }}
@@ -140,7 +140,14 @@
         </div>
 
         <div v-if="editedFile" class="filemanager-body">
-            <file-edit-form ref="editFormRef" :key="editedFile.id" :file-id="editedFile.id" :locale="editLocale" @loaded="onEditedFileLoaded" @saved="onEditedFileSaved"></file-edit-form>
+            <file-edit-form
+                ref="editFormRef"
+                :key="editedFile.id"
+                :file-id="editedFile.id"
+                :locale="editLocale"
+                @loaded="onEditedFileLoaded"
+                @saved="onEditedFileSaved"
+            ></file-edit-form>
         </div>
         <div v-show="!editedFile" class="filemanager-body">
             <UppyUploader ref="uppyUploaderRef" :folder-id="folder.id" @complete="fetchData"></UppyUploader>
@@ -208,7 +215,7 @@ import {
     LayoutListIcon,
     SearchIcon,
 } from '@lucide/vue';
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import fetcher from '../admin/fetcher';
@@ -240,6 +247,10 @@ const props = defineProps({
         type: String,
         default: '',
     },
+    fileToEdit: {
+        type: Object,
+        default: null,
+    },
 });
 const loadingTimeout = ref(null);
 const fetchTimeout = ref(null);
@@ -251,6 +262,7 @@ const searchString = ref(null);
 const root = useTemplateRef('root');
 const editFormRef = ref(null);
 const editedFile = ref(null);
+const editingOnly = ref(false);
 const locales = window.TypiCMS.locales ?? [];
 const editLocale = ref(window.TypiCMS.content_locale || 'all');
 const editLocaleLabel = computed(() => locales.find((locale) => locale.short === editLocale.value)?.long ?? t('All languages'));
@@ -667,11 +679,29 @@ async function deleteSelected() {
     await fetchData();
 }
 
+/*
+ * A file field’s edit button opens the filemanager on the edit view only:
+ * leaving the edit view closes the dialog instead of showing the folder.
+ */
+watch(
+    () => props.fileToEdit,
+    (file) => {
+        editedFile.value = file ?? null;
+        editingOnly.value = Boolean(file);
+    },
+    { immediate: true },
+);
+
 function editFile(item) {
     editedFile.value = item;
 }
 
 function closeEditForm() {
+    if (editingOnly.value) {
+        closeModal();
+        return;
+    }
+
     editedFile.value = null;
 }
 
@@ -687,6 +717,7 @@ function onEditedFileLoaded(file) {
 
 function onEditedFileSaved(file) {
     editedFile.value = file;
+    emitter.emit('fileUpdated', file);
 
     const index = data.value.models.findIndex((item) => item.id === file.id);
     if (index === -1) {
@@ -703,7 +734,8 @@ function onEditedFileSaved(file) {
 
 function onDialogHidden(event) {
     if (event.target === root.value?.closest('dialog')) {
-        closeEditForm();
+        editedFile.value = null;
+        editingOnly.value = false;
     }
 }
 
@@ -714,7 +746,7 @@ function onDialogHidden(event) {
 function onCancel(event) {
     const dialog = root.value?.closest('dialog');
 
-    if (!editedFile.value || !dialog || event.target !== dialog) {
+    if (!editedFile.value || editingOnly.value || !dialog || event.target !== dialog) {
         return;
     }
 
