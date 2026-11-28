@@ -29,7 +29,7 @@
                         data-bs-placement="bottom-end"
                         aria-expanded="false"
                     >
-                        <span class="icon-circle-user-round me-1"></span>
+                        <span class="icon-circle-user-round"></span>
                         <span class="d-none lg:d-inline">{{ auth()->user()->first_name . ' ' . auth()->user()->last_name }}</span>
                     </button>
                     <ul class="menu">
@@ -52,7 +52,7 @@
                 @can('read settings')
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('admin::index-settings') }}">
-                            <span class="icon-settings me-1"></span>
+                            <span class="icon-settings"></span>
                             <span class="d-none lg:d-inline">{{ __('Settings') }}</span>
                         </a>
                     </li>

@@ -88,12 +88,12 @@
                             @change="toggleStatus(node)"
                         />
                     </div>
-                    <house-icon v-if="node.data.is_home" class="fg-secondary" size="16" />
-                    <lock-icon v-if="node.data.private" class="fg-secondary" size="16" />
+                    <house-icon v-if="node.data.is_home" class="fg-secondary me-1" size="16" />
+                    <lock-icon v-if="node.data.private" class="fg-secondary me-1" size="16" />
                     <div class="title">{{ translatable ? node.data.title_translated : node.data.title }}</div>
-                    <corner-right-down-icon v-if="node.data.redirect" class="fg-secondary" size="16" />
+                    <corner-right-down-icon v-if="node.data.redirect" class="fg-secondary mt-2" size="16" />
 
-                    <a v-if="node.data.module" :href="'/admin/' + node.data.module" class="badge theme-warning">
+                    <a v-if="node.data.module" :href="'/admin/' + node.data.module" class="btn btn-xs btn-solid theme-warning rounded-pill fw-semibold pt-0 pb-0">
                         {{ t(node.data.module.charAt(0).toUpperCase() + node.data.module.slice(1)) }}
                     </a>
                 </template>

@@ -13,6 +13,6 @@
 @endphp
 
 <a class="nav-link" href="{{ $url }}">
-    <span class="icon-eye me-1"></span>
+    <span class="icon-eye"></span>
     <span class="d-none lg:d-inline">{{ __('View website') }}</span>
 </a>

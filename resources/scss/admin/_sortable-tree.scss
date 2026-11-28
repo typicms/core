@@ -50,6 +50,7 @@
 
     .sl-vue-tree-next-toggle {
         position: absolute;
+        display: flex;
         margin-left: -1.5rem;
     }
 
@@ -84,13 +85,11 @@
             margin: 0 2px;
         }
         .title {
+            margin-right: .5rem;
             cursor: move;
-            padding: 0 2px;
-            border: 1px solid transparent;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            border-radius: 3px;
         }
     }
 }
