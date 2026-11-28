@@ -6,10 +6,11 @@
         position: fixed;
         &-header {
             @include bordered-card-edge(top);
-            background-color: var(--card-cap-bg);
+            background-color: var(--bg-1);
         }
         &-footer {
             @include bordered-card-edge(bottom);
+            background-color: var(--bg-1);
         }
     }
 }

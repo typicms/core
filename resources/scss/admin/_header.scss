@@ -4,7 +4,8 @@
 
 @layer custom {
     .header {
-        @extend .card-header;
+        padding: var(--spacer);
+        background-color: var(--bg-1);
         @include media-breakpoint-down(lg) {
             border-radius: 0 !important;
         }

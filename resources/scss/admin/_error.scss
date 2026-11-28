@@ -9,7 +9,8 @@
             margin: 1.5rem;
         }
         &-header {
-            @extend .card-header;
+            padding: var(--spacer);
+            background-color: var(--bg-1);
             &-bordered {
                 @include bordered-card-edge(top);
             }
