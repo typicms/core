@@ -139,32 +139,23 @@
                 }
             }
 
-            &-removable {
+            &-with-actions {
                 display: inline-block;
                 position: relative;
-
-                &-button {
-                    flex-shrink: 0;
-                    margin-inline-start: auto;
-                    pointer-events: auto;
-                }
-
-                &:not(:hover) &-button:not(:focus-visible) {
-                    opacity: 0;
-                }
             }
 
-            &-edit-button {
+            &-actions {
                 flex-shrink: 0;
                 margin-inline-start: auto;
                 pointer-events: auto;
 
-                & + .filemanager-item-removable-button {
-                    margin-inline-start: var(--spacer-2);
+                &-button {
+                    --btn-min-height: 0;
+                    padding: var(--spacer-1);
                 }
             }
 
-            &-removable:not(:hover) &-edit-button:not(:focus-visible) {
+            &-with-actions:not(:hover) &-actions-button:not(:focus-visible, [aria-expanded='true']) {
                 opacity: 0;
             }
 

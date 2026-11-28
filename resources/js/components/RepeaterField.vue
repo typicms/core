@@ -114,7 +114,7 @@
             <input v-if="modelValue !== null" :name="fieldNameComplete + '[name]'" :value="modelValue.name" type="hidden" />
             <input v-if="modelValue !== null" :name="fieldNameComplete + '[thumb_sm]'" :value="modelValue.thumb_sm" type="hidden" />
             <div :data-language="locale">
-                <div v-if="modelValue !== null" class="filemanager-item filemanager-item-with-name filemanager-item-horizontal filemanager-item-removable">
+                <div v-if="modelValue !== null" class="filemanager-item filemanager-item-with-name filemanager-item-horizontal filemanager-item-with-actions">
                     <div class="filemanager-item-wrapper">
                         <div v-if="modelValue.type === 'i'" class="filemanager-item-icon">
                             <img class="filemanager-item-image" :alt="modelValue.alt" :src="modelValue.thumb_sm" />
@@ -126,8 +126,24 @@
                             <folder-icon v-if="modelValue.type === 'f'" size="72" stroke-width="1.25" />
                         </div>
                         <div class="filemanager-item-name">{{ modelValue.name }}</div>
-                        <button class="filemanager-item-edit-button btn-outline theme-primary btn-xs rounded-pill" type="button" @click="editFile">{{ t('Edit') }}</button>
-                        <button class="filemanager-item-removable-button btn-close" type="button" :aria-label="t('Remove')" @click="remove"></button>
+                        <div class="filemanager-item-actions">
+                            <button
+                                class="filemanager-item-actions-button menu-toggle-no-caret btn-text theme-secondary btn-sm"
+                                type="button"
+                                data-bs-toggle="menu"
+                                data-bs-strategy="fixed"
+                                data-bs-placement="bottom-end"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                :aria-label="t('Action')"
+                            >
+                                <ellipsis-icon size="18" />
+                            </button>
+                            <div class="menu">
+                                <button class="menu-item" type="button" @click="editFile">{{ t('Edit') }}</button>
+                                <button class="menu-item" type="button" @click="remove">{{ t('Remove') }}</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div v-if="modelValue === null">
@@ -142,7 +158,7 @@
 </template>
 
 <script setup>
-import { CirclePlusIcon, FileIcon, FileMusicIcon, FileVideo2Icon, FolderIcon } from '@lucide/vue';
+import { CirclePlusIcon, EllipsisIcon, FileIcon, FileMusicIcon, FileVideo2Icon, FolderIcon } from '@lucide/vue';
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 

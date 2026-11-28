@@ -93,7 +93,7 @@
                     <div class="title">{{ translatable ? node.data.title_translated : node.data.title }}</div>
                     <corner-right-down-icon v-if="node.data.redirect" class="fg-secondary mt-2" size="16" />
 
-                    <a v-if="node.data.module" :href="'/admin/' + node.data.module" class="btn btn-xs btn-solid theme-warning rounded-pill fw-semibold pt-0 pb-0">
+                    <a v-if="node.data.module" :href="'/admin/' + node.data.module" class="btn-xs btn-solid theme-warning rounded-pill fw-semibold pt-0 pb-0">
                         {{ t(node.data.module.charAt(0).toUpperCase() + node.data.module.slice(1)) }}
                     </a>
                 </template>
