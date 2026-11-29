@@ -485,7 +485,14 @@
         </div>
         <textarea v-if="editor" :name="name" class="d-none" :value="editor.getHTML()"></textarea>
         <tiptap-link-dialog :id="'link-dialog-' + id" v-model:link="link" v-model:show="linkDialogOpened" @save="setLink"></tiptap-link-dialog>
-        <tiptap-image-dialog :id="'image-dialog-' + id" v-model:image="image" v-model:captioned="imageCaptioned" v-model:show="imageDialogOpened" @save="setImage"></tiptap-image-dialog>
+        <tiptap-image-dialog
+            :id="'image-dialog-' + id"
+            :locale="locale"
+            v-model:image="image"
+            v-model:captioned="imageCaptioned"
+            v-model:show="imageDialogOpened"
+            @save="setImage"
+        ></tiptap-image-dialog>
         <tiptap-iframe-dialog :id="'youtube-dialog-' + id" v-model:video="youtube" v-model:show="youtubeDialogOpened" :title="t('YouTube Video')" @save="addYoutube"></tiptap-iframe-dialog>
         <tiptap-iframe-dialog :id="'iframe-dialog-' + id" v-model:video="iframe" v-model:show="iframeDialogOpened" :title="t('Media embed')" @save="addIframe"></tiptap-iframe-dialog>
         <tiptap-source-code-dialog :id="'source-code-dialog-' + id" v-model:html="sourceCodeHtml" v-model:show="sourceCodeDialogOpened" @save="setSourceCode"></tiptap-source-code-dialog>

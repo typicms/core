@@ -139,6 +139,10 @@ const props = defineProps({
     id: {
         type: String,
     },
+    locale: {
+        type: String,
+        default: 'en',
+    },
 });
 
 const emit = defineEmits(['save']);
