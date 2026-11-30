@@ -27,10 +27,12 @@ trait Historable
                     $newTranslations = [];
                     $oldTranslations = [];
                     foreach ($values as $locale => $newItem) {
-                        if (isset($originalValues[$locale]) && $newItem !== $originalValues[$locale]) {
-                            $newTranslations[$locale] = $newItem;
-                            $oldTranslations[$locale] = $originalValues[$locale];
+                        if (! isset($originalValues[$locale]) || $newItem === $originalValues[$locale]) {
+                            continue;
                         }
+
+                        $newTranslations[$locale] = $newItem;
+                        $oldTranslations[$locale] = $originalValues[$locale];
                     }
 
                     if ($newTranslations !== []) {

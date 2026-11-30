@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Support\Str;
 use Spatie\LaravelPasskeys\Models\Passkey;
 use Symfony\Component\Uid\Uuid;
@@ -10,12 +12,10 @@ use Webauthn\TrustPath\EmptyTrustPath;
 
 function createTestUser(array $attributes = []): User
 {
-    return User::query()->create(array_merge([
-        'first_name' => 'Test',
+    return User::query()->create(['first_name' => 'Test',
         'last_name' => 'User',
         'email' => Str::random(10).'@example.com',
-        'activated' => true,
-    ], $attributes));
+        'activated' => true, ...$attributes]);
 }
 
 function createPasskeyForUser(User $user): Passkey

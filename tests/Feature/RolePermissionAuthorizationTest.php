@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Spatie\Permission\Models\Permission;
 use TypiCMS\Modules\Core\Models\Role;
 use TypiCMS\Modules\Core\Models\User;
@@ -8,7 +10,7 @@ use TypiCMS\Modules\Core\Support\Permissions;
 function roleManager(array $permissions = []): User
 {
     $user = User::factory()->create(['superuser' => false]);
-    $user->givePermissionTo(array_merge(['update roles', 'create roles', 'read roles'], $permissions));
+    $user->givePermissionTo(['update roles', 'create roles', 'read roles', ...$permissions]);
 
     return $user;
 }

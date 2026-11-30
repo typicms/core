@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Http\Request;
 use TypiCMS\Modules\Core\Http\Middleware\RewriteModuleUri;
 use TypiCMS\Modules\Core\Models\Page;

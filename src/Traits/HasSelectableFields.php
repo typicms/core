@@ -59,7 +59,7 @@ trait HasSelectableFields
                 $collation = is_string($configuredCollation) && $configuredCollation !== ''
                     ? $configuredCollation
                     : 'utf8mb4_unicode_ci';
-                $collation = $driver !== 'mariadb' ? " COLLATE {$collation}" : '';
+                $collation = $driver === 'mariadb' ? '' : " COLLATE {$collation}";
                 $sql = "CASE WHEN JSON_UNQUOTE(JSON_EXTRACT(`{$field}`, ?)) = 'null' THEN NULL ELSE JSON_UNQUOTE(JSON_EXTRACT(`{$field}`, ?)) END{$collation} AS `{$field}_translated`";
                 $bindings = ["$.{$locale}", "$.{$locale}"];
             }

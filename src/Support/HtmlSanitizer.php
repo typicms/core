@@ -128,7 +128,7 @@ class HtmlSanitizer
 
     public function sanitizeNode(DOMNode $node): void
     {
-        foreach (iterator_to_array($node->childNodes) as $child) {
+        foreach ([...$node->childNodes] as $child) {
             $this->sanitizeChild($child);
         }
     }
@@ -187,9 +187,9 @@ class HtmlSanitizer
 
     private function cleanAttributes(DOMElement $element, string $tag): void
     {
-        $allowed = array_merge(self::GLOBAL_ATTRIBUTES, self::ALLOWED_ELEMENTS[$tag]);
+        $allowed = [...self::GLOBAL_ATTRIBUTES, ...self::ALLOWED_ELEMENTS[$tag]];
 
-        foreach (iterator_to_array($element->attributes) as $attribute) {
+        foreach ([...$element->attributes ?? []] as $attribute) {
             $name = strtolower($attribute->nodeName);
 
             if (str_starts_with($name, 'on')) {

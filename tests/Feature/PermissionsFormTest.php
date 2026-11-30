@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use TypiCMS\Modules\Core\Models\User;
 use TypiCMS\Modules\Core\Support\Permissions;
 

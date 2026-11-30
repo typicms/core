@@ -104,7 +104,7 @@ class Permissions
 
         foreach (self::modules() as $module => $permissions) {
             $label = (string) __(ucfirst($module));
-            $grouped[$label] = array_merge($grouped[$label] ?? [], $permissions);
+            $grouped[$label] = [...$grouped[$label] ?? [], ...$permissions];
         }
 
         ksort($grouped, SORT_LOCALE_STRING);

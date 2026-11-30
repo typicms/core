@@ -43,7 +43,7 @@ class FilterOr implements Filter
                     $collation = is_string($configuredCollation) && $configuredCollation !== ''
                         ? $configuredCollation
                         : 'utf8mb4_unicode_ci';
-                    $collation = $driver !== 'mariadb' ? " COLLATE {$collation}" : '';
+                    $collation = $driver === 'mariadb' ? '' : " COLLATE {$collation}";
                     $sql = "JSON_UNQUOTE(JSON_EXTRACT(`{$column}`, ?)) LIKE ?{$collation}";
                     $bindings = ["$.{$locale}", "%{$searchTerm}%"];
                 }

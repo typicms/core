@@ -63,7 +63,7 @@ final class PagesApiController extends BaseApiController
 
         $models = $models
             ->map(function (Model $page) use ($userPreferences, $hasSearchFilter): Model {
-                /** @var Page $page */
+                /* @var Page $page */
                 $page->data = $page->toArray();
                 $page->isLeaf = $page->module !== null;
 

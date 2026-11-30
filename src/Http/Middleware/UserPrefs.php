@@ -12,13 +12,12 @@ class UserPrefs
 {
     /**
      * Handle an incoming request.
-     *
-     * @return mixed
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): mixed
     {
         // set current user preferences to Config
-        if ($user = $request->user()) {
+        $user = $request->user();
+        if ($user) {
             Config::set('typicms.user', $user->preferences);
         }
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Spatie\ResponseCache\Facades\ResponseCache;
 use TypiCMS\Modules\Core\Models\Page;
 
@@ -91,6 +93,6 @@ test('sitemap returns XML even when markdown is requested', function (): void {
 
     $response->assertOk();
 
-    expect($response->headers->get('Content-Type'))->toContain('xml');
-    expect($response->headers->get('Content-Type'))->not->toContain('text/markdown');
+    expect($response->headers->get('Content-Type'))->toContain('xml')
+        ->and($response->headers->get('Content-Type'))->not->toContain('text/markdown');
 });

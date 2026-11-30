@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use TypiCMS\Modules\Core\Models\Setting;
 use TypiCMS\Modules\Core\Support\Permissions;
 
@@ -15,7 +17,7 @@ describe('a setting', function (): void {
         $names = Permissions::names();
 
         Setting::query()->create(['group_name' => 'modules', 'key_name' => 'cats', 'value' => 'read cats']);
-        config(['typicms' => array_merge(new Setting()->allToArray(), config('typicms', []))]);
+        config(['typicms' => [...new Setting()->allToArray(), ...config('typicms', [])]]);
 
         expect(Permissions::names())->toBe($names)
             ->and(Permissions::has('read cats'))->toBeFalse();
@@ -25,7 +27,7 @@ describe('a setting', function (): void {
         $names = Permissions::names();
 
         Setting::query()->create(['group_name' => 'permissions', 'key_name' => 'globals', 'value' => 'all']);
-        config(['typicms' => array_merge(new Setting()->allToArray(), config('typicms', []))]);
+        config(['typicms' => [...new Setting()->allToArray(), ...config('typicms', [])]]);
 
         expect(Permissions::names())->toBe($names)
             ->and(Permissions::has('all'))->toBeFalse();
@@ -33,7 +35,7 @@ describe('a setting', function (): void {
 
     test('does not empty the canonical list', function (): void {
         Setting::query()->create(['group_name' => 'config', 'key_name' => 'modules', 'value' => '']);
-        config(['typicms' => array_merge(new Setting()->allToArray(), config('typicms', []))]);
+        config(['typicms' => [...new Setting()->allToArray(), ...config('typicms', [])]]);
 
         expect(Permissions::names())->toHaveCount(97);
     });

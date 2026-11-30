@@ -49,7 +49,7 @@ class SlugObserver
         if ($model->getAttribute('slug') === null) {
             $title = $model->getAttribute('title');
             $generatedSlug = Str::slug(is_string($title) ? $title : '');
-            $model->setAttribute('slug', $generatedSlug !== '' ? $generatedSlug : null);
+            $model->setAttribute('slug', $generatedSlug === '' ? null : $generatedSlug);
         }
 
         $baseSlug = $model->getAttribute('slug');

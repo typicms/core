@@ -16,7 +16,7 @@ class TranslationsServiceProvider extends LaravelTranslationServiceProvider
      * Register the translation line loader.
      */
     #[Override]
-    protected function registerLoader()
+    protected function registerLoader(): void
     {
         $this->app->singleton(
             'translation.loader',

@@ -149,11 +149,10 @@ class File extends Model
     /** @return Attribute<string, null> */
     protected function storageUrl(): Attribute
     {
-        $url = '';
-
         try {
             $url = Storage::url($this->path ?? '');
         } catch (Exception) {
+            $url = '';
         }
 
         return Attribute::make(get: fn () => $url);

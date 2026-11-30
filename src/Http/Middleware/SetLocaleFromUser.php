@@ -11,10 +11,8 @@ class SetLocaleFromUser
 {
     /**
      * Handle an incoming request.
-     *
-     * @return mixed
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): mixed
     {
         $userLocale = auth()->user()?->locale;
         if (in_array($userLocale, adminLocales(), true)) {

@@ -1,16 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 use TypiCMS\Modules\Core\Support\Permissions;
 
 describe('canonical permission list', function (): void {
     test('is the global permissions plus the module ones and nothing else', function (): void {
-        $expected = array_merge(
-            array_keys(Permissions::alwaysGranted()),
-            array_keys(Permissions::globals()),
-        );
+        $expected = [
+            ...array_keys(Permissions::alwaysGranted()),
+            ...array_keys(Permissions::globals()),
+        ];
 
         foreach (config('typicms.modules') as $data) {
-            $expected = array_merge($expected, array_keys($data['permissions'] ?? []));
+            $expected = [...$expected, ...array_keys($data['permissions'] ?? [])];
         }
 
         expect(Permissions::names())->toEqualCanonicalizing(array_unique($expected));
@@ -19,7 +21,7 @@ describe('canonical permission list', function (): void {
     test('holds no duplicate', function (): void {
         $names = Permissions::names();
 
-        expect(array_unique($names))->toHaveCount(count($names));
+        expect(array_unique($names))->toHaveSameSize($names);
     });
 
     test('holds only strings', function (): void {

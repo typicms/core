@@ -25,7 +25,7 @@ describe('non-superuser with only “create files” permission', function (): v
     test('cannot store a payload under an executable .html extension', function (): void {
         $this->actingAs($this->contributor)
             ->postJson('api/files', ['name' => payloadNamed('poc.html')])
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors('name');
 
         Storage::disk('public')->assertMissing('files/poc.html');
@@ -36,7 +36,7 @@ describe('non-superuser with only “create files” permission', function (): v
 
         $this->actingAs($this->contributor)
             ->postJson('api/files', ['name' => payloadNamed('evil.html', $svg)])
-            ->assertStatus(422);
+            ->assertUnprocessable();
 
         Storage::disk('public')->assertMissing('files/evil.html');
     });

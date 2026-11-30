@@ -11,10 +11,8 @@ class SetContentLocale
 {
     /**
      * Handle an incoming request.
-     *
-     * @return mixed
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): mixed
     {
         // Store requested locale in session.
         $localeFromRequest = (string) $request->string('locale');

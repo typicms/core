@@ -140,10 +140,10 @@ class Page extends Model
         $uri = $this->translate('uri', $locale);
         $uri = is_string($uri) ? $uri : '';
         if (mainLocale() !== $locale || config('typicms.main_locale_in_url')) {
-            $uri = $uri !== '' ? "{$locale}/{$uri}" : $locale;
+            $uri = $uri === '' ? $locale : "{$locale}/{$uri}";
         }
 
-        return $uri !== '' ? $uri : '/';
+        return $uri === '' ? '/' : $uri;
     }
 
     public function url(?string $locale = null): string
@@ -166,7 +166,7 @@ class Page extends Model
         return (bool) $this->private;
     }
 
-    /** @param Builder<Model> $query */
+    /** @param Builder<static> $query */
     #[Scope]
     protected function whereUriIs(Builder $query, string $uri): void
     {
@@ -179,7 +179,7 @@ class Page extends Model
         $query->whereNotNull($field)->where($field, $uri);
     }
 
-    /** @param Builder<Model> $query */
+    /** @param Builder<static> $query */
     #[Scope]
     protected function whereUriIsNot(Builder $query, string $uri): void
     {
@@ -191,7 +191,7 @@ class Page extends Model
         $query->where($field, '!=', $uri);
     }
 
-    /** @param Builder<Model> $query */
+    /** @param Builder<static> $query */
     #[Scope]
     protected function whereUriIsLike(Builder $query, string $uri): void
     {

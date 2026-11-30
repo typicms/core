@@ -57,7 +57,7 @@ class Tag extends Model
         return true;
     }
 
-    /** @param Builder<Tag> $query */
+    /** @param Builder<static> $query */
     #[Scope]
     protected function published(Builder $query): void {}
 

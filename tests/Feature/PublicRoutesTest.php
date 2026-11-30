@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use TypiCMS\Modules\Core\Models\Page;
 
 beforeEach(function (): void {
@@ -72,7 +74,7 @@ test('page returns 200', function (): void {
         ->whereNull('module')
         ->first();
 
-    $this->assertNotNull($page, 'No published page with English slug found');
+    expect($page)->not->toBeNull();
     $this->get($page->url('en'))->assertOk();
 });
 
@@ -88,14 +90,14 @@ describe('lang switcher', function (): void {
 
         $enUrl = $page->url('en');
 
-        $this->assertNotNull($enUrl, 'Page must have an English URL');
+        expect($enUrl)->not->toBeNull();
 
         $response = $this->get($enUrl);
         $response->assertOk();
 
         $frUrl = $page->url('fr');
 
-        $this->assertNotNull($frUrl, 'Page must have a French URL');
+        expect($frUrl)->not->toBeNull();
 
         $response->assertSee('hreflang="fr"', false);
         $response->assertSee($frUrl, false);

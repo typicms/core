@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Module front office routes are registered with a prefix read from the page
  * they are linked to, see src/routes/tags.php. That makes the route table a

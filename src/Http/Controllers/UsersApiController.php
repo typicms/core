@@ -42,7 +42,7 @@ final class UsersApiController extends BaseApiController
 
     public function updatePreferences(Request $request, #[CurrentUser] User $user): void
     {
-        $user->preferences = array_merge((array) $user->preferences, $request->all());
+        $user->preferences = [...(array) $user->preferences, ...$request->collect()->all()];
         $user->save();
     }
 
@@ -59,17 +59,6 @@ final class UsersApiController extends BaseApiController
             return response()->json([
                 'error' => true,
                 'message' => __('Only a superuser can delete a superuser.'),
-            ], 403);
-        }
-
-        if (method_exists($user, 'hasRunningSubscription') && $user->hasRunningSubscription()) {
-            return response()->json([
-                'error' => true,
-                'message' => __('The user :name can not be deleted because he has a running subscription.', ['name' => sprintf(
-                    '%s %s',
-                    $user->first_name,
-                    $user->last_name,
-                )]),
             ], 403);
         }
 

@@ -95,9 +95,11 @@ Route::middleware('public')->group(function (Router $router): void {
     }
 
     foreach (locales() as $locale) {
-        if (mainLocale() !== $locale || config('typicms.main_locale_in_url')) {
-            $router->prefix($locale)->get('{uri}', [PagesPublicController::class, 'uri'])->where('uri', '(.*)');
+        if (mainLocale() === $locale && ! config('typicms.main_locale_in_url')) {
+            continue;
         }
+
+        $router->prefix($locale)->get('{uri}', [PagesPublicController::class, 'uri'])->where('uri', '(.*)');
     }
 
     $router->get('{uri}', [PagesPublicController::class, 'uri'])->where('uri', '(.*)');

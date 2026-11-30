@@ -32,7 +32,7 @@ final class MenulinksApiController extends BaseApiController
         $models = $query
             ->get()
             ->map(function (Model $menulink) use ($userPreferences): Model {
-                /** @var Menulink $menulink */
+                /* @var Menulink $menulink */
                 $menulink->data = $menulink->toArray();
                 $menulink->isLeaf = false;
                 $menulink->isExpanded = ! Arr::get($userPreferences, 'menulinks_'.$menulink->id.'_collapsed', false);

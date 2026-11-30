@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 use TypiCMS\Modules\Core\Models\User;
@@ -26,8 +28,8 @@ describe('user with “edit profile” permission', function (): void {
         ])->assertRedirect(route('admin::profile'));
 
         $user->refresh();
-        expect($user->first_name)->toBe('Updated');
-        expect($user->last_name)->toBe('Name');
+        expect($user->first_name)->toBe('Updated')
+            ->and($user->last_name)->toBe('Name');
     });
 });
 

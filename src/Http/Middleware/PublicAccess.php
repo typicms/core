@@ -15,10 +15,8 @@ class PublicAccess
 {
     /**
      * Handle an incoming request.
-     *
-     * @return mixed
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): mixed
     {
         if (
             ! in_array($request->ip(), (array) config('typicms.authorized_ips', []), true)

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Support\Facades\Route;
 use TypiCMS\Modules\Core\Models\Page;
 use TypiCMS\Modules\Core\Models\Tag;
@@ -27,8 +29,8 @@ test('no module route carries a page uri', function (): void {
         expect($route->uri())->toMatch('#^([a-z]{2}/)?'.ModuleRoutes::SEGMENT.'/#');
     });
 
-    expect(Route::has('en::index-tags'))->toBeFalse();
-    expect(Route::has('en::search'))->toBeFalse();
+    expect(Route::has('en::index-tags'))->toBeFalse()
+        ->and(Route::has('en::search'))->toBeFalse();
 });
 
 test('the page of a module renders the module index', function (): void {
@@ -95,9 +97,9 @@ test('module urls are built from the page', function (): void {
         $this->markTestSkipped('No page linked to the search module found');
     }
 
-    expect(ModuleUrl::index('search', 'en'))->toBe($page->url('en'));
-    expect(ModuleUrl::item('search', 'a-slug', 'en'))->toBe($page->url('en').'/a-slug');
-    expect(ModuleUrl::to('search', ['a', 'b'], 'en'))->toBe($page->url('en').'/a/b');
-    expect(ModuleUrl::index('no-such-module', 'en'))->toBeNull();
-    expect(ModuleUrl::item('search', null, 'en'))->toBeNull();
+    expect(ModuleUrl::index('search', 'en'))->toBe($page->url('en'))
+        ->and(ModuleUrl::item('search', 'a-slug', 'en'))->toBe($page->url('en').'/a-slug')
+        ->and(ModuleUrl::to('search', ['a', 'b'], 'en'))->toBe($page->url('en').'/a/b')
+        ->and(ModuleUrl::index('no-such-module', 'en'))->toBeNull()
+        ->and(ModuleUrl::item('search', null, 'en'))->toBeNull();
 });

@@ -129,9 +129,11 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
             }
 
             foreach (Permission::all() as $permission) {
-                if ($user->can($permission->name)) {
-                    $permissions[] = $permission->name;
+                if (! ($user->can($permission->name))) {
+                    continue;
                 }
+
+                $permissions[] = $permission->name;
             }
         }
 

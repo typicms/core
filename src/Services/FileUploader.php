@@ -132,7 +132,7 @@ class FileUploader
 
         $dimensions = rescue(fn (): array|false => getimagesize($file->getPathname()), false, report: false);
 
-        return $dimensions !== false ? [$dimensions[0], $dimensions[1]] : [0, 0];
+        return $dimensions === false ? [0, 0] : [$dimensions[0], $dimensions[1]];
     }
 
     /** @return array{0: float, 1: float} */

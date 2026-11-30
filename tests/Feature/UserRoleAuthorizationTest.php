@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use TypiCMS\Modules\Core\Models\Role;
 use TypiCMS\Modules\Core\Models\User;
 use TypiCMS\Modules\Core\Support\Permissions;
@@ -23,12 +25,12 @@ function administratorRole(): Role
 
 function userPayload(User $user, array $overrides = []): array
 {
-    return array_merge([
+    return [
         'email' => $user->email,
         'first_name' => 'First',
         'last_name' => 'Last',
-        'locale' => 'en',
-    ], $overrides);
+        'locale' => 'en', ...$overrides,
+    ];
 }
 
 describe('non-superuser with “update users” permission', function (): void {

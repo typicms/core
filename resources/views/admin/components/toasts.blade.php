@@ -1,4 +1,8 @@
-<div class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite" data-close-label="{{ __('Close') }}"></div>
+<div
+    class="toast-container position-fixed bottom-0 end-0 p-3"
+    aria-live="polite"
+    data-close-label="{{ __('Close') }}"
+></div>
 
 <script type="module">
     @if (session('message'))

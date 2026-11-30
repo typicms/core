@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use TypiCMS\Modules\Core\Models\Setting;
 use TypiCMS\Modules\Core\Providers\ModuleServiceProvider;
 
@@ -16,10 +18,10 @@ test('a setting wins over the same key in the configuration', function (): void 
     expect($key)->not->toBeNull()
         ->and(config('typicms.'.$key))->toBe($settings[$key]);
 
-    config(['typicms' => array_merge(
-        config('typicms', []),
-        [$key => 'baked into the config cache'],
-    )]);
+    config(['typicms' => [
+        ...config('typicms', []),
+        ...[$key => 'baked into the config cache'],
+    ]]);
 
     app()->register(ModuleServiceProvider::class, true);
 

@@ -68,6 +68,6 @@ class Block extends Model
             ->published()
             ->first();
 
-        return $block !== null ? $block->formattedBody() : '';
+        return $block === null ? '' : $block->formattedBody();
     }
 }

@@ -14,7 +14,8 @@ class AddToMenuObserver
      */
     public function created(Page $model): void
     {
-        if ($menu_id = request()->integer('add_to_menu')) {
+        $menu_id = request()->integer('add_to_menu');
+        if ($menu_id !== 0) {
             $position = $this->getPositionFormMenu($menu_id);
             $data = [
                 'menu_id' => $menu_id,

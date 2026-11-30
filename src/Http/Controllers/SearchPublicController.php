@@ -30,15 +30,16 @@ final class SearchPublicController extends BasePublicController
         if (! is_array($config)) {
             $config = [];
         }
+
         $words = array_filter(explode(' ', $data['query']));
 
-        foreach ($config as $key => $data) {
-            if (! is_array($data)) {
+        foreach ($config as $key => $moduleConfig) {
+            if (! is_array($moduleConfig)) {
                 continue;
             }
 
-            $modelClass = $data['model'] ?? null;
-            $columns = $data['columns'] ?? null;
+            $modelClass = $moduleConfig['model'] ?? null;
+            $columns = $moduleConfig['columns'] ?? null;
             if (! is_string($modelClass) || ! is_array($columns)) {
                 continue;
             }

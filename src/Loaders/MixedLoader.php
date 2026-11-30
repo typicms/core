@@ -48,8 +48,7 @@ class MixedLoader extends FileLoader
 
             return array_filter($translations, is_string(...));
         } catch (Exception) {
+            return [];
         }
-
-        return [];
     }
 }

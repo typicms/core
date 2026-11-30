@@ -13,10 +13,8 @@ class JavaScriptData
 {
     /**
      * Handle an incoming request.
-     *
-     * @return mixed
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): mixed
     {
         $data = [
             'content_locale' => config('typicms.content_locale'),

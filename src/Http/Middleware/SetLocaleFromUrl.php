@@ -14,10 +14,8 @@ class SetLocaleFromUrl
 {
     /**
      * Handle an incoming request.
-     *
-     * @return mixed
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): mixed
     {
         $locale = mainLocale();
         $firstSegment = $request->segment(1);

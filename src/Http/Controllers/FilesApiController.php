@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace TypiCMS\Modules\Core\Http\Controllers;
 
 use Bkwld\Croppa\Facades\Croppa;
+use Illuminate\Contracts\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use stdClass;
@@ -22,7 +23,7 @@ final class FilesApiController extends BaseApiController
 
             $query = File::query()
                 ->with('folder')
-                ->where(function ($query) use ($searchTerm): void {
+                ->where(function (Builder $query) use ($searchTerm): void {
                     $query
                         ->where('name', 'like', '%'.$searchTerm.'%')
                         ->orWhere('title', 'like', '%'.$searchTerm.'%')
