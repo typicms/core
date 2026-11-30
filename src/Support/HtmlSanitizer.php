@@ -109,7 +109,7 @@ class HtmlSanitizer
             );
 
             $body = $dom->getElementsByTagName('body')->item(0);
-            if (! $body) {
+            if (! $body instanceof DOMElement) {
                 return '';
             }
 
