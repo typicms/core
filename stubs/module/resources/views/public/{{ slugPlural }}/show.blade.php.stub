@@ -29,7 +29,7 @@
                 ],
             ]" /> --}}
             @if ($model->summary)
-                <p class="{{ slug }}-summary">{!! nl2br($model->summary) !!}</p>
+                <p class="{{ slug }}-summary">{{ $model->summary }}</p>
             @endif
 
             @if ($model->image)
