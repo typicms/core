@@ -36,6 +36,7 @@ import ItemListPositionInput from './components/ItemListPositionInput.vue';
 import ItemListShowButton from './components/ItemListShowButton.vue';
 import ItemListStatusButton from './components/ItemListStatusButton.vue';
 import ItemListTree from './components/ItemListTree.vue';
+import PageMenulinksStatus from './components/PageMenulinksStatus.vue';
 import TiptapEditor from './components/tiptap/TiptapEditor.vue';
 import UserPasskeys from './components/UserPasskeys.vue';
 import useHelpers from './composables/useHelpers.ts';
@@ -68,6 +69,7 @@ const app = createApp()
     .component('ItemListCheckbox', ItemListCheckbox)
     .component('ItemListPositionInput', ItemListPositionInput)
     .component('History', History)
+    .component('PageMenulinksStatus', PageMenulinksStatus)
     .component('FileManager', FileManager)
     .component('FileManagerContent', FileManagerContent)
     .component('FileField', FileField)

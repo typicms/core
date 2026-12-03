@@ -114,6 +114,7 @@
                 </template>
             </sl-vue-tree-next>
         </div>
+        <MenulinksStatusDialog v-if="table === 'pages' && $can('update menulinks')" ref="menulinksStatusDialog" />
     </div>
 </template>
 
@@ -127,6 +128,7 @@ import fetcher from '../admin/fetcher';
 import toast from '../admin/toast.ts';
 
 import ItemListActions from './ItemListActions.vue';
+import MenulinksStatusDialog from './MenulinksStatusDialog.vue';
 
 const { t } = useI18n();
 
@@ -171,6 +173,7 @@ const total = ref(null);
 const checkedItems = ref([]);
 const slVueTree = useTemplateRef('slVueTree');
 const lastClickEvent = ref(null);
+const menulinksStatusDialog = useTemplateRef('menulinksStatusDialog');
 
 const searchQuery = computed(() => {
     if (searchString.value === null) {
@@ -397,9 +400,15 @@ async function setStatus(status) {
         toast.error(t('Some items could not be updated.'));
     }
 
+    const pageIds = checkedItems.value.map((model) => model.id);
+
     stopLoading();
     checkNone();
     await fetchData();
+
+    if (successes.length > 0) {
+        await askMenulinksStatus(pageIds, status);
+    }
 }
 
 async function drop(draggingNodes, position) {
@@ -562,6 +571,57 @@ async function toggleStatus(node) {
     } catch (error) {
         slVueTree.value.updateNode({ path: node.path, patch: originalNode });
         toast.error(t(error.message) || t('Sorry, an error occurred.'));
+        return;
+    }
+
+    await askMenulinksStatus([node.data.id], newStatus);
+}
+
+async function askMenulinksStatus(ids, status) {
+    if (!menulinksStatusDialog.value || !props.translatable) {
+        return;
+    }
+
+    const items = await Promise.all(
+        ids.map(async (id) => {
+            try {
+                const response = await fetcher(props.urlBase + '/' + id + '/menulinks');
+                return { id, menulinks: response.ok ? await response.json() : [] };
+            } catch {
+                return { id, menulinks: [] };
+            }
+        }),
+    );
+
+    const selected = await menulinksStatusDialog.value.ask(
+        items.flatMap((item) => item.menulinks),
+        { [contentLocale.value]: status },
+    );
+
+    if (!selected || Object.keys(selected).length === 0) {
+        return;
+    }
+
+    const results = await Promise.all(
+        items
+            .filter((item) => item.menulinks.length > 0)
+            .map(async (item) => {
+                try {
+                    const response = await fetcher(props.urlBase + '/' + item.id + '/menulinks', {
+                        method: 'PATCH',
+                        body: JSON.stringify({ status: selected }),
+                    });
+                    return response.ok;
+                } catch {
+                    return false;
+                }
+            }),
+    );
+
+    if (results.every(Boolean)) {
+        toast.success(t('Menu links updated.'));
+    } else {
+        toast.error(t('Some items could not be updated.'));
     }
 }
 </script>

@@ -55,6 +55,13 @@
                 <x-transbootform::checkbox :label="__('Published')" name="status" :unchecked-value="0" />
             </div>
 
+            @if ($model->id && auth()->user()->can('update menulinks'))
+                <page-menulinks-status
+                    url="/api/pages/{{ $model->id }}/menulinks"
+                    :page-status='@json((object) $model->getTranslations('status'))'
+                ></page-menulinks-status>
+            @endif
+
             @if (! $model->id)
                 <x-bootform::select
                     :label="__('Subpage of')"

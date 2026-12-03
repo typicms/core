@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Route;
+use TypiCMS\Modules\Core\Http\Controllers\PageMenulinksApiController;
 use TypiCMS\Modules\Core\Http\Controllers\PagesAdminController;
 use TypiCMS\Modules\Core\Http\Controllers\PagesApiController;
 use TypiCMS\Modules\Core\Http\Controllers\PageSectionsAdminController;
@@ -71,6 +72,12 @@ Route::middleware(['web', 'api', 'auth'])->prefix('api')->group(function (Router
     $router->patch('pages/{page}', [PagesApiController::class, 'updatePartial'])->middleware('can:update pages');
     $router->post('pages/sort', [PagesApiController::class, 'sort'])->middleware('can:update pages');
     $router->delete('pages/{page}', [PagesApiController::class, 'destroy'])->middleware('can:delete pages');
+    $router
+        ->get('pages/{page}/menulinks', [PageMenulinksApiController::class, 'index'])
+        ->middleware('can:read menulinks');
+    $router
+        ->patch('pages/{page}/menulinks', [PageMenulinksApiController::class, 'update'])
+        ->middleware('can:update menulinks');
     $router->get('pages/{page}/sections', [PageSectionsApiController::class, 'index'])->middleware(
         'can:read page_sections',
     );

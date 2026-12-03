@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Uri;
 use Override;
 use TypiCMS\Modules\Core\Observers\AddToMenuObserver;
@@ -257,6 +258,39 @@ class Page extends Model
     public function menulinks(): HasMany
     {
         return $this->hasMany(Menulink::class);
+    }
+
+    /** @return SupportCollection<int, array{
+     *     id: int,
+     *     menu: string,
+     *     title: array<string, string>,
+     *     status: array<string, int>
+     * }> */
+    public function menulinksWithStatus(): SupportCollection
+    {
+        return $this->menulinks()
+            ->with('menu:id,name')
+            ->get()
+            ->toBase()
+            ->map(fn (Menulink $menulink): array => [
+                'id' => $menulink->id,
+                'menu' => $menulink->menu->name,
+                'title' => $menulink->getTranslations('title'),
+                'status' => array_map(intval(...), $menulink->getTranslations('status')),
+            ])
+            ->values();
+    }
+
+    /** @param array<string, bool|int|string> $statusByLocale */
+    public function updateMenulinksStatus(array $statusByLocale): void
+    {
+        $this->menulinks()->each(function (Menulink $menulink) use ($statusByLocale): void {
+            foreach ($statusByLocale as $locale => $status) {
+                $menulink->setTranslation('status', (string) $locale, (int) $status);
+            }
+
+            $menulink->save();
+        });
     }
 
     /** @return HasMany<Page, $this> */

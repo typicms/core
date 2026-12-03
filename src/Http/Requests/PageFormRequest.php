@@ -26,6 +26,8 @@ class PageFormRequest extends AbstractFormRequest
             'is_home' => ['boolean'],
             'private' => ['boolean'],
             'redirect' => ['boolean'],
+            'menulinks_status' => ['array'],
+            'menulinks_status.*' => ['boolean'],
         ];
 
         if ($this->is_home) {
