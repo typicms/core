@@ -487,10 +487,10 @@
         <tiptap-link-dialog :id="'link-dialog-' + id" v-model:link="link" v-model:show="linkDialogOpened" @save="setLink"></tiptap-link-dialog>
         <tiptap-image-dialog
             :id="'image-dialog-' + id"
-            :locale="locale"
             v-model:image="image"
             v-model:captioned="imageCaptioned"
             v-model:show="imageDialogOpened"
+            :locale="locale"
             @save="setImage"
         ></tiptap-image-dialog>
         <tiptap-iframe-dialog :id="'youtube-dialog-' + id" v-model:video="youtube" v-model:show="youtubeDialogOpened" :title="t('YouTube Video')" @save="addYoutube"></tiptap-iframe-dialog>
