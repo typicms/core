@@ -1,3 +1,3 @@
 @if ($message = session('status'))
-    <div class="alert theme-info" role="alert">{{ $message }}</div>
+    <p class="alert theme-info" role="alert">{{ $message }}</p>
 @endif
