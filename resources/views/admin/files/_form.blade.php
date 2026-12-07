@@ -32,6 +32,16 @@
 
                 <x-bootform::text :label="__('Display name')" name="name" autocomplete="off" />
 
+                <div class="row">
+                    <div class="col-4 lg:col-2">
+                        <x-bootform::select
+                            :label="__('Language')"
+                            name="locale"
+                            :options="['' => ''] + collect($model::locales())->mapWithKeys(fn (string $locale): array => [$locale => strtoupper($locale)])->all()"
+                        />
+                    </div>
+                </div>
+
                 <x-bootform::file :label="__('Replace file')" name="file" />
             </div>
 

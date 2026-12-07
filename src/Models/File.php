@@ -34,6 +34,7 @@ use TypiCMS\Translatable\HasTranslations;
  * @property int|null $width
  * @property int|null $height
  * @property int|null $filesize
+ * @property string|null $locale
  * @property string $title
  * @property string $description
  * @property string $alt_attribute
@@ -71,6 +72,14 @@ class File extends Model
     ];
 
     protected string $imageNotFound = 'img-not-found.png';
+
+    /** @return list<string> */
+    public static function locales(): array
+    {
+        $locales = config()->array('typicms.modules.files.locales');
+
+        return array_values($locales === [] ? locales() : $locales);
+    }
 
     public function presentTitle(): string
     {

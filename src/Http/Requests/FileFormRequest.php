@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace TypiCMS\Modules\Core\Http\Requests;
 
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\In;
+use TypiCMS\Modules\Core\Models\File;
 use TypiCMS\Modules\Core\Services\FileUploader;
 
 class FileFormRequest extends AbstractFormRequest
 {
-    /** @return array<string, list<string>> */
+    /** @return array<string, list<string|In>> */
     public function rules(): array
     {
         $rules = [
@@ -18,6 +21,7 @@ class FileFormRequest extends AbstractFormRequest
             'title.*' => ['nullable', 'max:255'],
             'description.*' => ['nullable', 'max:255'],
             'name' => ['required', 'max:255'],
+            'locale' => ['nullable', Rule::in(File::locales())],
             'focal_x' => ['nullable', 'integer', 'between:0,100'],
             'focal_y' => ['nullable', 'integer', 'between:0,100'],
             'file' => ['nullable', ...$this->fileRules()],

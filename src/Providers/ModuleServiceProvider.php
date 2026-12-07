@@ -296,6 +296,9 @@ class ModuleServiceProvider extends ServiceProvider
             __DIR__.'/../../database/migrations/drop_api_token_from_users_table.php.stub' => $this->getMigrationFileName(
                 'drop_api_token_from_users_table',
             ),
+            __DIR__.'/../../database/migrations/add_locale_to_files_table.php.stub' => $this->getMigrationFileName(
+                'add_locale_to_files_table',
+            ),
         ], 'typicms-migrations');
 
         /*

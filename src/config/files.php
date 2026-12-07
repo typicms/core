@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 return [
     'per_page' => 50,
+    /*
+     * Locales a file can be marked with. Empty means the website's locales.
+     */
+    'locales' => [],
     'order' => [
         'position' => 'asc',
     ],
