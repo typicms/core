@@ -799,5 +799,6 @@
     "Your one-time password has expired": "Votre mot de passe à usage unique a expiré",
     "Send a new one-time password to :email.": "Envoyer un nouveau mot de passe à usage unique à :email.",
     "Send a new one-time password": "Envoyer un nouveau mot de passe à usage unique",
-    "A new one-time password has been sent to your email address.": "Un nouveau mot de passe à usage unique a été envoyé à votre adresse e-mail."
+    "A new one-time password has been sent to your email address.": "Un nouveau mot de passe à usage unique a été envoyé à votre adresse e-mail.",
+    "Developer login": "Connexion développeur"
 }

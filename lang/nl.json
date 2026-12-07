@@ -799,5 +799,6 @@
     "Your one-time password has expired": "Je eenmalig wachtwoord is verlopen",
     "Send a new one-time password to :email.": "Stuur een nieuw eenmalig wachtwoord naar :email.",
     "Send a new one-time password": "Stuur een nieuw eenmalig wachtwoord",
-    "A new one-time password has been sent to your email address.": "Er is een nieuw eenmalig wachtwoord naar je e-mailadres gestuurd."
+    "A new one-time password has been sent to your email address.": "Er is een nieuw eenmalig wachtwoord naar je e-mailadres gestuurd.",
+    "Developer login": "Inloggen als ontwikkelaar"
 }

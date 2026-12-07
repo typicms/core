@@ -27,6 +27,8 @@
         >{{ __('Authenticate with a passkey.') }}</a>
         {!! BootForm::close() !!}
 
+        <x-core::login-link />
+
         <x-core::register-info />
 
         <x-core::back-to-website-link />
