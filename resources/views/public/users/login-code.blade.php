@@ -15,7 +15,7 @@
 
         <x-core::status />
 
-        <div class="mb-3">
+        <div class="mb-5">
             <label class="form-label" for="one_time_password">{{ __('One time password') }}</label>
             <div
                 @class(['otp otp-lg', 'is-invalid' => $errors->has('one_time_password')])
