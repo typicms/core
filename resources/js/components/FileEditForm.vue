@@ -63,6 +63,15 @@
                     </div>
 
                     <div class="mb-5">
+                        <label :for="formId + '-locale'" class="form-label">{{ t('Language') }}</label>
+                        <select :id="formId + '-locale'" v-model="form.locale" :class="{ 'is-invalid': error('locale') }" class="form-control">
+                            <option value=""></option>
+                            <option v-for="fileLocale in fileLocales" :key="fileLocale" :value="fileLocale">{{ fileLocale.toUpperCase() }}</option>
+                        </select>
+                        <div v-if="error('locale')" class="invalid-feedback">{{ error('locale') }}</div>
+                    </div>
+
+                    <div class="mb-5">
                         <label :for="formId + '-file'" class="form-label">{{ t('Replace file') }}</label>
                         <input :id="formId + '-file'" ref="fileInput" :class="{ 'is-invalid': error('file') }" class="form-control" type="file" @change="onFileChange" />
                         <div v-if="error('file')" class="invalid-feedback">{{ error('file') }}</div>
@@ -96,6 +105,10 @@
                                         <button class="btn-solid theme-secondary btn-xs text-nowrap" type="button" @click="copyUrl">{{ t('Copy') }}</button>
                                     </div>
                                 </td>
+                            </tr>
+                            <tr>
+                                <th>{{ t('ID') }}</th>
+                                <td>{{ model.id }}</td>
                             </tr>
                             <tr>
                                 <th>{{ t('Path') }}</th>
@@ -172,6 +185,7 @@ const translatableFields = computed(() => {
 
 const formId = `file-edit-form-${props.fileId}`;
 const locales = window.TypiCMS.locales ?? [];
+const fileLocales = window.TypiCMS.file_locales ?? [];
 const model = ref(null);
 const form = ref(null);
 const newFile = ref(null);
@@ -213,6 +227,7 @@ function setModel(data) {
     model.value = data;
     form.value = {
         name: data.name,
+        locale: data.locale ?? '',
         focal_x: data.focal_x,
         focal_y: data.focal_y,
         title: { ...emptyTranslations(), ...data.translations?.title },
@@ -252,6 +267,7 @@ function formData() {
     const data = new FormData();
     data.append('_method', 'PUT');
     data.append('name', form.value.name ?? '');
+    data.append('locale', form.value.locale ?? '');
 
     if (isFolder.value) {
         return data;
