@@ -4,6 +4,7 @@ import Collapse from 'bootstrap/js/dist/collapse.js';
 import Dialog from 'bootstrap/js/dist/dialog.js';
 import Drawer from 'bootstrap/js/dist/drawer.js';
 import Menu from 'bootstrap/js/dist/menu.js';
+import 'bootstrap/js/dist/otp-input.js';
 import Tab from 'bootstrap/js/dist/tab.js';
 import Tooltip from 'bootstrap/js/dist/tooltip.js';
 import mitt from 'mitt';
