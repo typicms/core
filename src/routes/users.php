@@ -57,6 +57,13 @@ foreach (locales() as $lang) {
                         ->post('otp-login-code', [AuthController::class, 'submitOneTimePassword'])
                         ->name('submit-one-time-password')
                         ->middleware('throttle:5,1');
+                    $router->get('otp-expired', [AuthController::class, 'showExpiredOneTimePassword'])->name(
+                        'otp-expired',
+                    );
+                    $router
+                        ->post('otp-resend', [AuthController::class, 'resendOneTimePassword'])
+                        ->name('resend-one-time-password')
+                        ->middleware('throttle:5,1');
                 });
             $router
                 ->middleware(['auth'])

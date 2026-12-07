@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Spatie\OneTimePasswords\Enums\ConsumeOneTimePasswordResult;
-use Spatie\OneTimePasswords\Rules\OneTimePasswordRule;
 use TypiCMS\Modules\Core\Http\Requests\OneTimePasswordLoginRequest;
 use TypiCMS\Modules\Core\Models\User;
 
@@ -36,6 +35,34 @@ final class AuthController extends Controller
     public function showOneTimePasswordForm(): View
     {
         return view('public.users.login-code');
+    }
+
+    public function showExpiredOneTimePassword(): View|RedirectResponse
+    {
+        if (session()->missing('email')) {
+            return to_route(app()->getLocale().'::otp-login');
+        }
+
+        return view('public.users.login-code-expired');
+    }
+
+    public function resendOneTimePassword(): RedirectResponse
+    {
+        if (session()->missing('email')) {
+            return to_route(app()->getLocale().'::otp-login')
+                ->with('status', __('Please enter your email address first.'));
+        }
+
+        $email = session('email');
+        $this->email = is_string($email) ? $email : null;
+        $user = $this->findUser();
+
+        if ($user?->activated) {
+            $user->sendOneTimePassword();
+        }
+
+        return to_route(app()->getLocale().'::login-code')
+            ->with('status', __('A new one-time password has been sent to your email address.'));
     }
 
     public function showPasskeyCreationForm(): View|RedirectResponse
@@ -89,8 +116,20 @@ final class AuthController extends Controller
         }
 
         Validator::make($request->only('one_time_password'), [
-            'one_time_password' => ['required', new OneTimePasswordRule($user)],
+            'one_time_password' => ['required', 'string'],
         ])->validate();
+
+        $result = $user->consumeOneTimePassword((string) $request->string('one_time_password'));
+
+        if ($result === ConsumeOneTimePasswordResult::OneTimePasswordExpired) {
+            session(['email' => $this->email]);
+
+            return to_route(app()->getLocale().'::otp-expired');
+        }
+
+        if (! $result->isOk()) {
+            throw ValidationException::withMessages(['one_time_password' => $result->validationMessage()]);
+        }
 
         if (! $user->activated) {
             return to_route(app()->getLocale().'::otp-login')->withErrors(['email' => __(
