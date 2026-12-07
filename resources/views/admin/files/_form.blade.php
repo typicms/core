@@ -85,6 +85,10 @@
                             </td>
                         </tr>
                         <tr>
+                            <th>{{ t('ID') }}</th>
+                            <td>{{ model.id }}</td>
+                        </tr>
+                        <tr>
                             <th>{{ __('Path') }}</th>
                             <td>{{ $model->path }}</td>
                         </tr>
