@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace TypiCMS\Modules\Core\Providers;
 
+use Illuminate\Contracts\Cache\Factory as CacheFactory;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
+use Illuminate\Foundation\Application;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Session\Middleware\StartSession as BaseStartSession;
+use Illuminate\Session\SessionManager;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
@@ -24,6 +28,7 @@ use TypiCMS\Modules\Core\Composers\SidebarViewComposer;
 use TypiCMS\Modules\Core\Composers\SidebarViewCreator;
 use TypiCMS\Modules\Core\Http\Middleware\ModulePage;
 use TypiCMS\Modules\Core\Http\Middleware\RewriteModuleUri;
+use TypiCMS\Modules\Core\Http\Middleware\StartSession;
 use TypiCMS\Modules\Core\Models\Page;
 use TypiCMS\Modules\Core\Models\Setting;
 use TypiCMS\Modules\Core\Models\User;
@@ -111,15 +116,6 @@ class ModuleServiceProvider extends ServiceProvider
             __DIR__.'/../../stubs/bootstrap/app.php' => base_path('bootstrap/app.php'),
             __DIR__.'/../../stubs/bootstrap/providers.php' => base_path('bootstrap/providers.php'),
         ], 'typicms-bootstrap');
-
-        /*
-         |--------------------------------------------------------------------------
-         | Publish helpers.
-         |--------------------------------------------------------------------------
-         */
-        $this->publishes([
-            __DIR__.'/../../stubs/app/helpers.php' => app_path('helpers.php'),
-        ], 'typicms-helpers');
 
         /*
          |--------------------------------------------------------------------------
@@ -366,6 +362,11 @@ class ModuleServiceProvider extends ServiceProvider
     #[Override]
     public function register(): void
     {
+        $this->app->singleton(BaseStartSession::class, fn (Application $app): StartSession => new StartSession(
+            $app->make(SessionManager::class),
+            fn (): CacheFactory => $app->make(CacheFactory::class),
+        ));
+
         /*
          * Merge config from the different modules.
          */

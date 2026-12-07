@@ -16,6 +16,9 @@ use TypiCMS\Modules\Core\Support\ModuleRoutes;
  * This runs before routing, so the router still matches a real route: the
  * module keeps its verbs, its route middleware, its form requests and its
  * controller attributes. Only the URI is editable content.
+ *
+ * The URI that was requested is kept, so ModulePage can hand it back to the
+ * module once the route is matched.
  */
 class RewriteModuleUri
 {
@@ -31,7 +34,24 @@ class RewriteModuleUri
             return $next($request);
         }
 
-        return $next($this->rewrite($request, $resolved));
+        $rewritten = $this->rewrite($request, $resolved);
+
+        $response = $next($rewritten);
+
+        $this->handBack($rewritten, $request);
+
+        return $response;
+    }
+
+    /**
+     * The kernel terminates the request it was given, not the rewritten one:
+     * hand back the matched route and the attributes set on the way, such as
+     * the response the response cache stores once the request is terminated.
+     */
+    private function handBack(Request $rewritten, Request $request): void
+    {
+        $request->setRouteResolver($rewritten->getRouteResolver());
+        $request->attributes->add($rewritten->attributes->all());
     }
 
     private function isBackOffice(Request $request): bool
@@ -58,7 +78,25 @@ class RewriteModuleUri
 
         $rewritten->server->set('REQUEST_URI', '/'.$resolved['path'].($query === null ? '' : '?'.$query));
         $rewritten->attributes->set('typicms.module_page', $resolved['page']);
+        $rewritten->attributes->set('typicms.public_uri', $request->server->getString('REQUEST_URI'));
 
         return $rewritten;
+    }
+
+    /**
+     * The request on the URI it was sent to, for a request rewritten here.
+     */
+    public static function onPublicUri(Request $request): ?Request
+    {
+        $publicUri = $request->attributes->get('typicms.public_uri');
+
+        if (! is_string($publicUri) || $publicUri === '') {
+            return null;
+        }
+
+        $public = $request->duplicate();
+        $public->server->set('REQUEST_URI', $publicUri);
+
+        return $public;
     }
 }

@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
+use Spatie\ResponseCache\Events\ResponseCacheHitEvent;
+use Spatie\ResponseCache\Facades\ResponseCache;
 use TypiCMS\Modules\Core\Models\Page;
 use TypiCMS\Modules\Core\Models\Tag;
 use TypiCMS\Modules\Core\Support\ModuleRoutes;
@@ -102,4 +105,46 @@ test('module urls are built from the page', function (): void {
         ->and(ModuleUrl::to('search', ['a', 'b'], 'en'))->toBe($page->url('en').'/a/b')
         ->and(ModuleUrl::index('no-such-module', 'en'))->toBeNull()
         ->and(ModuleUrl::item('search', null, 'en'))->toBeNull();
+});
+
+test('the canonical url of a module page is its public url', function (): void {
+    $page = pageLinkedToTags();
+
+    $this->get($page->url('en'))
+        ->assertOk()
+        ->assertSee('<link rel="canonical" href="'.$page->url('en').'" />', false)
+        ->assertSee('<meta property="og:url" content="'.$page->url('en').'" />', false)
+        ->assertDontSee(ModuleRoutes::SEGMENT);
+});
+
+test('pagination links of a module page point to its public url', function (): void {
+    $page = pageLinkedToTags();
+    config(['typicms.modules.tags.per_page' => 1]);
+    Tag::query()->create(['tag' => 'second', 'slug' => 'second']);
+    Tag::query()->create(['tag' => 'third', 'slug' => 'third']);
+
+    $this->get($page->url('en'))
+        ->assertOk()
+        ->assertSee($page->url('en').'?page=2', false)
+        ->assertDontSee(ModuleRoutes::SEGMENT);
+});
+
+test('the previous url of a module page is its public url', function (): void {
+    $page = pageLinkedToTags();
+
+    $this->get($page->url('en').'?a=1')->assertOk();
+
+    expect(session()->previousUrl())->toBe($page->url('en').'?a=1');
+});
+
+test('a module page is served from the response cache', function (): void {
+    $page = pageLinkedToTags();
+    config(['responsecache.enabled' => true]);
+    ResponseCache::clear();
+    Event::fake([ResponseCacheHitEvent::class]);
+
+    $this->get($page->url('en'))->assertOk();
+    $this->get($page->url('en'))->assertOk();
+
+    Event::assertDispatchedTimes(ResponseCacheHitEvent::class, 1);
 });

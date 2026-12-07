@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace TypiCMS\Modules\Core\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -135,21 +136,9 @@ final class LlmsTxtController extends Controller
                 continue;
             }
 
-            $items = $modelClass::query()
-                ->tap(fn (Builder $query) => $query->scopes(['published']))
-                ->latest()
-                ->take(20)
-                ->get();
+            $itemLines = [];
 
-            if ($items->isEmpty()) {
-                continue;
-            }
-
-            $pageTitle = $page->translate('title', $locale);
-            $lines[] = '### '.(is_string($pageTitle) ? $pageTitle : '');
-            $lines[] = '';
-
-            foreach ($items as $item) {
+            foreach ($this->latestPublishedItems($modelClass, $locale) as $item) {
                 if (! method_exists($item, 'isPublished') || $item->isPublished($locale) !== true) {
                     continue;
                 }
@@ -158,14 +147,44 @@ final class LlmsTxtController extends Controller
                 $title = $this->getTitle($item, $locale);
 
                 if (is_string($url) && $url !== '' && $title) {
-                    $lines[] = "- [{$title}]({$url})";
+                    $itemLines[] = "- [{$title}]({$url})";
                 }
             }
 
+            if ($itemLines === []) {
+                continue;
+            }
+
+            $pageTitle = $page->translate('title', $locale);
+            $lines[] = '### '.(is_string($pageTitle) ? $pageTitle : '');
+            $lines[] = '';
+            array_push($lines, ...$itemLines);
             $lines[] = '';
         }
 
         return $lines;
+    }
+
+    /**
+     * The published scope filters on the current locale.
+     *
+     * @param  class-string<Model>  $modelClass
+     * @return Collection<int, Model>
+     */
+    private function latestPublishedItems(string $modelClass, string $locale): Collection
+    {
+        $currentLocale = app()->getLocale();
+        app()->setLocale($locale);
+
+        try {
+            return $modelClass::query()
+                ->tap(fn (Builder $query) => $query->scopes(['published']))
+                ->latest()
+                ->take(20)
+                ->get();
+        } finally {
+            app()->setLocale($currentLocale);
+        }
     }
 
     private function getTitle(Model $item, string $locale): ?string
