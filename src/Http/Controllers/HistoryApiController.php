@@ -36,7 +36,7 @@ final class HistoryApiController extends BaseApiController
                 AllowedFilter::custom('title,historable_type,action,user_name', new FilterOr),
             )
             ->selectSub(
-                User::query()->selectRaw('CONCAT(`first_name`, " ", `last_name`)')->whereColumn('user_id', 'users.id'),
+                User::query()->selectRaw("CONCAT(first_name, ' ', last_name)")->whereColumn('user_id', 'users.id'),
                 'user_name',
             )
             ->paginate($request->integer('per_page'));
