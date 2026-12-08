@@ -6,6 +6,7 @@ namespace TypiCMS\Modules\Core\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 use Spatie\Feed\Feed;
 use Spatie\MarkdownResponse\Attributes\DoNotProvideMarkdown;
 
@@ -18,6 +19,8 @@ final class FeedController
 
         $page = getPageLinkedToModule($module);
         abort_if(is_null($page), 404);
+        abort_unless($page->isPublished(), 404);
+        abort_if($page->isPrivate() && ! Auth::check(), 404);
 
         $modelClass = config("typicms.modules.{$module}.model");
         abort_unless(is_string($modelClass) && is_subclass_of($modelClass, Model::class), 404);

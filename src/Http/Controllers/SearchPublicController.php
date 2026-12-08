@@ -7,8 +7,10 @@ namespace TypiCMS\Modules\Core\Http\Controllers;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
+use TypiCMS\Modules\Core\Models\Page;
 
 final class SearchPublicController extends BasePublicController
 {
@@ -68,6 +70,10 @@ final class SearchPublicController extends BasePublicController
                     }
                 }
             });
+            if ($model instanceof Page && ! Auth::check()) {
+                $query->where('private', false);
+            }
+
             $items = $query->tap(fn (Builder $query) => $query->scopes(['order']))->get();
             $numberOfItems = $items->count();
             if ($numberOfItems) {
