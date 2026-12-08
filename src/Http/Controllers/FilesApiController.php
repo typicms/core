@@ -29,7 +29,7 @@ final class FilesApiController extends BaseApiController
                         ->orWhere('title', 'like', '%'.$searchTerm.'%')
                         ->orWhere('description', 'like', '%'.$searchTerm.'%');
                 })
-                ->orderByRaw('type="f" desc')
+                ->orderByRaw("type='f' desc")
                 ->orderBy('name');
 
             return [
@@ -47,7 +47,7 @@ final class FilesApiController extends BaseApiController
             'models' => File::query()
                 ->with('children')
                 ->where('folder_id', $folderId)
-                ->orderByRaw('type="f" desc')
+                ->orderByRaw("type='f' desc")
                 ->orderBy('name')
                 ->get(),
             'path' => $this->getPath($folderId),
