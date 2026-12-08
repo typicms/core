@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TypiCMS\Modules\Core\Support;
 
+use DOMCdataSection;
 use DOMComment;
 use DOMDocument;
 use DOMElement;
@@ -30,7 +31,7 @@ class HtmlSanitizer
         'form', 'input', 'button', 'select', 'option', 'textarea', 'label',
         'fieldset', 'link', 'meta', 'base', 'head', 'title', 'frame', 'frameset',
         'svg', 'math', 'canvas', 'audio', 'video', 'source', 'track', 'param',
-        'map', 'area', 'dialog', 'slot', 'xml',
+        'map', 'area', 'dialog', 'slot', 'xml', 'xmp', 'noembed', 'noframes', 'plaintext',
     ];
 
     /**
@@ -135,7 +136,7 @@ class HtmlSanitizer
 
     private function sanitizeChild(DOMNode $node): void
     {
-        if ($node instanceof DOMComment) {
+        if ($node instanceof DOMComment || $node instanceof DOMCdataSection) {
             $node->parentNode?->removeChild($node);
 
             return;

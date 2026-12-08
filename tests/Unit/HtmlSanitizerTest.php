@@ -36,3 +36,15 @@ it('keeps safe formatting markup', function (): void {
         ->toContain('<strong>back</strong>')
         ->toContain('href="https://example.com"');
 });
+
+it('removes markup hidden in raw text elements', function (string $html): void {
+    expect(clean($html))
+        ->not->toContain('onerror')
+        ->not->toContain('<img');
+})->with([
+    '<xmp><img src=x onerror=alert(1)></xmp>',
+    '<noembed><img src=x onerror=alert(1)></noembed>',
+    '<noframes><img src=x onerror=alert(1)></noframes>',
+    '<plaintext><img src=x onerror=alert(1)>',
+    '<p><![CDATA[<img src=x onerror=alert(1)>]]></p>',
+]);
