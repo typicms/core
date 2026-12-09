@@ -38,24 +38,29 @@ class Database extends Command
             hint: 'The database will be created if it doesn’t exist.',
         ));
 
+        $connection = (string) config('database.default');
+        $driver = (string) config("database.connections.{$connection}.driver");
+        $defaultPort = (string) config("database.connections.{$connection}.port", $driver === 'pgsql' ? '5432' : '3306');
+        $defaultUserName = $driver === 'pgsql' ? 'postgres' : 'root';
+
         $dbAddress = text(
-            label: 'What is your MySQL server address?',
+            label: 'What is your database server address?',
             placeholder: '127.0.0.1',
             default: '127.0.0.1',
-            required: 'The MySQL server address is required.',
+            required: 'The database server address is required.',
         );
         $dbPort = text(
-            label: 'What is your MySQL server port?',
-            placeholder: '3306',
-            default: '3306',
-            required: 'The MySQL server port is required.',
+            label: 'What is your database server port?',
+            placeholder: $defaultPort,
+            default: $defaultPort,
+            required: 'The database server port is required.',
         );
         $dbUserName = text(
-            label: 'What is your MySQL server username?',
-            default: 'root',
-            required: 'The MySQL server username is required.',
+            label: 'What is your database server username?',
+            default: $defaultUserName,
+            required: 'The database server username is required.',
         );
-        $dbPassword = password(label: 'What is your MySQL server password?');
+        $dbPassword = password(label: 'What is your database server password?');
 
         $this->components->task('Updating .env file with database credentials', function () use (&$contents, $dbAddress, $dbPort, $dbName, $dbUserName, $dbPassword): void {
             $search = [
@@ -77,25 +82,26 @@ class Database extends Command
             $this->files->put('.env', $contents);
         });
 
-        $this->laravel->make(Repository::class)->set('database.connections.mysql.host', $dbAddress);
-        $this->laravel->make(Repository::class)->set('database.connections.mysql.port', $dbPort);
-        $this->laravel->make(Repository::class)->set('database.connections.mysql.username', $dbUserName);
-        $this->laravel->make(Repository::class)->set('database.connections.mysql.password', $dbPassword);
-        $this->laravel->make(Repository::class)->set('database.connections.mysql.database');
+        $config = $this->laravel->make(Repository::class);
+        $config->set("database.connections.{$connection}.host", $dbAddress);
+        $config->set("database.connections.{$connection}.port", $dbPort);
+        $config->set("database.connections.{$connection}.username", $dbUserName);
+        $config->set("database.connections.{$connection}.password", $dbPassword);
+        $config->set("database.connections.{$connection}.database", $driver === 'pgsql' ? 'postgres' : null);
 
         DB::purge();
 
-        $this->components->task('Creating database', function () use ($dbName): void {
-            if (collect(Schema::getSchemas())->doesntContain('name', $dbName)) {
+        $this->components->task('Creating database', function () use ($dbName, $driver): void {
+            if (! $this->databaseExists($dbName, $driver)) {
                 Schema::createDatabase($dbName);
             }
         });
 
-        $this->laravel->make(Repository::class)->set('database.connections.mysql.database', $dbName);
+        $config->set("database.connections.{$connection}.database", $dbName);
 
         DB::purge();
 
-        if (count(DB::select('SHOW TABLES')) !== 0) {
+        if (Schema::getTables() !== []) {
             $this->components->error('The database '.$dbName.' is not empty, no migration and seed were done.');
         } else {
             $this->components->task('Migrating and seeding database', function (): void {
@@ -103,6 +109,15 @@ class Database extends Command
                 $this->callSilently('db:seed');
             });
         }
+    }
+
+    private function databaseExists(string $dbName, string $driver): bool
+    {
+        if ($driver === 'pgsql') {
+            return DB::table('pg_database')->where('datname', $dbName)->exists();
+        }
+
+        return collect(Schema::getSchemas())->contains('name', $dbName);
     }
 
     /** @return array<int, array<int, int|string>> */

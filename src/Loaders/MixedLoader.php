@@ -41,8 +41,7 @@ class MixedLoader extends FileLoader
     {
         try {
             $translations = Translation::query()
-                ->selectRaw('JSON_UNQUOTE(JSON_EXTRACT(`translation`, ?)) AS translated', ['$.'.$locale])
-                ->addSelect('key')
+                ->select(["translation->{$locale} as translated", 'key'])
                 ->pluck('translated', 'key')
                 ->all();
 

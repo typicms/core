@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TypiCMS\Modules\Core\Http\Controllers;
 
+use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -96,15 +97,47 @@ final class SearchPublicController extends BasePublicController
 
         $isTranslatable = method_exists($model, 'isTranslatableAttribute') && $model->isTranslatableAttribute($column) === true;
 
+        /** @var Connection $connection */
+        $connection = $query->getConnection();
+        $driver = $connection->getDriverName();
+
+        if ($driver === 'pgsql') {
+            $sql = $isTranslatable
+                ? "unaccent(\"{$column}\"::jsonb->>?) ILIKE unaccent(?)"
+                : "unaccent(\"{$column}\"::text) ILIKE unaccent(?)";
+            $bindings = $isTranslatable ? [app()->getLocale(), "%{$word}%"] : ["%{$word}%"];
+
+            $query->whereRaw($sql, $bindings);
+
+            return;
+        }
+
+        if ($driver === 'sqlite') {
+            $query->whereLike($isTranslatable ? "{$column}->".app()->getLocale() : $column, "%{$word}%");
+
+            return;
+        }
+
+        $collation = $driver === 'mariadb' ? '' : ' COLLATE '.$this->collation($connection);
+
         if ($isTranslatable) {
             $query->whereRaw(
-                "JSON_UNQUOTE(JSON_EXTRACT(`{$column}`, ?)) LIKE ? COLLATE utf8mb4_unicode_ci",
+                "JSON_UNQUOTE(JSON_EXTRACT(`{$column}`, ?)) LIKE ?{$collation}",
                 ['$.'.app()->getLocale(), "%{$word}%"],
             );
 
             return;
         }
 
-        $query->whereRaw("`{$column}` LIKE ? COLLATE utf8mb4_unicode_ci", ["%{$word}%"]);
+        $query->whereRaw("`{$column}` LIKE ?{$collation}", ["%{$word}%"]);
+    }
+
+    private function collation(Connection $connection): string
+    {
+        $configuredCollation = $connection->getConfig('collation');
+
+        return is_string($configuredCollation) && $configuredCollation !== ''
+            ? $configuredCollation
+            : 'utf8mb4_unicode_ci';
     }
 }

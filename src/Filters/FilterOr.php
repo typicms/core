@@ -25,7 +25,7 @@ class FilterOr implements Filter
         $query->where(function (Builder $query) use ($columns, $searchTerm, $locale): void {
             foreach ($columns as $column) {
                 if (! $this->isTranslatable($query->getModel(), $column)) {
-                    $query->orWhere($column, 'like', "%{$searchTerm}%");
+                    $query->orWhereLike($column, "%{$searchTerm}%");
 
                     continue;
                 }

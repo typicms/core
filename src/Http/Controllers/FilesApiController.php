@@ -25,9 +25,9 @@ final class FilesApiController extends BaseApiController
                 ->with('folder')
                 ->where(function (Builder $query) use ($searchTerm): void {
                     $query
-                        ->where('name', 'like', '%'.$searchTerm.'%')
-                        ->orWhere('title', 'like', '%'.$searchTerm.'%')
-                        ->orWhere('description', 'like', '%'.$searchTerm.'%');
+                        ->whereLike('name', "%{$searchTerm}%")
+                        ->orWhereLike('title', "%{$searchTerm}%")
+                        ->orWhereLike('description', "%{$searchTerm}%");
                 })
                 ->orderByRaw("type='f' desc")
                 ->orderBy('name');
