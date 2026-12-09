@@ -49,7 +49,7 @@ window.startRegistration = startRegistration;
 const messages = { fr, en, es };
 const i18n = new createI18n({
     legacy: false,
-    locale: window.TypiCMS.locale,
+    locale: window.TypiCMS?.locale ?? document.documentElement.lang,
     messages,
 });
 
