@@ -53,6 +53,7 @@ class HtmlSanitizer
         'blockquote' => [],
         'ul' => [], 'ol' => ['start', 'type'], 'li' => [],
         'dl' => [], 'dt' => [], 'dd' => [],
+        'details' => ['open'], 'summary' => [],
         'a' => ['href', 'target', 'rel'],
         'img' => ['src', 'alt', 'width', 'height'],
         'figure' => [], 'figcaption' => [],
