@@ -32,21 +32,24 @@
             &:first-child {
                 border-top-color: transparent !important;
             }
-            &::before {
+            .tree-node-gap {
+                transition: width 0.15s ease;
+            }
+            // Drawn around the hidden content: as wide as the dragged item.
+            .tree-node-title::before {
                 content: '';
                 position: absolute;
-                inset-block: 0;
-                inset-inline-start: calc(var(--spacer-3) - var(--spacer-2) + var(--tree-depth, 0) * 24px);
-                inset-inline-end: 0;
+                inset-block: 3px;
+                inset-inline: calc(-1 * var(--spacer-2) - 1px) calc(-1 * var(--spacer-3) - 1px);
+                visibility: visible;
                 background-color: var(--bg-2);
                 border-radius: var(--radius-5);
-                transition: inset-inline-start 0.15s ease;
             }
         }
     }
 
     .tree-node-gap {
-        width: calc(var(--tree-depth, 0) * 24px);
+        width: calc(var(--tree-depth, 0) * 28px);
         flex-shrink: 0;
     }
 
@@ -86,16 +89,22 @@
     // Same box as the placeholder; only the placeholder shows the landing depth.
     // !important: the library copies the row's computed styles inline onto the clone.
     [data-dnd-overlay] .tree-node {
-        width: auto !important;
-        margin: 0 0 0 calc(var(--spacer-3) - var(--spacer-2) + var(--tree-depth, 0) * 24px) !important;
+        width: fit-content !important;
+        height: auto !important;
+        // Same height and top as the placeholder's grey zone (border + 3px).
+        margin: 4px 0 0 calc(var(--spacer-3) - var(--spacer-2) + var(--tree-depth, 0) * 28px) !important;
+        border-block-width: 0 !important;
         padding-inline-start: var(--spacer-2) !important;
         border-color: transparent !important;
         border-radius: var(--radius-5) !important;
-        background-color: color-mix(in srgb, var(--bg-body) 50%, transparent) !important;
+        background-color: transparent !important;
         box-shadow: var(--box-shadow-lg);
         transition: margin-inline-start 0.25s ease !important;
         .tree-node-gap {
             display: none !important;
+        }
+        .tree-node-title {
+            padding-block: 1px !important;
         }
     }
 }

@@ -213,7 +213,7 @@ const numberOfCheckedModels = computed(() => {
 const { items: treeItems } = makeSortableTree(treeElement, {
     items: models,
     collapsed,
-    indentation: 24,
+    indentation: 28,
     nesting: 'offset',
     canNest: (node, parent) => !parent.isLeaf,
     onDrop: (event) => {
