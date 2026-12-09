@@ -1,13 +1,13 @@
 import { browserSupportsWebAuthn, startAuthentication, startRegistration } from '@simplewebauthn/browser';
 import { DnDProvider } from '@vue-dnd-kit/core';
-import Alert from 'bootstrap/js/dist/alert.js';
-import Collapse from 'bootstrap/js/dist/collapse.js';
-import Dialog from 'bootstrap/js/dist/dialog.js';
-import Drawer from 'bootstrap/js/dist/drawer.js';
-import Menu from 'bootstrap/js/dist/menu.js';
+import 'bootstrap/js/dist/alert.js';
+import 'bootstrap/js/dist/collapse.js';
+import 'bootstrap/js/dist/dialog.js';
+import 'bootstrap/js/dist/drawer.js';
+import 'bootstrap/js/dist/menu.js';
 import 'bootstrap/js/dist/otp-input.js';
-import Tab from 'bootstrap/js/dist/tab.js';
-import Tooltip from 'bootstrap/js/dist/tooltip.js';
+import 'bootstrap/js/dist/tab.js';
+import 'bootstrap/js/dist/tooltip.js';
 import mitt from 'mitt';
 import TomSelect from 'tom-select';
 import { createApp } from 'vue';
@@ -52,7 +52,7 @@ window.startRegistration = startRegistration;
 const messages = { fr, en, es };
 const i18n = new createI18n({
     legacy: false,
-    locale: window.TypiCMS.locale,
+    locale: window.TypiCMS?.locale ?? document.documentElement.lang,
     messages,
 });
 
