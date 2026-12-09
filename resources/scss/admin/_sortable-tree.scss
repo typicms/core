@@ -1,57 +1,58 @@
-@use 'bootstrap/scss/bootstrap' as bs;
-
 @layer custom {
-    .sl-vue-tree-next {
+    .tree {
         position: relative;
+        margin: 0;
+        padding: 0;
+        list-style: none;
         cursor: default;
         user-select: none;
     }
 
-    .sl-vue-tree-next-root > .sl-vue-tree-next-nodes-list {
+    .tree-node {
         position: relative;
-    }
+        display: flex;
+        flex-direction: row;
+        line-height: 28px;
+        border: 1px solid transparent;
+        border-top-color: var(--border-color);
+        padding-left: var(--spacer-3);
+        padding-right: var(--spacer-3);
+        background-color: var(--bg-body);
 
-    .sl-vue-tree-next-node {
-        &-item {
-            position: relative;
-            display: flex;
-            flex-direction: row;
-            line-height: 28px;
-            border: 1px solid transparent;
-            border-top-color: var(--border-color);
-            padding-left: var(--spacer-3);
-            padding-right: var(--spacer-3);
+        &:first-child {
+            border-top-color: transparent;
+        }
+
+        // The slot starts at the depth the item will land at.
+        &[data-dnd-placeholder] {
+            background-color: transparent;
+            // Keeps the row separator, which the generic placeholder rule removes.
+            border-top-color: var(--border-color) !important;
+            border-radius: 0;
+            &:first-child {
+                border-top-color: transparent !important;
+            }
+            &::before {
+                content: '';
+                position: absolute;
+                inset-block: 0;
+                inset-inline-start: calc(var(--spacer-3) - var(--spacer-2) + var(--tree-depth, 0) * 24px);
+                inset-inline-end: 0;
+                background-color: var(--bg-2);
+                border-radius: var(--radius-5);
+                transition: inset-inline-start 0.15s ease;
+            }
         }
     }
 
-    .sl-vue-tree-next:first-child > .sl-vue-tree-next-nodes-list > .sl-vue-tree-next-node:first-child > .sl-vue-tree-next-node-item {
-        border-top-color: transparent;
-    }
-
-    .sl-vue-tree-next-node-item.sl-vue-tree-next-cursor-inside {
-        background-color: var(--bg-3);
-        .title {
-            cursor: default !important;
-        }
-    }
-
-    .sl-vue-tree-next-cursor {
-        position: absolute;
-        background-color: var(--border-color);
-        height: 3px;
-        width: 100%;
-    }
-
-    .sl-vue-tree-next-gap {
-        width: 25px;
-        min-height: 1px;
+    .tree-node-gap {
+        width: calc(var(--tree-depth, 0) * 24px);
         flex-shrink: 0;
     }
 
-    .sl-vue-tree-next-toggle {
+    .tree-node-toggle {
         position: absolute;
         display: flex;
-        margin-left: -1.5rem;
     }
 
     .tree-toggle-btn {
@@ -61,22 +62,8 @@
         height: 1.125rem;
     }
 
-    .sl-vue-tree-next-sidebar {
-        margin-left: auto;
-    }
-
-    .sl-vue-tree-next-drag-info {
-        position: absolute;
-        background-color: var(--fg-body);
-        opacity: 0.5;
-        border-radius: var(--radius-5);
-        margin-left: 1.25rem;
-        margin-bottom: 1.25rem;
-        padding: 0.25rem 0.5rem;
-        color: var(--bg-body);
-    }
-
-    .sl-vue-tree-next-title {
+    .tree-node-title {
+        position: relative;
         display: flex;
         padding: 4px 0;
         align-items: center;
@@ -84,12 +71,31 @@
         div {
             margin: 0 2px;
         }
+        .tree-node-toggle {
+            margin: 0 0 0 -1.5rem;
+        }
         .title {
-            margin-right: .5rem;
+            margin-right: 0.5rem;
             cursor: move;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+    }
+
+    // Same box as the placeholder; only the placeholder shows the landing depth.
+    // !important: the library copies the row's computed styles inline onto the clone.
+    [data-dnd-overlay] .tree-node {
+        width: auto !important;
+        margin: 0 0 0 calc(var(--spacer-3) - var(--spacer-2) + var(--tree-depth, 0) * 24px) !important;
+        padding-inline-start: var(--spacer-2) !important;
+        border-color: transparent !important;
+        border-radius: var(--radius-5) !important;
+        background-color: color-mix(in srgb, var(--bg-body) 50%, transparent) !important;
+        box-shadow: var(--box-shadow-lg);
+        transition: margin-inline-start 0.25s ease !important;
+        .tree-node-gap {
+            display: none !important;
         }
     }
 }

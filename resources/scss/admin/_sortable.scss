@@ -1,16 +1,19 @@
 @layer custom {
-    body.drag-active {
-        user-select: none;
-        cursor: grabbing;
-    }
-
-    .sortable-ghost {
-        visibility: hidden;
-    }
-
-    .sortable-drag {
-        box-shadow: var(--box-shadow-lg);
+    // An empty slot where the dragged item will land. !important beats the library's
+    // unlayered `opacity: 0.4`.
+    [data-dnd-placeholder] {
         opacity: 1 !important;
+        background-color: var(--bg-2);
+        border-color: transparent !important;
+        border-radius: var(--radius-5);
+        > * {
+            visibility: hidden;
+        }
+    }
+
+    [data-dnd-overlay] tr {
+        background-color: var(--bg-body);
+        box-shadow: var(--box-shadow-lg);
         td {
             border-bottom-color: transparent !important;
         }

@@ -96,25 +96,11 @@
                             <slot name="columns" :sort-array="sortArray"></slot>
                         </tr>
                     </thead>
-                    <Draggable
-                        v-if="canDrag"
-                        :list="data.data"
-                        tag="tbody"
-                        handle=".drag-handle"
-                        item-key="id"
-                        :force-fallback="true"
-                        ghost-class="sortable-ghost"
-                        chosen-class="sortable-chosen"
-                        drag-class="sortable-drag"
-                        @start="onDragStart"
-                        @end="onDragEnd"
-                    >
-                        <template #item="{ element: model }">
-                            <tr>
-                                <slot name="table-row" :checked-models="checkedItems" :loading="loading" :model="model" :sort-array="sortArray"></slot>
-                            </tr>
-                        </template>
-                    </Draggable>
+                    <tbody v-if="canDrag" ref="sortableBody">
+                        <sortable-item v-for="model in sortableModels" :key="model.id" :item="model" handle=".drag-handle" tag="tr">
+                            <slot name="table-row" :checked-models="checkedItems" :loading="loading" :model="model" :sort-array="sortArray"></slot>
+                        </sortable-item>
+                    </tbody>
                     <tbody v-else>
                         <tr v-for="model in filteredItems" :key="model.id">
                             <slot name="table-row" :checked-models="checkedItems" :loading="loading" :model="model" :sort-array="sortArray"></slot>
@@ -129,9 +115,9 @@
 
 <script setup>
 import { SearchIcon, SheetIcon } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { makeSortableList } from '@vue-dnd-kit/core';
+import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Draggable from 'vuedraggable';
 
 import fetcher from '../admin/fetcher';
 import toast from '../admin/toast.ts';
@@ -140,6 +126,7 @@ import ItemListActions from './ItemListActions.vue';
 import ItemListPagination from './ItemListPagination.vue';
 import ItemListPerPage from './ItemListPerPage.vue';
 import ItemListSelector from './ItemListSelector.vue';
+import SortableItem from './SortableItem.vue';
 
 const { t } = useI18n();
 
@@ -338,6 +325,17 @@ const numberOfCheckedModels = computed(() => {
 });
 
 const canDrag = computed(() => props.draggable && sortArray.value.length === 1 && sortArray.value[0] === 'position');
+
+const { items: sortableModels } = makeSortableList(useTemplateRef('sortableBody'), {
+    items: computed({
+        get: () => data.value.data,
+        set: (models) => {
+            data.value.data = models;
+        },
+    }),
+    axis: 'y',
+    onDrop: () => nextTick(savePositions),
+});
 
 async function fetchData() {
     startLoading();
@@ -634,31 +632,7 @@ async function toggleStatus(model) {
     }
 }
 
-function onDragStart(evt) {
-    document.body.classList.add('drag-active');
-
-    const sourceWidths = Array.from(evt.item.children).map((cell) => cell.getBoundingClientRect().width);
-
-    requestAnimationFrame(() => {
-        const clone = document.querySelector('.sortable-drag');
-        if (!clone) {
-            return;
-        }
-        Array.from(clone.children).forEach((cell, i) => {
-            const width = sourceWidths[i];
-            if (width === undefined) {
-                return;
-            }
-            cell.style.width = width + 'px';
-            cell.style.minWidth = width + 'px';
-            cell.style.maxWidth = width + 'px';
-        });
-    });
-}
-
-async function onDragEnd() {
-    document.body.classList.remove('drag-active');
-
+async function savePositions() {
     const offset = props.pagination ? (data.value.current_page - 1) * data.value.per_page : 0;
     const updates = [];
 

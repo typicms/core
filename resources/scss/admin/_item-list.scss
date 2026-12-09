@@ -5,6 +5,11 @@
 @layer custom {
     .item-list {
         @extend .body;
+    }
+
+    // The drag overlay is rendered outside .item-list.
+    .item-list,
+    [data-dnd-overlay] {
         .check {
             --check-size: 1rem;
             --check-margin-block: 0;
@@ -14,6 +19,9 @@
             --switch-height: 1rem;
             --switch-margin-block: 0;
         }
+    }
+
+    .item-list {
         &-header {
             @extend .header;
             &-bordered {

@@ -25,12 +25,14 @@
     <x-core::navbar :$page :$model />
 
     <div id="app" class="main">
-        @isset($sidebar)
-            {{ $sidebar }}
-        @else
-            @include('admin.core._sidebar')
-        @endisset
-        <div class="content">{{ $slot }}</div>
+        <dnd-provider>
+            @isset($sidebar)
+                {{ $sidebar }}
+            @else
+                @include('admin.core._sidebar')
+            @endisset
+            <div class="content">{{ $slot }}</div>
+        </dnd-provider>
     </div>
 
     @include('admin.core._javascript')

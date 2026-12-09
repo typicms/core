@@ -63,56 +63,66 @@
             </div>
         </div>
         <div class="item-list-body">
-            <sl-vue-tree-next ref="slVueTree" v-model="models" @drop="drop" @toggle="toggle">
-                <template #title="{ node }">
-                    <input
-                        v-if="$can('delete ' + table) || $can('update ' + table)"
-                        :checked="isChecked(node.data)"
-                        class="check me-3"
-                        type="checkbox"
-                        @change="toggleCheck(node)"
-                        @click="captureModifierKeys($event)"
-                    />
+            <ol ref="treeElement" class="tree">
+                <sortable-item
+                    v-for="node in treeItems"
+                    :id="node.key"
+                    :key="node.key"
+                    :disabled="!$can('update ' + table)"
+                    :style="{ '--tree-depth': node.depth }"
+                    class="tree-node"
+                    handle=".title"
+                    tag="li"
+                >
+                    <span class="tree-node-gap"></span>
+                    <div class="tree-node-title">
+                        <div class="tree-node-toggle">
+                            <button
+                                v-if="node.hasChildren"
+                                :aria-expanded="!node.collapsed"
+                                :aria-label="node.collapsed ? t('Expand') : t('Collapse')"
+                                class="btn-text theme-secondary btn-sm tree-toggle-btn"
+                                type="button"
+                                @click="toggle(node.item, $event)"
+                            >
+                                <chevron-right-icon v-if="node.collapsed" size="18" />
+                                <chevron-down-icon v-else size="18" />
+                            </button>
+                        </div>
 
-                    <a v-if="$can('update ' + table)" :href="table + '/' + node.data.id + '/edit'" class="btn-solid theme-secondary btn-xs me-3 ms-1">
-                        {{ t('Edit') }}
-                    </a>
-
-                    <div class="switch me-3">
                         <input
-                            :checked="(translatable ? node.data.status_translated : node.data.status) === 1"
-                            :aria-label="t('Published')"
-                            role="switch"
-                            switch
+                            v-if="$can('delete ' + table) || $can('update ' + table)"
+                            :checked="isChecked(node.item.data)"
+                            class="check me-3"
                             type="checkbox"
-                            @change="toggleStatus(node)"
+                            @click="toggleCheck(node.item, $event)"
                         />
+
+                        <a v-if="$can('update ' + table)" :href="table + '/' + node.item.data.id + '/edit'" class="btn-solid theme-secondary btn-xs me-3 ms-1">
+                            {{ t('Edit') }}
+                        </a>
+
+                        <div class="switch me-3">
+                            <input
+                                :checked="(translatable ? node.item.data.status_translated : node.item.data.status) === 1"
+                                :aria-label="t('Published')"
+                                role="switch"
+                                switch
+                                type="checkbox"
+                                @change="toggleStatus(node.item)"
+                            />
+                        </div>
+                        <house-icon v-if="node.item.data.is_home" class="fg-secondary me-1" size="16" />
+                        <lock-icon v-if="node.item.data.private" class="fg-secondary me-1" size="16" />
+                        <div class="title">{{ translatable ? node.item.data.title_translated : node.item.data.title }}</div>
+                        <corner-right-down-icon v-if="node.item.data.redirect" class="fg-secondary mt-2" size="16" />
+
+                        <a v-if="node.item.data.module" :href="'/admin/' + node.item.data.module" class="btn-xs btn-solid theme-warning rounded-pill fw-semibold pt-0 pb-0">
+                            {{ t(node.item.data.module.charAt(0).toUpperCase() + node.item.data.module.slice(1)) }}
+                        </a>
                     </div>
-                    <house-icon v-if="node.data.is_home" class="fg-secondary me-1" size="16" />
-                    <lock-icon v-if="node.data.private" class="fg-secondary me-1" size="16" />
-                    <div class="title">{{ translatable ? node.data.title_translated : node.data.title }}</div>
-                    <corner-right-down-icon v-if="node.data.redirect" class="fg-secondary mt-2" size="16" />
-
-                    <a v-if="node.data.module" :href="'/admin/' + node.data.module" class="btn-xs btn-solid theme-warning rounded-pill fw-semibold pt-0 pb-0">
-                        {{ t(node.data.module.charAt(0).toUpperCase() + node.data.module.slice(1)) }}
-                    </a>
-                </template>
-
-                <template #toggle="{ node }">
-                    <button
-                        v-if="node.children.length > 0"
-                        type="button"
-                        class="btn-text theme-secondary btn-sm tree-toggle-btn"
-                        :aria-label="node.isExpanded ? t('Collapse') : t('Expand')"
-                        :aria-expanded="node.isExpanded"
-                        tabindex="0"
-                    >
-                        <chevron-down-icon v-if="node.isExpanded" size="18" />
-                        <chevron-right-icon v-else size="18" />
-                    </button>
-                    <span v-else class="tree-toggle-placeholder" />
-                </template>
-            </sl-vue-tree-next>
+                </sortable-item>
+            </ol>
         </div>
         <MenulinksStatusDialog v-if="table === 'pages' && $can('update menulinks')" ref="menulinksStatusDialog" />
     </div>
@@ -120,8 +130,8 @@
 
 <script setup>
 import { ChevronDownIcon, ChevronRightIcon, CornerRightDownIcon, HouseIcon, LockIcon, SearchIcon } from '@lucide/vue';
-import { SlVueTreeNext } from 'sl-vue-tree-next';
-import { computed, ref, useTemplateRef } from 'vue';
+import { makeSortableTree } from '@vue-dnd-kit/core';
+import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import fetcher from '../admin/fetcher';
@@ -129,6 +139,7 @@ import toast from '../admin/toast.ts';
 
 import ItemListActions from './ItemListActions.vue';
 import MenulinksStatusDialog from './MenulinksStatusDialog.vue';
+import SortableItem from './SortableItem.vue';
 
 const { t } = useI18n();
 
@@ -171,8 +182,8 @@ const loading = ref(false);
 const models = ref([]);
 const total = ref(null);
 const checkedItems = ref([]);
-const slVueTree = useTemplateRef('slVueTree');
-const lastClickEvent = ref(null);
+const collapsed = ref(new Set());
+const treeElement = useTemplateRef('treeElement');
 const menulinksStatusDialog = useTemplateRef('menulinksStatusDialog');
 
 const searchQuery = computed(() => {
@@ -199,14 +210,65 @@ const numberOfCheckedModels = computed(() => {
     return checkedItems.value.length;
 });
 
+const { items: treeItems } = makeSortableTree(treeElement, {
+    items: models,
+    collapsed,
+    indentation: 24,
+    nesting: 'offset',
+    canNest: (node, parent) => !parent.isLeaf,
+    onDrop: (event) => {
+        expandParent(event.to.parentKey);
+        indentOverlay(event.to.parentKey);
+        nextTick(() => drop(event));
+    },
+});
+
+// The overlay keeps the indent it had when the drag started: give it the new one,
+// so it lands on the row instead of where the row was.
+function indentOverlay(parentId) {
+    const overlayNode = document.querySelector('[data-dnd-overlay] .tree-node');
+    if (!overlayNode) {
+        return;
+    }
+    const parent = parentId === null ? null : treeItems.value.find((node) => node.key === parentId);
+    overlayNode.style.setProperty('--tree-depth', String(parent ? parent.depth + 1 : 0));
+}
+
+// Expanded before the drop is written, so the drop animation lands on the visible row.
+function expandParent(parentId) {
+    if (parentId === null || !collapsed.value.has(parentId)) {
+        return;
+    }
+    const preferences = {};
+    setCollapsed(findNode(parentId), false, preferences);
+    savePreferences(preferences);
+}
+
 fetchData();
 
 function isChecked(model) {
     return checkedItems.value.some((item) => item.id === model.id);
 }
 
-function captureModifierKeys(event) {
-    lastClickEvent.value = event;
+function traverse(nodes, callback) {
+    nodes.forEach((node) => {
+        callback(node);
+        traverse(node.children ?? [], callback);
+    });
+}
+
+function findNode(id) {
+    let found = null;
+    traverse(models.value, (node) => {
+        if (node.id === id) {
+            found = node;
+        }
+    });
+    return found;
+}
+
+function hasChildren(node) {
+    return (node.children ?? []).length > 0;
 }
 
 function checkNone() {
@@ -224,6 +286,13 @@ async function fetchData() {
         const data = await response.json();
         models.value = data.models;
         total.value = data.total;
+        const collapsedIds = new Set();
+        traverse(models.value, (node) => {
+            if (!node.isExpanded) {
+                collapsedIds.add(node.id);
+            }
+        });
+        collapsed.value = collapsedIds;
         stopLoading();
     } catch (error) {
         toast.error(t(error.message) || t('An error occurred with the data fetch.'));
@@ -364,12 +433,10 @@ async function setStatus(status) {
 
     // Update local data first
     checkedItems.value.forEach((checkedModel) => {
-        slVueTree.value.traverse((node) => {
-            if (node.data.id === checkedModel.id) {
-                node.data[statusVar] = status;
-                slVueTree.value.updateNode({ path: node.path, patch: node });
-            }
-        });
+        const node = findNode(checkedModel.id);
+        if (node) {
+            node.data[statusVar] = status;
+        }
     });
 
     startLoading();
@@ -411,43 +478,24 @@ async function setStatus(status) {
     }
 }
 
-async function drop(draggingNodes, position) {
-    let list = [];
-    const draggedNode = draggingNodes[0];
-    let parentId = position.node.data.parent_id;
-    if (position.placement === 'inside') {
-        parentId = position.node.data.id;
-    }
+async function drop(event) {
+    const movedId = event.keys[0];
+    const parentId = event.to.parentKey;
+    const parent = parentId === null ? null : findNode(parentId);
+    const siblings = parent ? parent.children : models.value;
 
-    slVueTree.value.traverse((node) => {
-        if (node.data.id === draggedNode.data.id) {
-            node.data.parent_id = parentId;
+    const list = siblings.map((node) => {
+        node.data.parent_id = parentId;
+        if (parent?.data.private) {
+            node.data.private = true;
         }
-        if (parentId !== null) {
-            if (node.data.id === parentId) {
-                list = node.children.map((item) => {
-                    item.data.parent_id = parentId;
-                    if (node.data.private) {
-                        item.data.private = true;
-                    }
-                    return item.data;
-                });
-            }
-        } else {
-            if (node.data.parent_id === null) {
-                list.push(node.data);
-            }
-        }
+        return node.data;
     });
 
-    const data = {
-        moved: draggedNode.data.id,
-        item: list,
-    };
     try {
         const response = await fetcher(props.urlBase + '/sort', {
             method: 'POST',
-            body: JSON.stringify(data),
+            body: JSON.stringify({ moved: movedId, item: list }),
         });
         if (!response.ok) {
             const responseData = await response.json();
@@ -458,28 +506,44 @@ async function drop(draggingNodes, position) {
     }
 }
 
-async function toggle(node, event) {
-    const data = {};
-    data[props.title.toLowerCase() + '_' + node.data.id + '_collapsed'] = node.isExpanded;
+function setCollapsed(node, isCollapsed, preferences) {
+    const nextCollapsed = new Set(collapsed.value);
+    if (isCollapsed) {
+        nextCollapsed.add(node.id);
+    } else {
+        nextCollapsed.delete(node.id);
+    }
+    collapsed.value = nextCollapsed;
+    preferences[props.title.toLowerCase() + '_' + node.id + '_collapsed'] = isCollapsed;
+}
 
-    // Check if Option key (altKey) is pressed to expand/collapse all children
-    if (event && event.altKey) {
-        // Recursively set expansion state for all children
-        slVueTree.value.traverse((childNode, childModel) => {
-            // Check if this node is a descendant of the target node
-            if (childNode.pathStr.startsWith(node.pathStr.slice(0, -1)) && childNode.pathStr !== node.pathStr) {
-                if (!childNode.isLeaf) {
-                    childModel.isExpanded = !node.isExpanded;
-                    data[props.title.toLowerCase() + '_' + childModel.data.id + '_collapsed'] = node.isExpanded;
-                }
+async function toggle(node, event) {
+    const isCollapsed = !collapsed.value.has(node.id);
+    const preferences = {};
+
+    setCollapsed(node, isCollapsed, preferences);
+
+    // Option key (altKey) expands or collapses all descendants.
+    if (event?.altKey) {
+        traverse(node.children ?? [], (childNode) => {
+            if (hasChildren(childNode)) {
+                setCollapsed(childNode, isCollapsed, preferences);
             }
         });
+    }
+
+    await savePreferences(preferences);
+}
+
+async function savePreferences(preferences) {
+    if (Object.keys(preferences).length === 0) {
+        return;
     }
 
     try {
         const response = await fetcher('/api/users/current/update-preferences', {
             method: 'POST',
-            body: JSON.stringify(data),
+            body: JSON.stringify(preferences),
         });
         if (!response.ok) {
             const responseData = await response.json();
@@ -490,59 +554,47 @@ async function toggle(node, event) {
     }
 }
 
-function toggleCheck(node) {
-    const model = node.data;
-    const index = checkedItems.value.findIndex((item) => item.id === model.id);
-    const isChecking = index === -1;
+function toggleCheck(node, event) {
+    const isChecking = !isChecked(node.data);
 
-    if (index > -1) {
-        checkedItems.value.splice(index, 1);
-    } else {
-        checkedItems.value.push(model);
+    setChecked(node.data, isChecking);
+
+    // Option key (altKey) expands the node and checks or unchecks all descendants.
+    if (!event.altKey || !hasChildren(node)) {
+        return;
     }
 
-    // Check if Option key (altKey) is pressed to expand and check/uncheck all children
-    if (lastClickEvent.value && lastClickEvent.value.altKey) {
-        if (node && node.children && node.children.length > 0) {
-            // Expand the node if it has children and we're checking
-            if (!node.isExpanded) {
-                toggle(node, lastClickEvent.value);
-                node.isExpanded = true;
-                slVueTree.value.updateNode({ path: node.path, patch: node });
-            }
-
-            // Recursively check/uncheck all children
-            const checkChildren = (currentNode) => {
-                if (currentNode.children && currentNode.children.length > 0) {
-                    for (const childNode of currentNode.children) {
-                        // Expand child nodes if they have children
-                        if (childNode.children && childNode.children.length > 0 && !childNode.isExpanded) {
-                            childNode.isExpanded = true;
-                            slVueTree.value.updateNode({ path: childNode.path, patch: childNode });
-                        }
-                        const childIndex = checkedItems.value.findIndex((item) => item.id === childNode.data.id);
-                        const isChildChecked = childIndex > -1;
-
-                        if (isChecking && !isChildChecked) {
-                            checkedItems.value.push(childNode.data);
-                        } else if (!isChecking && isChildChecked) {
-                            checkedItems.value.splice(childIndex, 1);
-                        }
-
-                        // Recursively process children
-                        checkChildren(childNode);
-                    }
-                }
-            };
-
-            checkChildren(node);
+    const preferences = {};
+    const expand = (currentNode) => {
+        if (hasChildren(currentNode) && collapsed.value.has(currentNode.id)) {
+            setCollapsed(currentNode, false, preferences);
         }
+    };
+
+    expand(node);
+    traverse(node.children, (childNode) => {
+        expand(childNode);
+        setChecked(childNode.data, isChecking);
+    });
+
+    savePreferences(preferences);
+}
+
+function setChecked(model, checked) {
+    const index = checkedItems.value.findIndex((item) => item.id === model.id);
+
+    if (checked && index === -1) {
+        checkedItems.value.push(model);
+    }
+    if (!checked && index > -1) {
+        checkedItems.value.splice(index, 1);
     }
 }
 
 async function toggleStatus(node) {
-    const originalNode = JSON.parse(JSON.stringify(node)),
-        status = props.translatable ? parseInt(node.data.status_translated) : parseInt(node.data.status) || 0,
+    const statusVar = props.translatable ? 'status_translated' : 'status',
+        originalStatus = node.data[statusVar],
+        status = parseInt(originalStatus) || 0,
         newStatus = Math.abs(status - 1),
         data = {
             status: {},
@@ -551,13 +603,11 @@ async function toggleStatus(node) {
 
     if (props.translatable) {
         data.status[contentLocale.value] = newStatus;
-        node.data.status_translated = newStatus;
     } else {
         data.status = newStatus;
-        node.data.status = newStatus;
     }
+    node.data[statusVar] = newStatus;
 
-    slVueTree.value.updateNode({ path: node.path, patch: node });
     try {
         const response = await fetcher(props.urlBase + '/' + node.data.id, {
             method: 'PATCH',
@@ -569,7 +619,7 @@ async function toggleStatus(node) {
         }
         toast.success(t('Item is ' + label + '.'));
     } catch (error) {
-        slVueTree.value.updateNode({ path: node.path, patch: originalNode });
+        node.data[statusVar] = originalStatus;
         toast.error(t(error.message) || t('Sorry, an error occurred.'));
         return;
     }

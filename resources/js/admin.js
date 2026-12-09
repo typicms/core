@@ -1,4 +1,5 @@
 import { browserSupportsWebAuthn, startAuthentication, startRegistration } from '@simplewebauthn/browser';
+import { DnDProvider } from '@vue-dnd-kit/core';
 import Alert from 'bootstrap/js/dist/alert.js';
 import Collapse from 'bootstrap/js/dist/collapse.js';
 import Dialog from 'bootstrap/js/dist/dialog.js';
@@ -61,6 +62,7 @@ window.emitter = emitter;
 const { formatDate, formatDateTime, formatDateRange, $can } = useHelpers();
 
 const app = createApp()
+    .component('DndProvider', DnDProvider)
     .component('ItemListColumnHeader', ItemListColumnHeader)
     .component('ItemList', ItemList)
     .component('ItemListTree', ItemListTree)
