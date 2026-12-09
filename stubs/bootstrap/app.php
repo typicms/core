@@ -66,7 +66,6 @@ return Application::configure(basePath: dirname(__DIR__))
             StartSession::class,
             ShareErrorsFromSession::class,
             PreventRequestForgery::class,
-            SubstituteBindings::class,
 
             Authenticate::class,
 
@@ -78,6 +77,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
             JavaScriptData::class,
             UserPrefs::class,
+
+            SubstituteBindings::class,
         ]);
         $middleware->redirectGuestsTo(fn (Request $request): string => route(
             ($request->getPreferredLanguage(enabledLocales()) ?? mainLocale()).'::login',
