@@ -6,6 +6,7 @@ namespace TypiCMS\Modules\Core\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use TypiCMS\Modules\Core\Models\File;
 use TypiCMS\Modules\Core\Models\User;
 use TypiCMS\Modules\Core\Services\FileUploader;
 
@@ -23,6 +24,7 @@ class JavaScriptData
             'max_file_upload_size' => config('typicms.max_file_upload_size'),
             'allowed_file_extensions' => FileUploader::SAFE_EXTENSIONS,
             'compressor_js_configuration' => config('typicms.compressor_js_configuration'),
+            'file_locales' => File::locales(),
         ];
         foreach (locales() as $locale) {
             $data['locales'][] = [
