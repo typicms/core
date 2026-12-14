@@ -59,7 +59,7 @@
                     :label="__('Subpage of')"
                     name="parent_id"
                     :options="new Page()->allForSelect(withPagesLinkedToAModule: false)"
-                    :default-value="$model->parent_id"
+                    :default-value="(string) $model->parent_id"
                 />
             @endif
 

@@ -93,6 +93,13 @@ test('the page create form preselects the parent page given in the query string'
         ->assertSee('<option value="'.$parent->id.'" selected', false);
 });
 
+test('the page create form opens without a parent page', function (): void {
+    $this->actingAs($this->superuser)
+        ->get(route('admin::create-page'))
+        ->assertOk()
+        ->assertSee('name="parent_id"', false);
+});
+
 test('the menu link create form presets the parent menu link given in the query string', function (): void {
     $menu = Menu::query()->create(['name' => 'menulink-create-child-test', 'status' => ['en' => 1]]);
 
@@ -106,4 +113,12 @@ test('the menu link create form presets the parent menu link given in the query 
         ->get(route('admin::create-menulink', ['menu' => $menu->id, 'parent_id' => $parent->id]))
         ->assertOk()
         ->assertSee('name="parent_id" value="'.$parent->id.'"', false);
+});
+
+test('the menu link create form opens without a parent menu link', function (): void {
+    $menu = Menu::query()->create(['name' => 'menulink-create-root-test', 'status' => ['en' => 1]]);
+
+    $this->actingAs($this->superuser)
+        ->get(route('admin::create-menulink', ['menu' => $menu->id]))
+        ->assertOk();
 });
