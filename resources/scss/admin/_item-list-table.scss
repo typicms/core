@@ -100,6 +100,11 @@
         background-color: var(--success-base);
     }
 
+    .item-list-row-actions-group .menu {
+        line-height: var(--body-line-height);
+        white-space: nowrap;
+    }
+
     .item-list-edit-link {
         color: inherit;
         font-weight: 500;
