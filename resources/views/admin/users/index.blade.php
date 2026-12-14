@@ -63,11 +63,18 @@
             </td>
             <td v-if="$can('impersonate users')">
                 <a
-                    class="btn-impersonate btn-link btn-sm fg-secondary"
-                    title="Impersonate"
+                    class="btn-text theme-secondary btn-xs btn-icon"
+                    title="{{ __('Impersonate') }}"
+                    aria-label="{{ __('Impersonate') }}"
                     onclick="if(!confirm('{{ __('Impersonate this user?') }}'))return false"
                     :href="'/admin/users/' + model.id + '/impersonate'"
-                ></a>
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 11c-1.5 0-2.5.5-3 2" />
+                        <path d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
+                        <path d="M6 11c1.5 0 2.5.5 3 2" />
+                    </svg>
+                </a>
             </td>
             <td>
                 <item-list-edit-link
