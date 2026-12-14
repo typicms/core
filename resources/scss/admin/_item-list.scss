@@ -43,6 +43,9 @@
             &:has(> .table-responsive) {
                 padding-block: 0;
             }
+            &:not(:has(+ .item-list-pagination)) > .table-responsive {
+                padding-bottom: var(--card-spacer-y);
+            }
             > .table-responsive {
                 position: relative;
                 padding-top: var(--card-spacer-y);

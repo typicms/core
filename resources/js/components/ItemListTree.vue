@@ -94,6 +94,9 @@
                             {{ translatable ? node.item.data.title_translated : node.item.data.title }}
                         </a>
                         <div v-else class="title">{{ translatable ? node.item.data.title_translated : node.item.data.title }}</div>
+                        <span v-if="node.item.data.redirect" :title="t('Redirect to first child')" class="d-flex fg-secondary me-1">
+                            <corner-down-right-icon :aria-label="t('Redirect to first child')" class="mt-1" role="img" size="16" />
+                        </span>
                         <div v-if="node.hasChildren" class="tree-node-toggle" @click.stop>
                             <button
                                 :aria-expanded="!node.collapsed"
@@ -106,7 +109,6 @@
                                 <chevron-down-icon v-else size="18" />
                             </button>
                         </div>
-                        <corner-right-down-icon v-if="node.item.data.redirect" class="fg-secondary mt-2" size="16" />
 
                         <a v-if="node.item.data.module" :href="'/admin/' + node.item.data.module" class="btn-xs btn-subtle theme-info rounded-pill fw-semibold pt-0 pb-0 tree-node-module">
                             {{ t(node.item.data.module.charAt(0).toUpperCase() + node.item.data.module.slice(1)) }}
@@ -134,7 +136,7 @@
 </template>
 
 <script setup>
-import { ChevronDownIcon, ChevronRightIcon, CornerRightDownIcon, HouseIcon, LockIcon, SearchIcon } from '@lucide/vue';
+import { ChevronDownIcon, ChevronRightIcon, CornerDownRightIcon, HouseIcon, LockIcon, SearchIcon } from '@lucide/vue';
 import { makeSortableTree } from '@vue-dnd-kit/core';
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
