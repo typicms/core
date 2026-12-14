@@ -71,6 +71,7 @@
                     class="tree-node"
                     handle=".tree-node-handle"
                     tag="li"
+                    @pointerdown.capture="rememberPress"
                     @click="selectNode(node.item, $event)"
                 >
                     <span class="tree-node-gap"></span>
@@ -564,11 +565,18 @@ async function savePreferences(preferences) {
     }
 }
 
+// A press on the handle is released on the row: its click targets the row, not the handle.
+let pressedOnHandle = false;
+
+function rememberPress(event) {
+    pressedOnHandle = event.target.closest('.tree-node-handle') !== null;
+}
+
 function selectNode(node, event) {
     if (!($can('update ' + props.table) || $can('delete ' + props.table))) {
         return;
     }
-    if (event.target.closest('a, button, input, label, .tree-node-handle')) {
+    if (pressedOnHandle || event.target.closest('a, button, input, label, .tree-node-handle')) {
         return;
     }
     toggleCheck(node, event);
