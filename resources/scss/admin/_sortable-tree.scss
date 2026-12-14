@@ -35,7 +35,7 @@
         &::before {
             position: absolute;
             inset-block: calc(3px + var(--border-width)) 3px;
-            inset-inline: calc(var(--spacer-3) - var(--spacer-2) + var(--tree-depth, 0) * 28px) calc(var(--spacer-3) - var(--spacer-2));
+            inset-inline: calc(var(--tree-depth, 0) * 28px) calc(var(--spacer-3) - var(--spacer-2));
             z-index: -1;
             border-radius: var(--radius-5);
         }
@@ -127,8 +127,7 @@
         width: auto !important;
         height: auto !important;
         // Same box as the placeholder's grey zone, to the end of the row.
-        margin: calc(3px + var(--border-width)) calc(var(--spacer-3) - var(--spacer-2)) 0 calc(var(--spacer-3) - var(--spacer-2) + var(--tree-depth, 0) * 28px) !important;
-        padding-inline-start: var(--spacer-2) !important;
+        margin: calc(3px + var(--border-width)) calc(var(--spacer-3) - var(--spacer-2)) 0 calc(var(--tree-depth, 0) * 28px) !important;
         border-radius: var(--radius-5) !important;
         background-color: transparent !important;
         box-shadow: var(--box-shadow-lg);
