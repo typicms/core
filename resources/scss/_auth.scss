@@ -55,9 +55,8 @@
             }
         }
         .alert-not-a-member {
-            @include bordered-card-edge(bottom);
+            @include inset-cap(bottom);
             padding: 1.25rem;
-            background-color: var(--bg-2);
         }
     }
 

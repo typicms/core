@@ -1,7 +1,8 @@
-@mixin bordered-card-edge($position: top) {
-    $outer-radius: max(0px, calc(var(--card-inner-border-radius) - 0.25rem));
+@mixin inset-cap($position: top, $container-radius: var(--card-inner-border-radius)) {
+    $outer-radius: max(0px, calc(#{$container-radius} - 0.25rem));
     $inner-radius: var(--radius-5);
-    border: var(--card-border-width) solid var(--card-border-color);
+    border: var(--card-border-width, var(--border-width)) solid var(--card-border-color, var(--border-color));
+    background-color: var(--bg-1);
     @if $position == top {
         border-radius: $outer-radius $outer-radius $inner-radius $inner-radius;
         margin: 0.25rem 0.25rem 0 0.25rem;

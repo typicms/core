@@ -34,7 +34,7 @@
         }
 
         .dialog &-header {
-            @include bordered-card-edge(top);
+            @include inset-cap(top, $container-radius: var(--dialog-inner-border-radius));
             top: 0 !important;
             &-top {
                 margin-bottom: 0.75rem;

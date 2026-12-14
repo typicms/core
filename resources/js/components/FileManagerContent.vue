@@ -3,22 +3,17 @@
         <div class="filemanager-header filemanager-header-bordered">
             <div class="filemanager-header-top">
                 <div v-if="editedFile">
-                    <button v-if="!editingOnly" type="button" class="btn-link btn-back" @click="closeEditForm()">
-                        <arrow-left-icon size="15" stroke-width="1.75" />
-                        <span class="btn-back-label">
-                            {{ path.length > 0 ? path[path.length - 1].name : t('Files') }}
-                        </span>
+                    <button v-if="!editingOnly" type="button" class="btn-link text-decoration-none btn-sm p-0 theme-secondary" @click="closeEditForm()">
+                        <arrow-left-icon size="15" stroke-width="1.75" /> {{ path.length > 0 ? path[path.length - 1].name : t('Files') }}
                     </button>
                     <h1 class="filemanager-header-title">
                         {{ editedFile.name }}
                     </h1>
                 </div>
                 <div v-else>
-                    <button v-if="path.length > 1" type="button" class="btn-link btn-back" @click="openFolder(path[path.length - 2])">
+                    <button v-if="path.length > 1" type="button" class="btn-link text-decoration-none btn-sm p-0 theme-secondary" @click="openFolder(path[path.length - 2])">
                         <arrow-left-icon size="15" stroke-width="1.75" />
-                        <span class="btn-back-label">
-                            {{ path[path.length - 2].name }}
-                        </span>
+                        {{ path[path.length - 2].name }}
                     </button>
                     <h1 v-if="path.length > 0" class="filemanager-header-title">
                         {{ path[path.length - 1].name }}

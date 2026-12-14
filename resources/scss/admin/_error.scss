@@ -12,7 +12,7 @@
             padding: var(--spacer);
             background-color: var(--bg-1);
             &-bordered {
-                @include bordered-card-edge(top);
+                @include inset-cap(top);
             }
         }
         &-title {

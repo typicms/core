@@ -7,7 +7,7 @@
         @extend .card-footer;
         padding-block: var(--spacer-3);
         @include media-breakpoint-up(lg) {
-            @include bordered-card-edge(bottom);
+            @include inset-cap(bottom);
         }
         .pagination {
             gap: 0.2rem;

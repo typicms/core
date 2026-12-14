@@ -1,9 +1,14 @@
-// Configure Bootstrap here. It must be the first place Bootstrap is loaded, e.g.:
-//
- @use 'bootstrap/scss/bootstrap' with (
-     $drawer-tokens: (
-         --drawer-width: 260px,
-     ),
+@use 'bootstrap/scss/bootstrap' with (
+    $gray: oklch(75% 0.06 230),
+    $card-tokens: (
+        --card-border-radius: 1.5rem,
+    ),
+    $dialog-tokens: (
+        --dialog-border-radius: 1.5rem,
+    ),
+    $drawer-tokens: (
+        --drawer-width: 260px,
+    ),
     $pagination-tokens: (
         --pagination-min-height: auto,
         --pagination-padding-x: 0,
@@ -20,4 +25,4 @@
         --pagination-disabled-color: var(--fg-3),
         --pagination-disabled-bg: transparent,
     ),
- );
+);
