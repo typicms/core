@@ -73,17 +73,18 @@
                     class="tree-node"
                     handle=".tree-node-handle"
                     tag="li"
+                    @click="selectNode(node.item, $event)"
                 >
                     <span class="tree-node-gap"></span>
                     <div class="tree-node-title">
-                        <div class="tree-node-toggle">
+                        <div class="tree-node-toggle" @click.stop>
                             <button
                                 v-if="node.hasChildren"
                                 :aria-expanded="!node.collapsed"
                                 :aria-label="node.collapsed ? t('Expand') : t('Collapse')"
                                 class="btn-text theme-secondary btn-sm tree-toggle-btn"
                                 type="button"
-                                @click="toggle(node.item, $event)"
+                                @click.stop="toggle(node.item, $event)"
                             >
                                 <chevron-right-icon v-if="node.collapsed" size="18" />
                                 <chevron-down-icon v-else size="18" />
@@ -98,20 +99,11 @@
                             @click="toggleCheck(node.item, $event)"
                         />
 
-                        <span v-if="$can('update ' + table)" class="tree-node-handle me-3 ms-1">
+                        <span v-if="$can('update ' + table)" class="tree-node-handle me-3 ms-1" @click.stop>
                             <i class="icon-grip-vertical"></i>
                         </span>
 
-                        <div class="switch me-3">
-                            <input
-                                :checked="(translatable ? node.item.data.status_translated : node.item.data.status) === 1"
-                                :aria-label="t('Published')"
-                                role="switch"
-                                switch
-                                type="checkbox"
-                                @change="toggleStatus(node.item)"
-                            />
-                        </div>
+                        <item-list-status-button :model="node.item.data" class="me-2"></item-list-status-button>
                         <house-icon v-if="node.item.data.is_home" class="fg-secondary me-1" size="16" />
                         <lock-icon v-if="node.item.data.private" class="fg-secondary me-1" size="16" />
                         <a v-if="$can('update ' + table)" :href="table + '/' + node.item.data.id + '/edit'" class="title item-list-edit-link">
@@ -139,12 +131,14 @@ import { useI18n } from 'vue-i18n';
 
 import fetcher from '../admin/fetcher';
 import toast from '../admin/toast.ts';
+import useHelpers from '../composables/useHelpers.ts';
 
 import ItemListActions from './ItemListActions.vue';
 import MenulinksStatusDialog from './MenulinksStatusDialog.vue';
 import SortableItem from './SortableItem.vue';
 
 const { t } = useI18n();
+const { $can } = useHelpers();
 
 const props = defineProps({
     title: {
@@ -555,6 +549,16 @@ async function savePreferences(preferences) {
     } catch {
         toast.error(t('User preferences couldn’t be set.'));
     }
+}
+
+function selectNode(node, event) {
+    if (!($can('update ' + props.table) || $can('delete ' + props.table))) {
+        return;
+    }
+    if (event.target.closest('a, button, input, label, .tree-node-handle')) {
+        return;
+    }
+    toggleCheck(node, event);
 }
 
 function toggleCheck(node, event) {

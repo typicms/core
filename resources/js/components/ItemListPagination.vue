@@ -1,6 +1,6 @@
 <template>
-    <nav v-if="data.total > data.per_page" class="item-list-pagination">
-        <ul class="pagination">
+    <nav v-if="data.total > data.per_page || $slots.default" class="item-list-pagination">
+        <ul v-if="data.total > data.per_page" class="pagination">
             <li :class="{ disabled: !data.prev_page_url }" class="page-item">
                 <button class="page-link pagination-prev-nav" @click="selectPage(data.current_page - 1)">
                     <span aria-hidden="true">←</span>
@@ -27,6 +27,7 @@
                 </button>
             </li>
         </ul>
+        <slot></slot>
     </nav>
 </template>
 

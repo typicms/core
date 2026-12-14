@@ -7,10 +7,6 @@
             --table-bg-state: var(--bg-1);
         }
 
-        &.item-list-table-selectable > tbody > tr {
-            cursor: pointer;
-        }
-
         thead {
             position: sticky;
             top: calc(-1 * var(--spacer));
@@ -57,14 +53,6 @@
             opacity: 1;
         }
 
-        .switch {
-            --switch-checked-bg: var(--fg-4);
-            &:has(input:not(:checked)) {
-                --switch-bg: var(--warning-bg-subtle);
-                --switch-border-color: var(--warning-border);
-            }
-        }
-
         .status,
         .status_translated {
             width: 50px;
@@ -96,6 +84,20 @@
             text-align: end;
             white-space: nowrap;
         }
+    }
+
+    .status-bullet {
+        display: inline-block;
+        flex-shrink: 0;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background-color: var(--bg-4);
+        vertical-align: middle;
+    }
+
+    .status-bullet-published {
+        background-color: var(--success-base);
     }
 
     .item-list-edit-link {

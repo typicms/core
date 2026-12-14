@@ -38,12 +38,6 @@
                     @unpublish="unpublish"
                     @duplicate="duplicate"
                 ></item-list-actions>
-                <item-list-per-page
-                    v-if="data.total > perPage && pagination && $can('read ' + table)"
-                    :loading="loading"
-                    :per-page="data.per_page"
-                    @change-per-page="changeNumberOfItemsPerPage"
-                ></item-list-per-page>
                 <slot name="buttons"></slot>
                 <div class="d-flex align-items-center">
                     <div v-if="loading" class="spinner-border spinner-sm fg-body" role="status">
@@ -91,7 +85,7 @@
         <div class="item-list-body">
             <div v-if="filteredItems.length" class="table-responsive">
                 <table
-                    :class="{ 'item-list-table-draggable': canDrag, 'item-list-table-selectable': rowsSelectable }"
+                    :class="{ 'item-list-table-draggable': canDrag }"
                     class="item-list-table table"
                 >
                     <thead>
@@ -146,7 +140,11 @@
                 </table>
             </div>
         </div>
-        <item-list-pagination v-if="pagination" :data="data" @pagination-change-page="changePage"></item-list-pagination>
+        <item-list-pagination v-if="pagination" :data="data" @pagination-change-page="changePage">
+            <template v-if="data.total > perPage && $can('read ' + table)" #default>
+                <item-list-per-page :loading="loading" :per-page="data.per_page" @change-per-page="changeNumberOfItemsPerPage"></item-list-per-page>
+            </template>
+        </item-list-pagination>
     </div>
 </template>
 

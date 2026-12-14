@@ -23,6 +23,10 @@
             border-top-color: transparent;
         }
 
+        &:not([data-dnd-placeholder]):hover {
+            background-color: var(--bg-1);
+        }
+
         // The slot starts at the depth the item will land at.
         &[data-dnd-placeholder] {
             background-color: transparent;
@@ -80,6 +84,10 @@
         .tree-node-handle {
             color: var(--fg-3);
             cursor: grab;
+            opacity: 0.4;
+        }
+        &:hover .tree-node-handle {
+            opacity: 1;
         }
         .title {
             margin-right: 0.5rem;

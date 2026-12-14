@@ -1,7 +1,7 @@
 <template>
-    <div class="switch">
-        <input :checked="statusOn" :aria-label="t('Published')" role="switch" switch type="checkbox" @change="emitter.emit('toggleStatus', model)" />
-    </div>
+    <span :class="{ 'status-bullet-published': published }" :title="published ? t('Published') : t('Unpublished')" class="status-bullet">
+        <span class="visually-hidden">{{ published ? t('Published') : t('Unpublished') }}</span>
+    </span>
 </template>
 
 <script setup>
@@ -17,9 +17,9 @@ const props = defineProps({
     },
 });
 
-const statusOn = computed(() => {
-    const raw = typeof props.model.status_translated === 'undefined' ? props.model.status : props.model.status_translated;
+const published = computed(() => {
+    const status = typeof props.model.status_translated === 'undefined' ? props.model.status : props.model.status_translated;
 
-    return Number(raw) === 1;
+    return Number(status) === 1;
 });
 </script>

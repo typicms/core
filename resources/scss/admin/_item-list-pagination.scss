@@ -6,6 +6,13 @@
     .item-list-pagination {
         @extend .card-footer;
         padding-block: var(--spacer-3);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--spacer-3);
+        .item-list-per-page {
+            margin-left: auto;
+        }
         @include media-breakpoint-up(lg) {
             @include inset-cap(bottom);
         }
