@@ -205,7 +205,7 @@ class Page extends Model
     }
 
     /** @return array<int|string, string> */
-    public function allForSelect(bool $withPagesLinkedToAModule = true): array
+    public function allForSelect(bool $withPagesLinkedToAModule = true, bool $withHomePage = true): array
     {
         $locale = in_array(app()->getLocale(), locales(), true) ? app()->getLocale() : mainLocale();
 
@@ -215,11 +215,15 @@ class Page extends Model
                 $query->whereNull('module');
             })
             ->get()
-            ->each(fn (self $page): Page => $page->setLocale($locale))
-            ->nest()
-            ->listsFlattened();
+            ->each(fn (self $page): Page => $page->setLocale($locale));
 
-        return ['' => ''] + array_map(strip_tags(...), $pages);
+        $options = $pages->nest()->listsFlattened();
+
+        if (! $withHomePage) {
+            $options = array_diff_key($options, $pages->where('is_home', true)->keyBy('id')->all());
+        }
+
+        return ['' => ''] + array_map(strip_tags(...), $options);
     }
 
     /** @return NestableCollection<int, Page> */

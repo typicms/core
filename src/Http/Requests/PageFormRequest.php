@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace TypiCMS\Modules\Core\Http\Requests;
 
+use Illuminate\Validation\Rule;
+use TypiCMS\Modules\Core\Models\Page;
+
 class PageFormRequest extends AbstractFormRequest
 {
-    /** @return array<string, list<string>> */
+    /** @return array<string, list<mixed>> */
     public function rules(): array
     {
         $rules = [
@@ -22,7 +25,7 @@ class PageFormRequest extends AbstractFormRequest
             'meta_description.*' => ['nullable', 'max:255'],
             'meta_keywords.*' => ['nullable', 'max:255'],
             'position' => ['integer'],
-            'parent_id' => ['nullable', 'integer'],
+            'parent_id' => ['nullable', 'integer', Rule::exists(Page::class, 'id')->where('is_home', false)],
             'is_home' => ['boolean'],
             'private' => ['boolean'],
             'redirect' => ['boolean'],

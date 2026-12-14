@@ -117,7 +117,7 @@
                     <item-list-row-actions
                         :model="node.item.data"
                         :edit-url="table + '/' + node.item.data.id + '/edit'"
-                        :create-child-url="$can('create ' + table) && !node.item.data.module ? table + '/create?parent_id=' + node.item.data.id : null"
+                        :create-child-url="$can('create ' + table) && !node.item.isLeaf ? table + '/create?parent_id=' + node.item.data.id : null"
                         :create-child-label="table === 'pages' ? t('Create a subpage') : t('Create a child menu link')"
                         :can-update="$can('update ' + table)"
                         :can-delete="$can('delete ' + table)"

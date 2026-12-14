@@ -58,7 +58,7 @@
                 <x-bootform::select
                     :label="__('Subpage of')"
                     name="parent_id"
-                    :options="new Page()->allForSelect(withPagesLinkedToAModule: false)"
+                    :options="new Page()->allForSelect(withPagesLinkedToAModule: false, withHomePage: false)"
                     :default-value="(string) $model->parent_id"
                 />
             @endif

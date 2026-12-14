@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Validation\Rule;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 use TypiCMS\Modules\Core\Filters\FilterOr;
@@ -65,7 +66,7 @@ final class PagesApiController extends BaseApiController
             ->map(function (Model $page) use ($userPreferences, $hasSearchFilter): Model {
                 /* @var Page $page */
                 $page->data = $page->toArray();
-                $page->isLeaf = $page->module !== null;
+                $page->isLeaf = $page->module !== null || (bool) $page->is_home;
 
                 if ($hasSearchFilter) {
                     $page->isExpanded = true;
@@ -114,6 +115,10 @@ final class PagesApiController extends BaseApiController
 
     public function sort(Request $request): void
     {
+        $request->validate([
+            'item.*.parent_id' => ['nullable', 'integer', Rule::exists(Page::class, 'id')->where('is_home', false)],
+        ]);
+
         foreach ($request->array('item') as $position => $item) {
             if (! is_int($position) || ! is_array($item)) {
                 continue;
