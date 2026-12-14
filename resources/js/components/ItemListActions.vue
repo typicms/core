@@ -17,7 +17,7 @@
                 {{ $t('Duplicate') }}
             </button>
             <div v-if="duplicable" class="menu-divider"></div>
-            <button v-if="deletable" class="menu-item" type="button" @click="$emit('destroy')">
+            <button v-if="deletable" class="menu-item theme-danger" type="button" @click="$emit('destroy')">
                 {{ $t('Delete') }}
             </button>
             <div class="divider" role="separator"></div>

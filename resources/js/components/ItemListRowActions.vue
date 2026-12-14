@@ -23,7 +23,7 @@
                 {{ published ? t('Unpublish') : t('Publish') }}
             </button>
             <div v-if="canDelete && canUpdate" class="menu-divider"></div>
-            <button v-if="canDelete" class="menu-item fg-danger" type="button" @click="$emit('destroy', model)">
+            <button v-if="canDelete" class="menu-item theme-danger" type="button" @click="$emit('destroy', model)">
                 <trash2-icon size="16" />
                 {{ t('Delete') }}
             </button>
