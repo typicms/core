@@ -29,7 +29,7 @@
                             <file-icon v-if="element.type === 'd'" size="72" stroke-width="1.25" />
                             <folder-icon v-if="element.type === 'f'" size="72" stroke-width="1.25" />
                         </template>
-                        <span v-if="element.locale" class="badge badge-subtle theme-primary text-uppercase position-absolute bottom-0 start-50 translate-middle-x mb-2">{{ element.locale }}</span>
+                        <span v-if="element.locale" class="badge badge-subtle theme-primary text-uppercase position-absolute bottom-0 start-50 translate-middle-x mb-3">{{ element.locale }}</span>
                     </div>
                     <div class="filemanager-item-name">
                         {{ element.name }}

@@ -20,7 +20,7 @@
                             <file-icon v-if="file.type === 'd'" size="72" stroke-width="1.25" />
                             <folder-icon v-if="file.type === 'f'" size="72" stroke-width="1.25" />
                         </template>
-                        <span v-if="file.locale" class="badge badge-subtle theme-primary text-uppercase position-absolute bottom-0 start-50 translate-middle-x mb-2">{{ file.locale }}</span>
+                        <span v-if="file.locale" class="badge badge-subtle theme-primary text-uppercase position-absolute bottom-0 start-50 translate-middle-x mb-3">{{ file.locale }}</span>
                     </div>
                     <div class="filemanager-item-name">
                         {{ file.name }}
