@@ -20,7 +20,6 @@
                 name="checkbox"
                 v-if="$can('update users')||$can('delete users')"
             ></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update users')"></item-list-column-header>
             <item-list-column-header name="impersonate" v-if="$can('impersonate users')"></item-list-column-header>
             <item-list-column-header
                 name="first_name"
@@ -62,9 +61,6 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update users')">
-                <item-list-edit-button :url="'/admin/users/' + model.id + '/edit'"></item-list-edit-button>
-            </td>
             <td v-if="$can('impersonate users')">
                 <a
                     class="btn-impersonate btn-link btn-sm fg-secondary"
@@ -73,8 +69,20 @@
                     :href="'/admin/users/' + model.id + '/impersonate'"
                 ></a>
             </td>
-            <td>@{{ model.first_name }}</td>
-            <td>@{{ model.last_name }}</td>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/users/' + model.id + '/edit'"
+                    :enabled="$can('update users')"
+                    :label="model.first_name"
+                ></item-list-edit-link>
+            </td>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/users/' + model.id + '/edit'"
+                    :enabled="$can('update users')"
+                    :label="model.last_name"
+                ></item-list-edit-link>
+            </td>
             <td>
                 <a :href="'mailto:' + model.email">@{{ model.email }}</a>
             </td>

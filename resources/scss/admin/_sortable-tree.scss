@@ -77,9 +77,12 @@
         .tree-node-toggle {
             margin: 0 0 0 -1.5rem;
         }
+        .tree-node-handle {
+            color: var(--fg-3);
+            cursor: grab;
+        }
         .title {
             margin-right: 0.5rem;
-            cursor: move;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;

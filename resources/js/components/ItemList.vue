@@ -90,20 +90,57 @@
 
         <div class="item-list-body">
             <div v-if="filteredItems.length" class="table-responsive">
-                <table class="item-list-table table">
+                <table
+                    :class="{ 'item-list-table-draggable': canDrag, 'item-list-table-selectable': rowsSelectable }"
+                    class="item-list-table table"
+                >
                     <thead>
                         <tr>
                             <slot name="columns" :sort-array="sortArray"></slot>
+                            <th v-if="rowActions" class="item-list-row-actions"></th>
                         </tr>
                     </thead>
                     <tbody v-if="canDrag" ref="sortableBody">
-                        <sortable-item v-for="model in sortableModels" :key="model.id" :item="model" handle=".drag-handle" tag="tr">
+                        <sortable-item
+                            v-for="model in sortableModels"
+                            :key="model.id"
+                            :item="model"
+                            handle=".drag-handle"
+                            tag="tr"
+                            @click="toggleRow(model, $event, rowsSelectable)"
+                        >
                             <slot name="table-row" :checked-models="checkedItems" :loading="loading" :model="model" :sort-array="sortArray"></slot>
+                            <td v-if="rowActions" class="item-list-row-actions">
+                                <item-list-row-actions
+                                    :model="model"
+                                    :edit-url="editUrl(model)"
+                                    :can-update="$can('update ' + table)"
+                                    :can-delete="deletable && $can('delete ' + table)"
+                                    :duplicable="duplicable"
+                                    :publishable="publishable"
+                                    @duplicate="duplicateOne"
+                                    @toggle-status="toggleStatus"
+                                    @destroy="destroyOne"
+                                ></item-list-row-actions>
+                            </td>
                         </sortable-item>
                     </tbody>
                     <tbody v-else>
-                        <tr v-for="model in filteredItems" :key="model.id">
+                        <tr v-for="model in filteredItems" :key="model.id" @click="toggleRow(model, $event, rowsSelectable)">
                             <slot name="table-row" :checked-models="checkedItems" :loading="loading" :model="model" :sort-array="sortArray"></slot>
+                            <td v-if="rowActions" class="item-list-row-actions">
+                                <item-list-row-actions
+                                    :model="model"
+                                    :edit-url="editUrl(model)"
+                                    :can-update="$can('update ' + table)"
+                                    :can-delete="deletable && $can('delete ' + table)"
+                                    :duplicable="duplicable"
+                                    :publishable="publishable"
+                                    @duplicate="duplicateOne"
+                                    @toggle-status="toggleStatus"
+                                    @destroy="destroyOne"
+                                ></item-list-row-actions>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -116,19 +153,22 @@
 <script setup>
 import { SearchIcon, SheetIcon } from '@lucide/vue';
 import { makeSortableList } from '@vue-dnd-kit/core';
-import { computed, nextTick, ref, useTemplateRef } from 'vue';
+import { computed, nextTick, provide, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import fetcher from '../admin/fetcher';
 import toast from '../admin/toast.ts';
+import useHelpers from '../composables/useHelpers.ts';
 
 import ItemListActions from './ItemListActions.vue';
 import ItemListPagination from './ItemListPagination.vue';
 import ItemListPerPage from './ItemListPerPage.vue';
+import ItemListRowActions from './ItemListRowActions.vue';
 import ItemListSelector from './ItemListSelector.vue';
 import SortableItem from './SortableItem.vue';
 
 const { t } = useI18n();
+const { $can } = useHelpers();
 
 const props = defineProps({
     urlBase: {
@@ -144,6 +184,10 @@ const props = defineProps({
         default: () => ['-id'],
     },
     selector: {
+        type: Boolean,
+        default: true,
+    },
+    rowActions: {
         type: Boolean,
         default: true,
     },
@@ -324,6 +368,8 @@ const numberOfCheckedModels = computed(() => {
     return checkedItems.value.length;
 });
 
+const rowsSelectable = computed(() => props.selector && ($can('update ' + props.table) || $can('delete ' + props.table)));
+
 const canDrag = computed(() => props.draggable && sortArray.value.length === 1 && sortArray.value[0] === 'position');
 
 const { items: sortableModels } = makeSortableList(useTemplateRef('sortableBody'), {
@@ -408,6 +454,20 @@ function checkAll() {
 function checkNone() {
     checkedItems.value = [];
 }
+
+function toggleRow(model, event, selectable) {
+    if (!selectable || event.target.closest('a, button, input, label, select, textarea, .switch, .drag-handle')) {
+        return;
+    }
+    const index = checkedItems.value.indexOf(model);
+    if (index === -1) {
+        checkedItems.value.push(model);
+    } else {
+        checkedItems.value.splice(index, 1);
+    }
+}
+
+provide('itemList', { allChecked, filteredItems, loading, checkAll, checkNone });
 
 function checkPublished() {
     let statusVar = 'status';
@@ -599,6 +659,26 @@ async function duplicate() {
     checkNone();
     stopLoading();
     await fetchData();
+}
+
+function editUrl(model) {
+    return props.urlBase.replace(/^\/api\//, '/admin/') + '/' + model.id + '/edit';
+}
+
+async function duplicateOne(model) {
+    const previouslyChecked = checkedItems.value;
+    checkedItems.value = [model];
+    if ((await duplicate()) === false) {
+        checkedItems.value = previouslyChecked;
+    }
+}
+
+async function destroyOne(model) {
+    const previouslyChecked = checkedItems.value;
+    checkedItems.value = [model];
+    if ((await destroy()) === false) {
+        checkedItems.value = previouslyChecked;
+    }
 }
 
 async function toggleStatus(model) {

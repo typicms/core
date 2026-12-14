@@ -34,6 +34,7 @@ import ItemList from './components/ItemList.vue';
 import ItemListCheckbox from './components/ItemListCheckbox.vue';
 import ItemListColumnHeader from './components/ItemListColumnHeader.vue';
 import ItemListEditButton from './components/ItemListEditButton.vue';
+import ItemListEditLink from './components/ItemListEditLink.vue';
 import ItemListPositionInput from './components/ItemListPositionInput.vue';
 import ItemListShowButton from './components/ItemListShowButton.vue';
 import ItemListStatusButton from './components/ItemListStatusButton.vue';
@@ -68,6 +69,7 @@ const app = createApp()
     .component('ItemListTree', ItemListTree)
     .component('ItemListStatusButton', ItemListStatusButton)
     .component('ItemListEditButton', ItemListEditButton)
+    .component('ItemListEditLink', ItemListEditLink)
     .component('ItemListShowButton', ItemListShowButton)
     .component('ItemListCheckbox', ItemListCheckbox)
     .component('ItemListPositionInput', ItemListPositionInput)

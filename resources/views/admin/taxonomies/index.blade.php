@@ -16,17 +16,15 @@
 
         <template #columns="{ sortArray }">
             <item-list-column-header
+                name="checkbox"
+                v-if="$can('update taxonomies')||$can('delete taxonomies')"
+            ></item-list-column-header>
+            <item-list-column-header
                 name="position"
                 sortable
                 :sort-array="sortArray"
                 :label="$t('Order')"
             ></item-list-column-header>
-            <item-list-column-header
-                name="checkbox"
-                v-if="$can('update taxonomies')||$can('delete taxonomies')"
-            ></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update taxonomies')"></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update terms')"></item-list-column-header>
             <item-list-column-header
                 name="name"
                 sortable
@@ -54,14 +52,7 @@
             <item-list-column-header name="modules" :label="$t('Modules')"></item-list-column-header>
         </template>
 
-        <template #table-row="{ model, checkedModels, loading, sortArray }">
-            <td
-                class="drag-handle fg-secondary"
-                v-if="$can('update taxonomies')"
-                :style="{ cursor: sortArray[0] === 'position' ? 'grab' : 'default' }"
-            >
-                <i :class="['icon-grip-vertical', { 'opacity-50': sortArray[0] !== 'position' }]"></i>
-            </td>
+        <template #table-row="{ model, checkedModels, loading }">
             <td class="checkbox" v-if="$can('update taxonomies')||$can('delete taxonomies')">
                 <item-list-checkbox
                     :model="model"
@@ -69,8 +60,8 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update taxonomies')">
-                <item-list-edit-button :url="'/admin/taxonomies/' + model.id + '/edit'"></item-list-edit-button>
+            <td class="drag-handle" v-if="$can('update taxonomies')">
+                <i class="icon-grip-vertical"></i>
             </td>
             <td v-if="$can('update terms')">
                 <a
@@ -79,7 +70,13 @@
                 >{{ __('Terms') }}</a>
             </td>
             <td>@{{ model.name }}</td>
-            <td>@{{ model.title_translated }}</td>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/taxonomies/' + model.id + '/edit'"
+                    :enabled="$can('update taxonomies')"
+                    :label="model.title_translated"
+                ></item-list-edit-link>
+            </td>
             <td>
                 <small class="fg-secondary">@{{ model.validation_rule }}</small>
             </td>

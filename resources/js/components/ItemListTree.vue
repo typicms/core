@@ -71,7 +71,7 @@
                     :disabled="!$can('update ' + table)"
                     :style="{ '--tree-depth': node.depth }"
                     class="tree-node"
-                    handle=".title"
+                    handle=".tree-node-handle"
                     tag="li"
                 >
                     <span class="tree-node-gap"></span>
@@ -98,9 +98,9 @@
                             @click="toggleCheck(node.item, $event)"
                         />
 
-                        <a v-if="$can('update ' + table)" :href="table + '/' + node.item.data.id + '/edit'" class="btn-solid theme-secondary btn-xs me-3 ms-1">
-                            {{ t('Edit') }}
-                        </a>
+                        <span v-if="$can('update ' + table)" class="tree-node-handle me-3 ms-1">
+                            <i class="icon-grip-vertical"></i>
+                        </span>
 
                         <div class="switch me-3">
                             <input
@@ -114,7 +114,10 @@
                         </div>
                         <house-icon v-if="node.item.data.is_home" class="fg-secondary me-1" size="16" />
                         <lock-icon v-if="node.item.data.private" class="fg-secondary me-1" size="16" />
-                        <div class="title">{{ translatable ? node.item.data.title_translated : node.item.data.title }}</div>
+                        <a v-if="$can('update ' + table)" :href="table + '/' + node.item.data.id + '/edit'" class="title item-list-edit-link">
+                            {{ translatable ? node.item.data.title_translated : node.item.data.title }}
+                        </a>
+                        <div v-else class="title">{{ translatable ? node.item.data.title_translated : node.item.data.title }}</div>
                         <corner-right-down-icon v-if="node.item.data.redirect" class="fg-secondary mt-2" size="16" />
 
                         <a v-if="node.item.data.module" :href="'/admin/' + node.item.data.module" class="btn-xs btn-solid theme-warning rounded-pill fw-semibold pt-0 pb-0">

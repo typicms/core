@@ -1,11 +1,27 @@
 <template>
-    <th :class="classes" @click="sort">
-        <span>{{ label }}</span>
+    <th v-if="name === 'checkbox'" :class="classes">
+        <input
+            v-if="itemList"
+            :aria-label="t('Select all')"
+            :checked="itemList.allChecked.value"
+            :disabled="!itemList.filteredItems.value.length || itemList.loading.value"
+            class="check"
+            type="checkbox"
+            @click="itemList.allChecked.value ? itemList.checkNone() : itemList.checkAll()"
+        />
+    </th>
+    <th v-else :class="classes" :title="name === 'position' ? label : null" @click="sort">
+        <span :class="{ 'visually-hidden': name === 'position' }">{{ label }}</span>
     </th>
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, inject } from 'vue';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
+const itemList = inject('itemList', null);
 
 const props = defineProps({
     name: {

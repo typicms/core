@@ -17,7 +17,6 @@
                 name="checkbox"
                 v-if="$can('update menus')||$can('delete menus')"
             ></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update menus')"></item-list-column-header>
             <item-list-column-header
                 name="status_translated"
                 sortable
@@ -41,14 +40,17 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update menus')">
-                <item-list-edit-button :url="'/admin/menus/' + model.id + '/edit'"></item-list-edit-button>
-            </td>
             <td>
                 <item-list-status-button :model="model"></item-list-status-button>
             </td>
             <td><img v-if="model.image_id" :src="model.thumb" alt="" height="27" /></td>
-            <td>@{{ model.name }}</td>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/menus/' + model.id + '/edit'"
+                    :enabled="$can('update menus')"
+                    :label="model.name"
+                ></item-list-edit-link>
+            </td>
         </template>
     </item-list>
 </x-core::layouts.admin>

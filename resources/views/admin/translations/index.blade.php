@@ -17,7 +17,6 @@
                 name="checkbox"
                 v-if="$can('update translations')||$can('delete translations')"
             ></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update translations')"></item-list-column-header>
             <item-list-column-header
                 name="key"
                 sortable
@@ -40,10 +39,13 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update translations')">
-                <item-list-edit-button :url="'/admin/translations/' + model.id + '/edit'"></item-list-edit-button>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/translations/' + model.id + '/edit'"
+                    :enabled="$can('update translations')"
+                    :label="model.key"
+                ></item-list-edit-link>
             </td>
-            <td>@{{ model.key }}</td>
             <td>@{{ model.translation_translated }}</td>
         </template>
     </item-list>

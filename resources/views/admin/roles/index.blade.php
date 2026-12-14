@@ -18,7 +18,6 @@
                 name="checkbox"
                 v-if="$can('update roles')||$can('delete roles')"
             ></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update roles')"></item-list-column-header>
             <item-list-column-header
                 name="name"
                 sortable
@@ -35,10 +34,13 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update roles')">
-                <item-list-edit-button :url="'/admin/roles/' + model.id + '/edit'"></item-list-edit-button>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/roles/' + model.id + '/edit'"
+                    :enabled="$can('update roles')"
+                    :label="model.name"
+                ></item-list-edit-link>
             </td>
-            <td>@{{ model.name }}</td>
         </template>
     </item-list>
 </x-core::layouts.admin>

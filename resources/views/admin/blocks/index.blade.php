@@ -16,7 +16,6 @@
                 name="checkbox"
                 v-if="$can('update blocks')||$can('delete blocks')"
             ></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update blocks')"></item-list-column-header>
             <item-list-column-header
                 name="status_translated"
                 sortable
@@ -45,14 +44,12 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update blocks')">
-                <item-list-edit-button :url="'/admin/blocks/' + model.id + '/edit'"></item-list-edit-button>
-            </td>
             <td>
                 <item-list-status-button :model="model"></item-list-status-button>
             </td>
             <td>
-                <span class="badge theme-secondary">@{{ model.name }}</span>
+                <item-list-edit-link :url="'/admin/blocks/' + model.id + '/edit'" :enabled="$can('update blocks')"
+                    ><span class="badge theme-secondary">@{{ model.name }}</span></item-list-edit-link>
             </td>
             <td>@{{ model.body_translated }}</td>
         </template>

@@ -18,7 +18,6 @@
                 name="checkbox"
                 v-if="$can('update tags')||$can('delete tags')"
             ></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update tags')"></item-list-column-header>
             <item-list-column-header
                 name="tag"
                 sortable
@@ -41,10 +40,13 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update tags')">
-                <item-list-edit-button :url="'/admin/tags/' + model.id + '/edit'"></item-list-edit-button>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/tags/' + model.id + '/edit'"
+                    :enabled="$can('update tags')"
+                    :label="model.tag"
+                ></item-list-edit-link>
             </td>
-            <td>@{{ model.tag }}</td>
             <td>@{{ model.uses }}</td>
         </template>
     </item-list>
