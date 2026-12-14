@@ -29,14 +29,14 @@
             <div class="dialog-body">
                 <div v-if="show" class="image-cropper">
                     <div class="image-cropper-container">
-                        <cropper-canvas ref="cropperCanvas" background scale-step="0">
+                        <cropper-canvas ref="cropperCanvas" scale-step="0">
                             <cropper-image ref="cropperImage" :src="imageUrl" alt="Image to crop" rotatable scalable skewable translatable></cropper-image>
-                            <cropper-shade hidden></cropper-shade>
+                            <cropper-shade ref="cropperShade" hidden></cropper-shade>
                             <cropper-handle action="select" plain></cropper-handle>
                             <cropper-selection ref="cropperSelection" movable resizable @change="onSelectionChange">
                                 <cropper-grid role="grid" covered></cropper-grid>
                                 <cropper-crosshair centered></cropper-crosshair>
-                                <cropper-handle action="move" theme-color="rgba(255, 255, 255, 0.35)"></cropper-handle>
+                                <cropper-handle action="move" plain></cropper-handle>
                                 <cropper-handle action="n-resize"></cropper-handle>
                                 <cropper-handle action="e-resize"></cropper-handle>
                                 <cropper-handle action="s-resize"></cropper-handle>
@@ -125,6 +125,7 @@ const modalElement = ref(null);
 const cropperCanvas = ref(null);
 const cropperImage = ref(null);
 const cropperSelection = ref(null);
+const cropperShade = ref(null);
 const show = ref(false);
 const previewImage = ref(null);
 const focalPointX = ref(props.focalX);
@@ -163,7 +164,10 @@ function openCropper() {
 function onShown() {
     show.value = true;
     nextTick(() => {
-        cropperImage.value?.$ready(() => initSelectionInsideImage());
+        cropperImage.value?.$ready(() => {
+            fitImage();
+            nextTick(() => initSelectionInsideImage());
+        });
     });
     window.addEventListener('resize', onResize);
 }
@@ -174,10 +178,14 @@ function onResize() {
     }
     clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(() => {
-        cropperImage.value?.$resetTransform();
-        cropperImage.value?.$center('contain');
+        fitImage();
         nextTick(() => initSelectionInsideImage());
     }, 100);
+}
+
+function fitImage() {
+    cropperImage.value?.$resetTransform();
+    cropperImage.value?.$center('contain');
 }
 
 function initSelectionInsideImage() {
@@ -187,8 +195,7 @@ function initSelectionInsideImage() {
         return;
     }
 
-    const inset = 0.05;
-    cropperSelection.value.$change(bounds.x + bounds.width * inset, bounds.y + bounds.height * inset, bounds.width * (1 - inset * 2), bounds.height * (1 - inset * 2));
+    cropperSelection.value.$change(bounds.x, bounds.y, bounds.width, bounds.height);
 }
 
 function onHidden() {
@@ -245,9 +252,54 @@ function onSelectionChange(event) {
         return;
     }
 
-    if (!selectionFitsIn(event.detail, bounds)) {
-        event.preventDefault();
+    if (selectionFitsIn(event.detail, bounds)) {
+        clipShadeToImage(event.detail, bounds);
+        return;
     }
+
+    event.preventDefault();
+    const clamped = clampSelection(event.detail, cropperSelection.value, bounds);
+    cropperSelection.value.$change(clamped.x, clamped.y, clamped.width, clamped.height);
+}
+
+function clipShadeToImage(selection, bounds) {
+    if (!cropperShade.value) {
+        return;
+    }
+
+    const top = selection.y - bounds.y;
+    const right = bounds.x + bounds.width - (selection.x + selection.width);
+    const bottom = bounds.y + bounds.height - (selection.y + selection.height);
+    const left = selection.x - bounds.x;
+    cropperShade.value.style.clipPath = `inset(${-top}px ${-right}px ${-bottom}px ${-left}px)`;
+}
+
+function clampSelection(next, current, bounds) {
+    const right = bounds.x + bounds.width;
+    const bottom = bounds.y + bounds.height;
+    const isMove = next.width === current.width && next.height === current.height;
+
+    if (isMove) {
+        const width = Math.min(next.width, bounds.width);
+        const height = Math.min(next.height, bounds.height);
+
+        return {
+            x: Math.min(Math.max(next.x, bounds.x), right - width),
+            y: Math.min(Math.max(next.y, bounds.y), bottom - height),
+            width,
+            height,
+        };
+    }
+
+    const x = Math.max(next.x, bounds.x);
+    const y = Math.max(next.y, bounds.y);
+
+    return {
+        x,
+        y,
+        width: Math.max(0, Math.min(next.x + next.width, right) - x),
+        height: Math.max(0, Math.min(next.y + next.height, bottom) - y),
+    };
 }
 
 function rotate(degrees) {
@@ -263,8 +315,7 @@ function flipVertical() {
 }
 
 function reset() {
-    cropperImage.value?.$resetTransform();
-    cropperImage.value?.$center('contain');
+    fitImage();
     nextTick(() => initSelectionInsideImage());
 }
 

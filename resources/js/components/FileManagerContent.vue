@@ -169,14 +169,15 @@
                     @drop="drop(item, $event)"
                 >
                     <div class="filemanager-item-wrapper">
-                        <div v-if="item.type === 'i'" class="filemanager-item-icon">
-                            <img class="filemanager-item-image" :src="item.thumb_sm" alt="" />
-                        </div>
-                        <div v-else :class="'filemanager-item-icon-' + item.type" class="filemanager-item-icon">
-                            <file-music-icon v-if="item.type === 'a'" size="72" stroke-width="1.25" />
-                            <file-video2-icon v-if="item.type === 'v'" size="72" stroke-width="1.25" />
-                            <component :is="documentIcon(item)" v-if="item.type === 'd'" size="72" stroke-width="1.25" />
-                            <folder-icon v-if="item.type === 'f'" size="72" stroke-width="1.25" />
+                        <div :class="{ ['filemanager-item-icon-' + item.type]: item.type !== 'i' }" class="filemanager-item-icon position-relative">
+                            <img v-if="item.type === 'i'" class="filemanager-item-image" :src="item.thumb_sm" alt="" />
+                            <template v-else>
+                                <file-music-icon v-if="item.type === 'a'" size="72" stroke-width="1.25" />
+                                <file-video2-icon v-if="item.type === 'v'" size="72" stroke-width="1.25" />
+                                <component :is="documentIcon(item)" v-if="item.type === 'd'" size="72" stroke-width="1.25" />
+                                <folder-icon v-if="item.type === 'f'" size="72" stroke-width="1.25" />
+                            </template>
+                            <span v-if="item.locale" class="badge badge-subtle theme-primary text-uppercase position-absolute bottom-0 start-50 translate-middle-x mb-2">{{ item.locale }}</span>
                         </div>
                         <div class="filemanager-item-name">
                             {{ item.name }}

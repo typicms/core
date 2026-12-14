@@ -21,16 +21,19 @@
                 class="filemanager-item filemanager-item-with-name filemanager-item-horizontal filemanager-item-with-actions"
             >
                 <div class="filemanager-item-wrapper">
-                    <div v-if="element.type === 'i'" class="filemanager-item-icon">
-                        <img class="filemanager-item-image" :alt="element.alt_attribute[contentLocale]" :src="element.thumb_sm" />
+                    <div :class="{ ['filemanager-item-icon-' + element.type]: element.type !== 'i' }" class="filemanager-item-icon position-relative">
+                        <img v-if="element.type === 'i'" class="filemanager-item-image" :alt="element.alt_attribute[contentLocale]" :src="element.thumb_sm" />
+                        <template v-else>
+                            <file-music-icon v-if="element.type === 'a'" size="72" stroke-width="1.25" />
+                            <file-video2-icon v-if="element.type === 'v'" size="72" stroke-width="1.25" />
+                            <file-icon v-if="element.type === 'd'" size="72" stroke-width="1.25" />
+                            <folder-icon v-if="element.type === 'f'" size="72" stroke-width="1.25" />
+                        </template>
+                        <span v-if="element.locale" class="badge badge-subtle theme-primary text-uppercase position-absolute bottom-0 start-50 translate-middle-x mb-2">{{ element.locale }}</span>
                     </div>
-                    <div v-else :class="'filemanager-item-icon-' + element.type" class="filemanager-item-icon">
-                        <file-music-icon v-if="element.type === 'a'" size="72" stroke-width="1.25" />
-                        <file-video2-icon v-if="element.type === 'v'" size="72" stroke-width="1.25" />
-                        <file-icon v-if="element.type === 'd'" size="72" stroke-width="1.25" />
-                        <folder-icon v-if="element.type === 'f'" size="72" stroke-width="1.25" />
+                    <div class="filemanager-item-name">
+                        {{ element.name }}
                     </div>
-                    <div class="filemanager-item-name">{{ element.name }}</div>
                     <div class="filemanager-item-actions">
                         <button
                             class="filemanager-item-actions-button menu-toggle-no-caret btn-text theme-secondary btn-sm"
