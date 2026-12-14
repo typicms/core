@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace TypiCMS\Modules\Core\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use TypiCMS\Modules\Core\Http\Requests\PageFormRequest;
 use TypiCMS\Modules\Core\Models\Page;
@@ -16,9 +17,10 @@ final class PagesAdminController extends BaseAdminController
         return view('admin.pages.index');
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
         $model = new Page;
+        $model->parent_id = $request->integer('parent_id') ?: null;
 
         return view('admin.pages.create', ['model' => $model]);
     }

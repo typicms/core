@@ -132,6 +132,24 @@ final class PagesApiController extends BaseApiController
         }
     }
 
+    public function duplicate(Page $page): void
+    {
+        $newPage = $page->replicate();
+        $newPage->is_home = false;
+        $newPage->setTranslations('status', []);
+        $newPage->save();
+
+        // The uri observer builds the uris with the parent page uris on update only.
+        $newPage->setTranslations('uri', []);
+        $newPage->save();
+
+        foreach ($page->sections as $section) {
+            $newSection = $section->replicate();
+            $newSection->page_id = $newPage->id;
+            $newSection->save();
+        }
+    }
+
     public function destroy(Page $page): JsonResponse
     {
         if ($page->isHome()) {

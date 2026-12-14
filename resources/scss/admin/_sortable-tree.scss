@@ -39,17 +39,23 @@
             .tree-node-gap {
                 transition: width 0.15s ease;
             }
-            // Drawn around the hidden content: as wide as the dragged item.
-            .tree-node-title::before {
+            // Drawn over the hidden content, from the landing depth to the end of the row.
+            &::before {
                 content: '';
                 position: absolute;
                 inset-block: 3px;
-                inset-inline: calc(-1 * var(--spacer-2) - 1px) calc(-1 * var(--spacer-3) - 1px);
-                visibility: visible;
-                background-color: var(--bg-2);
+                inset-inline: calc(var(--spacer-3) - var(--spacer-2) + var(--tree-depth, 0) * 28px) calc(var(--spacer-3) - var(--spacer-2));
+                border: 1px dashed var(--border-emphasized);
+                background-color: var(--bg-1);
                 border-radius: var(--radius-5);
+                transition: inset-inline-start 0.15s ease;
             }
         }
+    }
+
+    .tree-node-actions {
+        margin-left: auto;
+        align-self: center;
     }
 
     .tree-node-gap {
@@ -100,15 +106,15 @@
     // Same box as the placeholder; only the placeholder shows the landing depth.
     // !important: the library copies the row's computed styles inline onto the clone.
     [data-dnd-overlay] .tree-node {
-        width: fit-content !important;
+        width: auto !important;
         height: auto !important;
-        // Same height and top as the placeholder's grey zone (border + 3px).
-        margin: 4px 0 0 calc(var(--spacer-3) - var(--spacer-2) + var(--tree-depth, 0) * 28px) !important;
+        // Same box as the placeholder's grey zone (border + 3px), to the end of the row.
+        margin: 4px calc(var(--spacer-3) - var(--spacer-2)) 0 calc(var(--spacer-3) - var(--spacer-2) + var(--tree-depth, 0) * 28px) !important;
         border-block-width: 0 !important;
         padding-inline-start: var(--spacer-2) !important;
         border-color: transparent !important;
         border-radius: var(--radius-5) !important;
-        background-color: transparent !important;
+        background-color: var(--bg-body) !important;
         box-shadow: var(--box-shadow-lg);
         transition: margin-inline-start 0.25s ease !important;
         .tree-node-gap {

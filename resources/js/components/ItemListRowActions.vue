@@ -8,6 +8,10 @@
                 <square-pen-icon size="16" />
                 {{ t('Edit') }}
             </a>
+            <a v-if="createChildUrl" :href="createChildUrl" class="menu-item">
+                <plus-icon size="16" />
+                {{ createChildLabel }}
+            </a>
             <div v-if="canUpdate && (duplicable || publishable)" class="menu-divider"></div>
             <button v-if="canUpdate && duplicable" class="menu-item" type="button" @click="$emit('duplicate', model)">
                 <copy-icon size="16" />
@@ -28,7 +32,7 @@
 </template>
 
 <script setup>
-import { CopyIcon, EllipsisIcon, EyeIcon, EyeOffIcon, SquarePenIcon, Trash2Icon } from '@lucide/vue';
+import { CopyIcon, EllipsisIcon, EyeIcon, EyeOffIcon, PlusIcon, SquarePenIcon, Trash2Icon } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -44,6 +48,14 @@ const props = defineProps({
     editUrl: {
         type: String,
         required: true,
+    },
+    createChildUrl: {
+        type: String,
+        default: null,
+    },
+    createChildLabel: {
+        type: String,
+        default: '',
     },
     canUpdate: {
         type: Boolean,

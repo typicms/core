@@ -83,6 +83,13 @@ final class MenulinksApiController extends BaseApiController
         }
     }
 
+    public function duplicate(Menu $menu, Menulink $menulink): void
+    {
+        $newMenulink = $menulink->replicate();
+        $newMenulink->setTranslations('status', []);
+        $newMenulink->save();
+    }
+
     public function destroy(Menu $menu, Menulink $menulink): JsonResponse
     {
         $menulink->submenulinks()->update(['parent_id' => $menulink->parent_id]);

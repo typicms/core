@@ -112,10 +112,24 @@
                         <div v-else class="title">{{ translatable ? node.item.data.title_translated : node.item.data.title }}</div>
                         <corner-right-down-icon v-if="node.item.data.redirect" class="fg-secondary mt-2" size="16" />
 
-                        <a v-if="node.item.data.module" :href="'/admin/' + node.item.data.module" class="btn-xs btn-solid theme-warning rounded-pill fw-semibold pt-0 pb-0">
+                        <a v-if="node.item.data.module" :href="'/admin/' + node.item.data.module" class="btn-xs btn-subtle theme-info rounded-pill fw-semibold pt-0 pb-0">
                             {{ t(node.item.data.module.charAt(0).toUpperCase() + node.item.data.module.slice(1)) }}
                         </a>
                     </div>
+                    <item-list-row-actions
+                        :model="node.item.data"
+                        :edit-url="table + '/' + node.item.data.id + '/edit'"
+                        :create-child-url="$can('create ' + table) && !node.item.data.module ? table + '/create?parent_id=' + node.item.data.id : null"
+                        :create-child-label="table === 'pages' ? t('Create a subpage') : t('Create a child menu link')"
+                        :can-update="$can('update ' + table)"
+                        :can-delete="$can('delete ' + table)"
+                        :duplicable="$can('create ' + table)"
+                        :publishable="true"
+                        class="tree-node-actions"
+                        @duplicate="duplicateNode(node.item)"
+                        @toggle-status="toggleStatus(node.item)"
+                        @destroy="destroyNode(node.item)"
+                    ></item-list-row-actions>
                 </sortable-item>
             </ol>
         </div>
@@ -134,6 +148,7 @@ import toast from '../admin/toast.ts';
 import useHelpers from '../composables/useHelpers.ts';
 
 import ItemListActions from './ItemListActions.vue';
+import ItemListRowActions from './ItemListRowActions.vue';
 import MenulinksStatusDialog from './MenulinksStatusDialog.vue';
 import SortableItem from './SortableItem.vue';
 
@@ -595,6 +610,34 @@ function setChecked(model, checked) {
     }
     if (!checked && index > -1) {
         checkedItems.value.splice(index, 1);
+    }
+}
+
+async function duplicateNode(node) {
+    if (!window.confirm(t('Are you sure you want to duplicate # items?', 1, { count: 1 }))) {
+        return;
+    }
+
+    startLoading();
+    try {
+        const response = await fetcher(props.urlBase + '/' + node.data.id + '/duplicate', { method: 'POST' });
+        if (!response.ok) {
+            const responseData = await response.json();
+            throw new Error(responseData.message);
+        }
+        toast.success(t('# items duplicated', 1, { count: 1 }));
+    } catch (error) {
+        toast.error(t(error.message) || t('Sorry, an error occurred.'));
+    }
+    stopLoading();
+    await fetchData();
+}
+
+async function destroyNode(node) {
+    const previouslyChecked = checkedItems.value;
+    checkedItems.value = [node.data];
+    if ((await destroy()) === false) {
+        checkedItems.value = previouslyChecked;
     }
 }
 

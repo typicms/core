@@ -15,7 +15,7 @@
             <x-bootform::hidden name="id" />
             <x-bootform::hidden name="menu_id" :value="$menu->id" />
             <x-bootform::hidden name="position" />
-            <x-bootform::hidden name="parent_id" />
+            <x-bootform::hidden name="parent_id" :value="$model->parent_id" />
             <x-transbootform::text :label="__('Title')" name="title" />
             <div class="mb-5">
                 <x-transbootform::checkbox :label="__('Published')" name="status" :unchecked-value="0" />

@@ -71,6 +71,9 @@ Route::middleware(['web', 'api', 'auth'])->prefix('api')->group(function (Router
         ->post('menus/{menu}/menulinks/sort', [MenulinksApiController::class, 'sort'])
         ->middleware('can:update menulinks');
     $router
+        ->post('menus/{menu}/menulinks/{menulink}/duplicate', [MenulinksApiController::class, 'duplicate'])
+        ->middleware('can:create menulinks');
+    $router
         ->delete('menus/{menu}/menulinks/{menulink}', [MenulinksApiController::class, 'destroy'])
         ->middleware('can:delete menulinks');
 });

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace TypiCMS\Modules\Core\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use TypiCMS\Modules\Core\Http\Requests\MenulinkFormRequest;
 use TypiCMS\Modules\Core\Models\Menu;
@@ -12,9 +13,10 @@ use TypiCMS\Modules\Core\Models\Menulink;
 
 final class MenulinksAdminController extends BaseAdminController
 {
-    public function create(Menu $menu): View
+    public function create(Menu $menu, Request $request): View
     {
         $model = new Menulink;
+        $model->parent_id = $request->integer('parent_id') ?: null;
 
         return view('admin.menus.create-menulink', ['model' => $model, 'menu' => $menu]);
     }
