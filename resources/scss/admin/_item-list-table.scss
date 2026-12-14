@@ -9,13 +9,16 @@
 
         thead {
             position: sticky;
-            top: calc(-1 * var(--spacer));
+            top: calc(-1 * var(--card-spacer-y));
             z-index: 1;
             box-shadow: 0 1px 0 var(--table-border-color);
             th {
                 white-space: nowrap;
                 vertical-align: top;
                 font-weight: 600;
+                &.checkbox {
+                    vertical-align: middle;
+                }
             }
         }
 
@@ -100,7 +103,8 @@
         background-color: var(--success-base);
     }
 
-    .item-list-row-actions-button {
+    .item-list-row-actions-button,
+    .tree-toggle-btn {
         --btn-active-bg: oklch(from var(--theme-bg) calc(l * 0.9) calc(c * 1.15) h);
         --btn-active-border-color: var(--btn-active-bg);
         &:hover {

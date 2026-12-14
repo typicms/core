@@ -77,20 +77,6 @@
                 >
                     <span class="tree-node-gap"></span>
                     <div class="tree-node-title">
-                        <div class="tree-node-toggle" @click.stop>
-                            <button
-                                v-if="node.hasChildren"
-                                :aria-expanded="!node.collapsed"
-                                :aria-label="node.collapsed ? t('Expand') : t('Collapse')"
-                                class="btn-text theme-secondary btn-sm tree-toggle-btn"
-                                type="button"
-                                @click.stop="toggle(node.item, $event)"
-                            >
-                                <chevron-right-icon v-if="node.collapsed" size="18" />
-                                <chevron-down-icon v-else size="18" />
-                            </button>
-                        </div>
-
                         <input
                             v-if="$can('delete ' + table) || $can('update ' + table)"
                             :checked="isChecked(node.item.data)"
@@ -110,6 +96,18 @@
                             {{ translatable ? node.item.data.title_translated : node.item.data.title }}
                         </a>
                         <div v-else class="title">{{ translatable ? node.item.data.title_translated : node.item.data.title }}</div>
+                        <div v-if="node.hasChildren" class="tree-node-toggle" @click.stop>
+                            <button
+                                :aria-expanded="!node.collapsed"
+                                :aria-label="node.collapsed ? t('Expand') : t('Collapse')"
+                                class="btn-text theme-secondary btn-sm tree-toggle-btn"
+                                type="button"
+                                @click.stop="toggle(node.item, $event)"
+                            >
+                                <chevron-right-icon v-if="node.collapsed" size="18" />
+                                <chevron-down-icon v-else size="18" />
+                            </button>
+                        </div>
                         <corner-right-down-icon v-if="node.item.data.redirect" class="fg-secondary mt-2" size="16" />
 
                         <a v-if="node.item.data.module" :href="'/admin/' + node.item.data.module" class="btn-xs btn-subtle theme-info rounded-pill fw-semibold pt-0 pb-0 tree-node-module">

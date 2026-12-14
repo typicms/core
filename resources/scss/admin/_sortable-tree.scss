@@ -69,7 +69,6 @@
     }
 
     .tree-node-toggle {
-        position: absolute;
         display: flex;
     }
 
@@ -88,9 +87,6 @@
         min-width: 0; // Needed for text-overflow: ellipsis.
         div {
             margin: 0 2px;
-        }
-        .tree-node-toggle {
-            margin: 0 0 0 -1.5rem;
         }
         .tree-node-handle {
             color: var(--fg-3);

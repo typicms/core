@@ -40,6 +40,15 @@
         &-body {
             @extend .card-body;
             overflow: auto;
+            &:has(> .table-responsive) {
+                padding-block: 0;
+            }
+            > .table-responsive {
+                padding-top: var(--card-spacer-y);
+                > .table {
+                    margin-bottom: 0;
+                }
+            }
         }
         &.sub-list {
             --card-border-radius: var(--radius-5);

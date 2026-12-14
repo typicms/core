@@ -14,17 +14,6 @@
                 <slot name="top-buttons"></slot>
             </div>
             <div class="item-list-header-toolbar">
-                <item-list-selector
-                    v-if="selector && ($can('update ' + table) || $can('delete ' + table))"
-                    :all-checked="allChecked"
-                    :filtered-models="filteredItems"
-                    :loading="loading"
-                    :publishable="publishable"
-                    @check-all="checkAll"
-                    @check-none="checkNone"
-                    @check-published="checkPublished"
-                    @check-unpublished="checkUnpublished"
-                ></item-list-selector>
                 <item-list-actions
                     v-if="actions && ($can('update ' + table) || $can('delete ' + table))"
                     :deletable="deletable"
@@ -162,7 +151,6 @@ import ItemListActions from './ItemListActions.vue';
 import ItemListPagination from './ItemListPagination.vue';
 import ItemListPerPage from './ItemListPerPage.vue';
 import ItemListRowActions from './ItemListRowActions.vue';
-import ItemListSelector from './ItemListSelector.vue';
 import SortableItem from './SortableItem.vue';
 
 const { t } = useI18n();
@@ -466,22 +454,6 @@ function toggleRow(model, event, selectable) {
 }
 
 provide('itemList', { allChecked, filteredItems, loading, checkAll, checkNone });
-
-function checkPublished() {
-    let statusVar = 'status';
-    if (props.translatable) {
-        statusVar = 'status_translated';
-    }
-    checkedItems.value = filteredItems.value.filter((model) => Number(model[statusVar]) === 1);
-}
-
-function checkUnpublished() {
-    let statusVar = 'status';
-    if (props.translatable) {
-        statusVar = 'status_translated';
-    }
-    checkedItems.value = filteredItems.value.filter((model) => Number(model[statusVar]) === 0);
-}
 
 async function destroy() {
     data.value.current_page = 1;
