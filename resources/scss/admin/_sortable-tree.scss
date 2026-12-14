@@ -104,14 +104,14 @@
             cursor: grab;
             opacity: 0.4;
             border-radius: var(--radius-3);
+            &:hover {
+                opacity: 1;
+            }
             &:focus-visible {
                 opacity: 1;
                 outline: var(--focus-ring);
                 outline-offset: var(--focus-ring-offset);
             }
-        }
-        &:hover .tree-node-handle {
-            opacity: 1;
         }
         .title {
             margin-inline: 0 0.25rem;
