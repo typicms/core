@@ -86,12 +86,10 @@
                     </div>
                 </div>
                 <div class="d-flex gap-3 ms-auto">
-                    <div class="input-group input-group-sm mb-0">
-                        <div class="input-group-text">
-                            <search-icon size="14" />
-                        </div>
-                        <input id="search" v-model="searchString" class="form-control" type="search" @input="onSearchStringChanged" @search="onSearchCleared" />
-                    </div>
+                    <label class="form-control form-control-sm form-adorn">
+                        <span class="form-adorn-icon"><search-icon /></span>
+                        <input id="search" v-model="searchString" :aria-label="t('Search')" class="form-ghost" type="search" @input="onSearchStringChanged" @search="onSearchCleared" />
+                    </label>
 
                     <button
                         v-if="props.multiple"

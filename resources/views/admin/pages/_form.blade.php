@@ -17,37 +17,29 @@
 
     <div class="row">
         <div class="lg:col-8">
-            <div class="row gx-5">
-                <div class="md:col-6">
-                    <x-transbootform::text :label="__('Title')" name="title" />
+            <x-transbootform::text :label="__('Title')" name="title" />
+            @foreach (locales() as $locale)
+                <div class="form-group-translation mb-5">
+                    <label class="form-label" for="slug[{{ $locale }}]">
+                        <span>{{ __('Url') }}</span>
+                        ({{ $locale }})
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text">{{ $model->parentUri($locale) }}</span>
+                        <input
+                            class="form-control @if ($errors->has('slug.'.$locale)) is-invalid @endif"
+                            type="text"
+                            name="slug[{{ $locale }}]"
+                            id="slug[{{ $locale }}]"
+                            value="{{ $model->translate('slug', $locale) }}"
+                            data-slug="title[{{ $locale }}]"
+                            data-language="{{ $locale }}"
+                        />
+                        <button class="btn-outline theme-secondary btn-slug" type="button">{{ __('Generate') }}</button>
+                        {!! $errors->first('slug.' . $locale, '<div class="invalid-feedback">:message</div>') !!}
+                    </div>
                 </div>
-                <div class="md:col-6">
-                    @foreach (locales() as $locale)
-                        <div class="form-group-translation mb-5">
-                            <label class="form-label" for="slug[{{ $locale }}]">
-                                <span>{{ __('Url') }}</span>
-                                ({{ $locale }})
-                            </label>
-                            <div class="input-group">
-                                <span class="input-group-text">{{ $model->parentUri($locale) }}</span>
-                                <input
-                                    class="form-control @if ($errors->has('slug.'.$locale)) is-invalid @endif"
-                                    type="text"
-                                    name="slug[{{ $locale }}]"
-                                    id="slug[{{ $locale }}]"
-                                    value="{{ $model->translate('slug', $locale) }}"
-                                    data-slug="title[{{ $locale }}]"
-                                    data-language="{{ $locale }}"
-                                />
-                                <button class="btn-outline theme-secondary btn-slug" type="button">
-                                    {{ __('Generate') }}
-                                </button>
-                                {!! $errors->first('slug.' . $locale, '<div class="invalid-feedback">:message</div>') !!}
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
+            @endforeach
 
             <x-transbootform::hidden name="uri" />
 

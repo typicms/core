@@ -7,6 +7,10 @@
             --table-bg-state: var(--bg-1);
         }
 
+        > tbody > tr:last-child > * {
+            border-bottom-width: 0;
+        }
+
         thead {
             position: sticky;
             top: calc(-1 * var(--card-spacer-y));

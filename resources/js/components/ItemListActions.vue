@@ -3,7 +3,7 @@
         <button id="dropdownActions" :disabled="numberOfCheckedModels === 0 || loading" aria-expanded="true" aria-haspopup="true" class="btn-solid theme-secondary" data-bs-toggle="menu" type="button">
             {{ $t('Action') }}
         </button>
-        <div aria-labelledby="dropdownActions" class="menu">
+        <div aria-labelledby="dropdownActions" class="menu text-nowrap">
             <button v-if="publishable" class="menu-item" type="button" @click="$emit('publish')">
                 {{ $t('Publish') }}
                 <span class="fg-secondary">({{ locale }})</span>
@@ -20,7 +20,7 @@
             <button v-if="deletable" class="menu-item theme-danger" type="button" @click="$emit('destroy')">
                 {{ $t('Delete') }}
             </button>
-            <div class="divider" role="separator"></div>
+            <div class="menu-divider"></div>
             <button class="menu-item" disabled type="button">
                 <small>{{
                     $t('# items selected', numberOfCheckedModels, {

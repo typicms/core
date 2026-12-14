@@ -25,6 +25,7 @@
                 :sort-array="sortArray"
                 :label="$t('Order')"
             ></item-list-column-header>
+            <item-list-column-header name="terms" v-if="$can('update terms')"></item-list-column-header>
             <item-list-column-header
                 name="name"
                 sortable

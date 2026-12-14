@@ -34,12 +34,10 @@
                 </small>
                 <div class="d-flex ms-auto gap-3">
                     <div v-if="searchable.length > 0" class="filters form-inline">
-                        <div class="input-group input-group-sm mb-0">
-                            <div class="input-group-text">
-                                <search-icon size="14" />
-                            </div>
-                            <input v-model="searchString" class="form-control" type="search" @input="onSearchStringChanged" />
-                        </div>
+                        <label class="form-control form-control-sm form-adorn">
+                            <span class="form-adorn-icon"><search-icon /></span>
+                            <input v-model="searchString" :aria-label="t('Search')" class="form-ghost" type="search" @input="onSearchStringChanged" />
+                        </label>
                     </div>
                     <div v-if="translatable && locales.length > 1" class="btn-group btn-group-sm">
                         <button

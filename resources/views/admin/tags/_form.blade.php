@@ -9,22 +9,12 @@
 <div class="form-body">
     <x-core::form-errors />
 
-    <div class="row gx-5">
-        <div class="md:col-6">
-            <x-bootform::text :label="__('Tag')" name="tag" required />
-        </div>
-        <div class="md:col-6">
-            <x-bootform::input-group :label="__('Slug')" name="slug" data-slug="tag">
-                <x-slot:after-addon>
-                    <x-bootform::button
-                        :value="__('Generate')"
-                        type="btn-outline theme-secondary"
-                        :class="'btn-slug'"
-                    />
-                </x-slot:after-addon>
-            </x-bootform::input-group>
-        </div>
-    </div>
+    <x-bootform::text :label="__('Tag')" name="tag" required />
+    <x-bootform::input-group :label="__('Slug')" name="slug" data-slug="tag">
+        <x-slot:after-addon>
+            <x-bootform::button :value="__('Generate')" type="btn-outline theme-secondary" :class="'btn-slug'" />
+        </x-slot:after-addon>
+    </x-bootform::input-group>
 
     @if ($model->id)
         @php
