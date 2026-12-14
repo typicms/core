@@ -6,21 +6,25 @@
         }
     }
     .ts-control {
+        align-items: center;
         gap: 0.25rem;
+        font-size: inherit;
+        line-height: inherit;
         min-height: 100%;
         padding: 0.25rem var(--btn-input-padding-x);
-        background-color: var(--bg-body);
-        border: var(--border-width) solid var(--control-border-color, var(--border-color));
-        border-radius: var(--btn-input-border-radius);
-        .focus & {
-            outline: var(--focus-ring);
-            outline-offset: var(--focus-ring-offset);
-            box-shadow: none;
-        }
+        background-color: transparent;
+        border: 0;
+        border-radius: inherit;
+        box-shadow: none;
+        outline: 0;
         .ts-wrapper.single.input-active &,
         .ts-wrapper.multi.has-items &,
         .ts-wrapper.full & {
-            background-color: var(--bg-body);
+            background-color: transparent;
+        }
+        > input {
+            font-size: inherit;
+            line-height: inherit;
         }
     }
     .ts-wrapper.multi .ts-control > div {
@@ -39,22 +43,47 @@
         color: var(--fg-body);
     }
     .ts-dropdown {
+        margin-top: 0.25rem;
+        overflow: hidden;
         font-size: var(--font-size-sm);
         white-space: nowrap;
         z-index: var(--z-menu);
         background-color: var(--bg-body);
-        border: var(--border-width) solid var(--border-color);
-        border-radius: var(--radius-5);
-        box-shadow: var(--box-shadow);
+        background-clip: padding-box;
+        border: var(--border-width) solid var(--border-color-translucent);
+        border-radius: var(--radius-7);
+        box-shadow: var(--box-shadow-lg);
         &-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.125rem;
             max-height: 250px;
+            padding: 0.25rem;
+            overscroll-behavior: contain;
+        }
+        .option,
+        .no-results,
+        .create {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-5);
         }
         .option {
+            flex-shrink: 0;
             text-overflow: ellipsis;
         }
         .active {
-            background-color: var(--bg-3);
+            background-color: var(--bg-1);
             color: var(--fg-body);
+        }
+        .selected,
+        .selected.active {
+            background-color: var(--primary-bg);
+            color: var(--primary-contrast);
+        }
+        [data-selectable] .highlight {
+            background-color: transparent;
+            font-weight: var(--font-weight-semibold, 600);
+            color: inherit;
         }
     }
 }
