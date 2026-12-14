@@ -53,6 +53,11 @@
         }
     }
 
+    .tree-node-module {
+        --btn-min-height: 0;
+        line-height: 1.25rem;
+    }
+
     .tree-node-actions {
         margin-left: auto;
         align-self: center;

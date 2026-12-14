@@ -112,7 +112,7 @@
                         <div v-else class="title">{{ translatable ? node.item.data.title_translated : node.item.data.title }}</div>
                         <corner-right-down-icon v-if="node.item.data.redirect" class="fg-secondary mt-2" size="16" />
 
-                        <a v-if="node.item.data.module" :href="'/admin/' + node.item.data.module" class="btn-xs btn-subtle theme-info rounded-pill fw-semibold pt-0 pb-0">
+                        <a v-if="node.item.data.module" :href="'/admin/' + node.item.data.module" class="btn-xs btn-subtle theme-info rounded-pill fw-semibold pt-0 pb-0 tree-node-module">
                             {{ t(node.item.data.module.charAt(0).toUpperCase() + node.item.data.module.slice(1)) }}
                         </a>
                     </div>
