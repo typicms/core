@@ -68,7 +68,7 @@ class UsersExport implements FromCollection, ShouldAutoSize, WithColumnFormattin
         ];
     }
 
-    /** @return string[] */
+    /** @return array<int, string> */
     public function headings(): array
     {
         return [

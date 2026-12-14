@@ -72,7 +72,7 @@ final class SearchPublicController extends BasePublicController
                     }
                 }
             });
-            if ($model instanceof Page && ! Auth::check()) {
+            if ($modelClass === Page::class && ! Auth::check()) {
                 $query->where('private', false);
             }
 

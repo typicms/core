@@ -30,17 +30,26 @@ final class PagesAdminController extends BaseAdminController
 
     public function store(PageFormRequest $request): RedirectResponse
     {
-        $page = Page::query()->create($request->safe()->except('menulinks_status'));
+        /** @var array<string, mixed> $attributes */
+        $attributes = $request->safe()->except('menulinks_status');
+
+        $page = Page::query()->create($attributes);
 
         return $this->redirect($request, $page)->withMessage(__('Item successfully created.'));
     }
 
     public function update(Page $page, PageFormRequest $request): RedirectResponse
     {
-        $page->update($request->safe()->except('menulinks_status'));
+        /** @var array<string, mixed> $attributes */
+        $attributes = $request->safe()->except('menulinks_status');
+
+        $page->update($attributes);
 
         if ($request->filled('menulinks_status') && $request->user()?->can('update menulinks')) {
-            $page->updateMenulinksStatus($request->array('menulinks_status'));
+            /** @var array<string, bool|int|string> $statusByLocale */
+            $statusByLocale = $request->array('menulinks_status');
+
+            $page->updateMenulinksStatus($statusByLocale);
         }
 
         return $this->redirect($request, $page)->withMessage(__('Item successfully updated.'));

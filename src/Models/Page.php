@@ -272,12 +272,20 @@ class Page extends Model
             ->with('menu:id,name')
             ->get()
             ->toBase()
-            ->map(fn (Menulink $menulink): array => [
-                'id' => $menulink->id,
-                'menu' => $menulink->menu->name,
-                'title' => $menulink->getTranslations('title'),
-                'status' => array_map(intval(...), $menulink->getTranslations('status')),
-            ])
+            ->map(function (Menulink $menulink): array {
+                /** @var array<string, string> $title */
+                $title = $menulink->getTranslations('title');
+
+                /** @var array<string, bool|int|string> $status */
+                $status = $menulink->getTranslations('status');
+
+                return [
+                    'id' => $menulink->id,
+                    'menu' => $menulink->menu->name,
+                    'title' => $title,
+                    'status' => array_map(fn (bool|int|string $value): int => (int) $value, $status),
+                ];
+            })
             ->values();
     }
 

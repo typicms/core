@@ -39,7 +39,7 @@ class Database extends Command
         ));
 
         $connection = (string) config('database.default');
-        $driver = (string) config("database.connections.{$connection}.driver");
+        $driver = config()->string("database.connections.{$connection}.driver");
         $defaultPort = (string) config("database.connections.{$connection}.port", $driver === 'pgsql' ? '5432' : '3306');
         $defaultUserName = $driver === 'pgsql' ? 'postgres' : 'root';
 

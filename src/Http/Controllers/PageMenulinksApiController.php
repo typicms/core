@@ -23,11 +23,14 @@ final class PageMenulinksApiController extends BaseApiController
 
     public function update(Page $page, Request $request): void
     {
-        $validated = $request->validate([
+        $request->validate([
             'status' => ['required', 'array'],
             'status.*' => ['boolean'],
         ]);
 
-        $page->updateMenulinksStatus($validated['status']);
+        /** @var array<string, bool|int|string> $statusByLocale */
+        $statusByLocale = $request->array('status');
+
+        $page->updateMenulinksStatus($statusByLocale);
     }
 }

@@ -23,7 +23,7 @@ final class UsersAdminController extends BaseAdminController
 
     public function export(Request $request): BinaryFileResponse
     {
-        $filename = date('Y-m-d').' '.config()->string('app.name').' users.xlsx';
+        $filename = now()->format('Y-m-d').' '.config()->string('app.name').' users.xlsx';
 
         return Excel::download(new UsersExport, $filename);
     }
