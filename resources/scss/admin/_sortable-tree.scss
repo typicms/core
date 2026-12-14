@@ -92,12 +92,18 @@
             color: var(--fg-3);
             cursor: grab;
             opacity: 0.4;
+            border-radius: var(--radius-3);
+            &:focus-visible {
+                opacity: 1;
+                outline: var(--focus-ring);
+                outline-offset: var(--focus-ring-offset);
+            }
         }
         &:hover .tree-node-handle {
             opacity: 1;
         }
         .title {
-            margin-right: 0.5rem;
+            margin-inline: 0 0.25rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;

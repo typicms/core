@@ -56,8 +56,14 @@
             }
         }
 
-        &.item-list-table-draggable tr:hover .drag-handle > * {
+        &.item-list-table-draggable tr:hover .drag-handle > *,
+        &.item-list-table-draggable .drag-handle:focus-visible > * {
             opacity: 1;
+        }
+
+        .drag-handle:focus-visible {
+            outline: var(--focus-ring);
+            outline-offset: calc(var(--focus-ring-width) * -1);
         }
 
         .status,
@@ -126,8 +132,15 @@
         color: inherit;
         font-weight: 500;
         text-decoration: none;
+        padding-inline: 0.25rem;
+        margin-inline: -0.25rem;
+        border-radius: var(--radius-3);
         &:hover {
             color: inherit;
+        }
+        &:focus-visible {
+            outline: var(--focus-ring);
+            outline-offset: var(--focus-ring-offset);
         }
     }
 
