@@ -614,7 +614,8 @@ function setChecked(model, checked) {
 }
 
 async function duplicateNode(node) {
-    if (!window.confirm(t('Are you sure you want to duplicate # items?', 1, { count: 1 }))) {
+    const title = (props.translatable ? node.data.title_translated : node.data.title) || '#' + node.data.id;
+    if (!window.confirm(t('Are you sure you want to duplicate “{title}”?', { title }))) {
         return;
     }
 

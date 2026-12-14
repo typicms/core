@@ -1,6 +1,6 @@
 <template>
     <div class="btn-group item-list-row-actions-group">
-        <button :aria-label="t('Actions')" aria-expanded="false" aria-haspopup="true" class="btn-text theme-secondary btn-sm menu-toggle-no-caret item-list-row-actions-button" data-bs-placement="bottom-end" data-bs-toggle="menu" type="button">
+        <button :aria-label="t('Actions')" aria-expanded="false" aria-haspopup="true" class="btn-text theme-secondary btn-xs menu-toggle-no-caret item-list-row-actions-button" data-bs-placement="bottom-end" data-bs-toggle="menu" type="button">
             <ellipsis-icon size="16" />
         </button>
         <div class="menu">

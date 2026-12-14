@@ -622,8 +622,9 @@ async function setStatus(status) {
     await fetchData();
 }
 
-async function duplicate() {
+async function duplicate(confirmed = false) {
     if (
+        !confirmed &&
         !window.confirm(
             t('Are you sure you want to duplicate # items?', checkedItems.value.length, {
                 count: checkedItems.value.length,
@@ -663,12 +664,16 @@ function editUrl(model) {
     return props.urlBase.replace(/^\/api\//, '/admin/') + '/' + model.id + '/edit';
 }
 
+function itemTitle(model) {
+    return model.title_translated || model.title || model.name || '#' + model.id;
+}
+
 async function duplicateOne(model) {
-    const previouslyChecked = checkedItems.value;
-    checkedItems.value = [model];
-    if ((await duplicate()) === false) {
-        checkedItems.value = previouslyChecked;
+    if (!window.confirm(t('Are you sure you want to duplicate “{title}”?', { title: itemTitle(model) }))) {
+        return;
     }
+    checkedItems.value = [model];
+    await duplicate(true);
 }
 
 async function destroyOne(model) {

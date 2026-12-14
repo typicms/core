@@ -85,6 +85,7 @@
     "Are you sure you want to delete # items?": "Voulez-vous supprimer {count} élément ?|Voulez-vous supprimer {count} éléments ?",
     "Are you sure you want to delete “{title}”?": "Êtes-vous certain de vouloir supprimer « {title} » ?",
     "Are you sure you want to duplicate # items?": "Voulez-vous dupliquer {count} élément ?|Voulez-vous dupliquer {count} éléments ?",
+    "Are you sure you want to duplicate “{title}”?": "Voulez-vous dupliquer « {title} » ?",
     "Are you sure you want to publish # items?": "Voulez-vous publier 1 élément ?|Voulez-vous publier {count} éléments ?",
     "Are you sure you want to unpublish # items?": "Voulez-vous dépublier 1 élément ?|Voulez-vous dépublier {count} éléments ?",
     "Arrow List": "Liste à puces fléchées",

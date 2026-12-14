@@ -100,6 +100,15 @@
         background-color: var(--success-base);
     }
 
+    .item-list-row-actions-button {
+        --btn-active-bg: oklch(from var(--theme-bg) calc(l * 0.9) calc(c * 1.15) h);
+        --btn-active-border-color: var(--btn-active-bg);
+        &:hover {
+            --btn-hover-bg: oklch(from var(--theme-bg) calc(l * 0.95) calc(c * 1.1) h);
+            --btn-hover-border-color: var(--btn-hover-bg);
+        }
+    }
+
     .item-list-row-actions-group .menu {
         line-height: var(--body-line-height);
         white-space: nowrap;

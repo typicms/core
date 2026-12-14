@@ -47,6 +47,8 @@
     "Archive": "Archive",
     "Are you sure you want to delete # items?": "Are you sure you want to delete {count} item?|Are you sure you want to delete {count} items?",
     "Are you sure you want to delete “{title}”?": "Are you sure you want to delete “{title}”?",
+    "Are you sure you want to duplicate # items?": "Are you sure you want to duplicate {count} item?|Are you sure you want to duplicate {count} items?",
+    "Are you sure you want to duplicate “{title}”?": "Are you sure you want to duplicate “{title}”?",
     "Are you sure you want to publish # items?": "Are you sure you want to publish 1 item?|Are you sure you want to publish {count} items?",
     "Are you sure you want to unpublish # items?": "Are you sure you want to unpublish 1 item?|Are you sure you want to unpublish {count} items?",
     "Assign": "Assign",
