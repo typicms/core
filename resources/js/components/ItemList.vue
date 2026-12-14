@@ -102,7 +102,9 @@
                                     @duplicate="duplicateOne"
                                     @toggle-status="toggleStatus"
                                     @destroy="destroyOne"
-                                ></item-list-row-actions>
+                                >
+                                    <slot name="row-actions" :model="model"></slot>
+                                </item-list-row-actions>
                             </td>
                         </sortable-item>
                     </tbody>
@@ -120,7 +122,9 @@
                                     @duplicate="duplicateOne"
                                     @toggle-status="toggleStatus"
                                     @destroy="destroyOne"
-                                ></item-list-row-actions>
+                                >
+                                    <slot name="row-actions" :model="model"></slot>
+                                </item-list-row-actions>
                             </td>
                         </tr>
                     </tbody>

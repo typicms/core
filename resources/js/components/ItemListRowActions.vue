@@ -12,6 +12,7 @@
                 <plus-icon size="16" />
                 {{ createChildLabel }}
             </a>
+            <slot></slot>
             <div v-if="canUpdate && (duplicable || publishable)" class="menu-divider"></div>
             <button v-if="canUpdate && duplicable" class="menu-item" type="button" @click="$emit('duplicate', model)">
                 <copy-icon size="16" />

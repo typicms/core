@@ -20,7 +20,6 @@
                 name="checkbox"
                 v-if="$can('update users')||$can('delete users')"
             ></item-list-column-header>
-            <item-list-column-header name="impersonate" v-if="$can('impersonate users')"></item-list-column-header>
             <item-list-column-header
                 name="first_name"
                 sortable
@@ -53,6 +52,22 @@
             ></item-list-column-header>
         </template>
 
+        <template #row-actions="{ model }">
+            <a
+                v-if="$can('impersonate users')"
+                class="menu-item"
+                :data-confirm="$t('Impersonate {name}?', { name: model.first_name + ' ' + model.last_name })"
+                onclick="return confirm(this.dataset.confirm);"
+                :href="'/admin/users/' + model.id + '/impersonate'"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 11c-1.5 0-2.5.5-3 2" />
+                    <path d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
+                    <path d="M6 11c1.5 0 2.5.5 3 2" />
+                </svg>@{{ $t('Use this account') }}
+            </a>
+        </template>
+
         <template #table-row="{ model, checkedModels, loading }">
             <td class="checkbox" v-if="$can('update users')||$can('delete users')">
                 <item-list-checkbox
@@ -60,21 +75,6 @@
                     :checked-models-prop="checkedModels"
                     :loading="loading"
                 ></item-list-checkbox>
-            </td>
-            <td v-if="$can('impersonate users')">
-                <a
-                    class="btn-text theme-secondary btn-xs btn-icon"
-                    title="{{ __('Impersonate') }}"
-                    aria-label="{{ __('Impersonate') }}"
-                    onclick="if(!confirm('{{ __('Impersonate this user?') }}'))return false"
-                    :href="'/admin/users/' + model.id + '/impersonate'"
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M18 11c-1.5 0-2.5.5-3 2" />
-                        <path d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
-                        <path d="M6 11c1.5 0 2.5.5 3 2" />
-                    </svg>
-                </a>
             </td>
             <td>
                 <item-list-edit-link

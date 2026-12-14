@@ -108,8 +108,7 @@
     }
 
     .item-list-row-actions-button,
-    .tree-toggle-btn,
-    .item-list-table .btn-text.theme-secondary {
+    .tree-toggle-btn {
         --btn-active-bg: oklch(from var(--theme-bg) calc(l * 0.9) calc(c * 1.15) h);
         --btn-active-border-color: var(--btn-active-bg);
         &:hover {
