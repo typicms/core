@@ -31,6 +31,11 @@ it('neutralizes javascript urls on allowed anchors', function (): void {
         ->toContain('click');
 });
 
+it('keeps floated images', function (): void {
+    expect(clean('<img src="https://example.com/a.jpg" style="float: right;" width="350">'))
+        ->toContain('style="float: right"');
+});
+
 it('keeps safe formatting markup', function (): void {
     expect(clean('<p>Welcome <strong>back</strong> <a href="https://example.com">home</a></p>'))
         ->toContain('<strong>back</strong>')

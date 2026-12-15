@@ -90,7 +90,7 @@ class HtmlSanitizer
      * @var list<string>
      */
     private const array ALLOWED_STYLE_PROPERTIES = [
-        'text-align', 'vertical-align', 'width', 'height', 'min-width', 'max-width',
+        'text-align', 'vertical-align', 'float', 'width', 'height', 'min-width', 'max-width',
     ];
 
     public function sanitize(?string $html): string
