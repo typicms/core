@@ -16,7 +16,6 @@
         padding-left: var(--spacer-3);
         padding-right: var(--spacer-3);
         background-color: var(--bg-body);
-        isolation: isolate;
 
         // The row separator starts at the row depth.
         &::after {
@@ -36,7 +35,6 @@
             position: absolute;
             inset-block: calc(3px + var(--border-width)) 3px;
             inset-inline: calc(var(--tree-depth, 0) * 28px) calc(var(--spacer-3) - var(--spacer-2));
-            z-index: -1;
             border-radius: var(--radius-5);
         }
 
