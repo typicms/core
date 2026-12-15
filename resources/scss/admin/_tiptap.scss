@@ -24,6 +24,13 @@
         z-index: 7;
     }
 
+    .bubble-menu {
+        gap: 1px;
+        background-color: light-dark(var(--white), var(--bg-body));
+        border-radius: var(--radius-5);
+        padding: 3px;
+    }
+
     .tiptap-separator {
         width: 1px;
         height: 20px;
