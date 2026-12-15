@@ -83,6 +83,32 @@ return [
     'welcome_message_url' => env('WELCOME_MESSAGE_URL'),
 
     /*
+    |--------------------------------------------------------------------------
+    | Settings editable in the admin panel
+    |--------------------------------------------------------------------------
+    | Settings are merged over this configuration, so only these keys may be
+    | stored: global keys, and localized keys for each locale. Add a key here
+    | when you add a field to the settings form.
+    */
+    'settings' => [
+        'global' => [
+            'welcome_message',
+            'auth_public',
+            'register',
+            'contact_name',
+            'contact_phone',
+            'contact_address',
+            'contact_email',
+        ],
+        'localized' => [
+            'website_title',
+            'website_description',
+            'website_baseline',
+            'status',
+        ],
+    ],
+
+    /*
      |--------------------------------------------------------------------------
      | Folder of resources/views whose pages subfolder holds the page templates.
      |--------------------------------------------------------------------------

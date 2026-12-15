@@ -3,13 +3,14 @@
 declare(strict_types=1);
 
 use TypiCMS\Modules\Core\Models\Setting;
+use TypiCMS\Modules\Core\Providers\ModuleServiceProvider;
 use TypiCMS\Modules\Core\Support\Permissions;
 
 /*
  * Settings are stored by any user holding “update settings” and merged into the
  * typicms config on boot, so the canonical permission list must stay out of
- * reach of that table. These tests pin the order of the arguments given to
- * array_merge in ModuleServiceProvider.
+ * reach of that table. These tests boot ModuleServiceProvider, which merges
+ * only the settings Setting::isEditable() allows.
  */
 
 describe('a setting', function (): void {
@@ -17,7 +18,7 @@ describe('a setting', function (): void {
         $names = Permissions::names();
 
         Setting::query()->create(['group_name' => 'modules', 'key_name' => 'cats', 'value' => 'read cats']);
-        config(['typicms' => [...new Setting()->allToArray(), ...config('typicms', [])]]);
+        app()->register(ModuleServiceProvider::class, true);
 
         expect(Permissions::names())->toBe($names)
             ->and(Permissions::has('read cats'))->toBeFalse();
@@ -27,7 +28,7 @@ describe('a setting', function (): void {
         $names = Permissions::names();
 
         Setting::query()->create(['group_name' => 'permissions', 'key_name' => 'globals', 'value' => 'all']);
-        config(['typicms' => [...new Setting()->allToArray(), ...config('typicms', [])]]);
+        app()->register(ModuleServiceProvider::class, true);
 
         expect(Permissions::names())->toBe($names)
             ->and(Permissions::has('all'))->toBeFalse();
@@ -35,7 +36,7 @@ describe('a setting', function (): void {
 
     test('does not empty the canonical list', function (): void {
         Setting::query()->create(['group_name' => 'config', 'key_name' => 'modules', 'value' => '']);
-        config(['typicms' => [...new Setting()->allToArray(), ...config('typicms', [])]]);
+        app()->register(ModuleServiceProvider::class, true);
 
         expect(Permissions::names())->toHaveCount(97);
     });

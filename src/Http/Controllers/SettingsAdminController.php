@@ -44,6 +44,10 @@ final class SettingsAdminController extends BaseAdminController
             }
 
             foreach ($array as $key_name => $value) {
+                if (! Setting::isEditable((string) $group_name, (string) $key_name)) {
+                    continue;
+                }
+
                 $model = Setting::query()->firstOrCreate(['key_name' => $key_name, 'group_name' => $group_name]);
                 $model->value = is_scalar($value) ? (string) $value : null;
                 $model->save();
