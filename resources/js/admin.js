@@ -32,7 +32,6 @@ import FileManager from './components/FileManager.vue';
 import FileManagerContent from './components/FileManagerContent.vue';
 import FilesField from './components/FilesField.vue';
 import History from './components/History.vue';
-import ImageCropper from './components/ImageCropper.vue';
 import ItemList from './components/ItemList.vue';
 import ItemListCheckbox from './components/ItemListCheckbox.vue';
 import ItemListColumnHeader from './components/ItemListColumnHeader.vue';
@@ -84,7 +83,6 @@ const app = createApp()
     .component('FileManagerContent', FileManagerContent)
     .component('FileField', FileField)
     .component('FilesField', FilesField)
-    .component('ImageCropper', ImageCropper)
     // .component('Repeater', Repeater)
     .component('UserPasskeys', UserPasskeys)
     .component('TiptapEditor', TiptapEditor)

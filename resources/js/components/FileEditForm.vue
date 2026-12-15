@@ -87,8 +87,6 @@
                             :file-id="model.id"
                             :focal-x="form.focal_x"
                             :focal-y="form.focal_y"
-                            :reload-after-crop="false"
-                            :with-inputs="false"
                             @cropped="onCropped"
                             @focal-change="onFocalChange"
                         ></image-cropper>

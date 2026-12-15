@@ -1,5 +1,5 @@
 <template>
-    <div ref="root" class="filemanager">
+    <div ref="root" class="filemanager" @dragover="preventFileDrop" @drop="preventFileDrop">
         <div class="filemanager-header filemanager-header-bordered">
             <div class="filemanager-header-top">
                 <div v-if="editedFile">
@@ -143,8 +143,8 @@
                 @submit="saveAndClose()"
             ></file-edit-form>
         </div>
-        <div v-show="!editedFile" class="filemanager-body">
-            <UppyUploader ref="uppyUploaderRef" :folder-id="folder.id" @complete="fetchData"></UppyUploader>
+        <div v-show="!editedFile" ref="listBody" class="filemanager-body">
+            <UppyUploader ref="uppyUploaderRef" :folder-id="folder.id" :drop-target="listBody" @complete="fetchData"></UppyUploader>
             <div :class="{ 'filemanager-view-list': view === 'list' }" class="filemanager-list" @click="checkNone()">
                 <p v-if="filteredItems.length === 0" class="my-5 fg-secondary">{{ t('The folder is empty.') }}</p>
                 <div
@@ -246,6 +246,10 @@ const props = defineProps({
         type: Object,
         default: null,
     },
+    initialFile: {
+        type: Object,
+        default: null,
+    },
 });
 const loadingTimeout = ref(null);
 const fetchTimeout = ref(null);
@@ -255,6 +259,7 @@ const view = ref('grid');
 const uppyUploaderRef = ref(null);
 const searchString = ref(null);
 const root = useTemplateRef('root');
+const listBody = useTemplateRef('listBody');
 const editFormRef = ref(null);
 const editedFile = ref(null);
 const editingOnly = ref(false);
@@ -298,6 +303,16 @@ if (sessionStorage.getItem('view')) {
 
 if (sessionStorage.getItem('folder')) {
     folder.value = JSON.parse(sessionStorage.getItem('folder'));
+}
+
+const filesUrl = '/admin/files';
+
+/*
+ * A file opened from its edit url is shown in its folder.
+ */
+if (props.initialFile) {
+    folder.value = { id: props.initialFile.folder_id ?? '' };
+    sessionStorage.setItem('folder', JSON.stringify(folder.value));
 }
 
 const url = computed(() => {
@@ -687,8 +702,20 @@ watch(
     { immediate: true },
 );
 
+/*
+ * On the files page, /admin/files/{id}/edit opens the file in the edit view.
+ */
+if (props.initialFile) {
+    editedFile.value = props.initialFile;
+    history.replaceState({ fileId: props.initialFile.id }, '');
+}
+
 function editFile(item) {
     editedFile.value = item;
+
+    if (!props.modal) {
+        history.pushState({ fileId: item.id, fromList: true }, '', `${filesUrl}/${item.id}/edit`);
+    }
 }
 
 function closeEditForm() {
@@ -697,7 +724,39 @@ function closeEditForm() {
         return;
     }
 
+    if (!props.modal && history.state?.fromList) {
+        history.back();
+        return;
+    }
+
+    if (!props.modal) {
+        history.replaceState(null, '', filesUrl);
+    }
+
     editedFile.value = null;
+}
+
+/*
+ * Files dropped from the computer outside the file list are neither uploaded nor opened by the browser.
+ */
+function preventFileDrop(event) {
+    if (!event.dataTransfer?.types.includes('Files') || listBody.value?.contains(event.target)) {
+        return;
+    }
+
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'none';
+}
+
+function onPopState(event) {
+    const fileId = event.state?.fileId;
+
+    if (!fileId) {
+        editedFile.value = null;
+        return;
+    }
+
+    editedFile.value = data.value.models.find((item) => item.id === fileId) ?? { id: fileId, name: '', type: '' };
 }
 
 async function saveAndClose() {
@@ -751,11 +810,15 @@ function onCancel(event) {
 }
 
 onMounted(() => {
+    if (!props.modal) {
+        window.addEventListener('popstate', onPopState);
+    }
     document.addEventListener('cancel', onCancel, true);
     root.value?.closest('dialog')?.addEventListener('hidden.bs.dialog', onDialogHidden);
 });
 
 onBeforeUnmount(() => {
+    window.removeEventListener('popstate', onPopState);
     document.removeEventListener('cancel', onCancel, true);
     root.value?.closest('dialog')?.removeEventListener('hidden.bs.dialog', onDialogHidden);
 });

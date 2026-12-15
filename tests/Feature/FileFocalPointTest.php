@@ -17,12 +17,12 @@ beforeEach(function (): void {
     $this->actingAs(User::factory()->create(['superuser' => true]));
 });
 
-test('the focal point of an image can be set from the admin form', function (): void {
-    $this->put(route('admin::update-file', $this->image), [
+test('the focal point of an image can be set', function (): void {
+    $this->putJson("/api/files/{$this->image->id}", [
         'name' => 'photo.jpg',
         'focal_x' => 25,
         'focal_y' => 80,
-    ])->assertSessionHasNoErrors();
+    ])->assertOk();
 
     expect($this->image->refresh())
         ->focal_x->toBe(25)
@@ -32,11 +32,11 @@ test('the focal point of an image can be set from the admin form', function (): 
 test('the focal point of an image can be cleared', function (): void {
     $this->image->update(['focal_x' => 25, 'focal_y' => 80]);
 
-    $this->put(route('admin::update-file', $this->image), [
+    $this->putJson("/api/files/{$this->image->id}", [
         'name' => 'photo.jpg',
         'focal_x' => '',
         'focal_y' => '',
-    ])->assertSessionHasNoErrors();
+    ])->assertOk();
 
     expect($this->image->refresh())
         ->focal_x->toBeNull()
@@ -44,11 +44,11 @@ test('the focal point of an image can be cleared', function (): void {
 });
 
 test('a focal point outside the image is rejected', function (): void {
-    $this->put(route('admin::update-file', $this->image), [
+    $this->putJson("/api/files/{$this->image->id}", [
         'name' => 'photo.jpg',
         'focal_x' => 101,
         'focal_y' => -1,
-    ])->assertSessionHasErrors(['focal_x', 'focal_y']);
+    ])->assertJsonValidationErrors(['focal_x', 'focal_y']);
 });
 
 test('the focal point is exposed as a css position', function (): void {

@@ -13,7 +13,7 @@ import fr from '@uppy/locales/lib/fr_FR';
 import nl from '@uppy/locales/lib/nl_NL';
 import { UppyContextProvider, useDropzone, useFileInput } from '@uppy/vue';
 import XHRUpload from '@uppy/xhr-upload';
-import { computed, defineComponent, h, ref } from 'vue';
+import { computed, defineComponent, h, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import toast from '../admin/toast.ts';
@@ -24,6 +24,10 @@ const props = defineProps({
     folderId: {
         type: [String, Number],
         default: '',
+    },
+    dropTarget: {
+        type: Object,
+        default: null,
     },
 });
 
@@ -58,9 +62,6 @@ const uppy = computed(() =>
             allowedFileTypes: window.TypiCMS.allowed_file_extensions.map((extension) => `.${extension}`),
         },
     })
-        .use(DropTarget, {
-            target: document.body,
-        })
         .use(XHRUpload, {
             endpoint: '/api/files',
             formData: true,
@@ -99,6 +100,23 @@ const uppy = computed(() =>
                 emit('complete');
             }
         }),
+);
+
+/*
+ * Files dropped from the computer are uploaded only when dropped on the drop target, the file list.
+ */
+watch(
+    () => props.dropTarget,
+    (target) => {
+        const plugin = uppy.value.getPlugin('DropTarget');
+        if (plugin) {
+            uppy.value.removePlugin(plugin);
+        }
+        if (target) {
+            uppy.value.use(DropTarget, { target });
+        }
+    },
+    { immediate: true },
 );
 
 function addFilesToFolder(files, folderId) {

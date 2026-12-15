@@ -4,10 +4,6 @@
             <img ref="previewImage" class="image-cropper-preview img-fluid" :src="imageUrl" alt="" />
             <span v-if="hasFocalPoint" class="image-cropper-focal-marker" :style="{ left: focalPointX + '%', top: focalPointY + '%' }"></span>
         </button>
-        <template v-if="withInputs">
-            <input type="hidden" name="focal_x" :value="hasFocalPoint ? focalPointX : ''" />
-            <input type="hidden" name="focal_y" :value="hasFocalPoint ? focalPointY : ''" />
-        </template>
         <div class="d-flex flex-wrap align-items-center gap-3">
             <button type="button" class="btn-sm btn-solid theme-secondary" @click="openCropper">
                 <crop-icon :size="18" stroke-width="2" />
@@ -107,14 +103,6 @@ const props = defineProps({
     focalY: {
         type: Number,
         default: null,
-    },
-    reloadAfterCrop: {
-        type: Boolean,
-        default: true,
-    },
-    withInputs: {
-        type: Boolean,
-        default: true,
     },
 });
 
@@ -345,11 +333,6 @@ async function saveCroppedImage() {
                 const data = await response.json();
                 toast.success(t('Image cropped successfully'));
                 emit('cropped', data.file);
-
-                if (props.reloadAfterCrop) {
-                    window.location.reload();
-                    return;
-                }
 
                 modalInstance?.hide();
             } else {

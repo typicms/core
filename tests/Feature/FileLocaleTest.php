@@ -21,20 +21,17 @@ beforeEach(function (): void {
 });
 
 test('the file form offers the website locales', function (): void {
-    $this->get("/admin/files/{$this->document->id}/edit")
+    $this->get('/admin/files')
         ->assertOk()
-        ->assertSee('name="locale"', false)
-        ->assertSee('<option value="fr">FR</option>', false)
-        ->assertDontSee('<option value="de">DE</option>', false);
+        ->assertSee('TypiCMS.file_locales = '.json_encode(locales()).';', false);
 });
 
 test('the file form offers the configured locales', function (): void {
     config(['typicms.modules.files.locales' => ['de', 'tr']]);
 
-    $this->get("/admin/files/{$this->document->id}/edit")
+    $this->get('/admin/files')
         ->assertOk()
-        ->assertSee('<option value="tr">TR</option>', false)
-        ->assertDontSee('<option value="fr">FR</option>', false);
+        ->assertSee('TypiCMS.file_locales = ["de","tr"];', false);
 });
 
 test('a file locale can be set and cleared', function (): void {

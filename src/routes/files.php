@@ -23,10 +23,6 @@ Route::middleware('admin')
             ->name('edit-file')
             ->middleware('can:read files');
         $router
-            ->put('files/{file}', [FilesAdminController::class, 'update'])
-            ->name('update-file')
-            ->middleware('can:update files');
-        $router
             ->post('files/{file}/crop', [FilesAdminController::class, 'crop'])
             ->name('crop-file')
             ->middleware('can:update files');

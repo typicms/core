@@ -6,16 +6,13 @@ namespace TypiCMS\Modules\Core\Http\Controllers;
 
 use Bkwld\Croppa\Facades\Croppa;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\Encoders\JpegEncoder;
 use Intervention\Image\ImageManager;
-use TypiCMS\Modules\Core\Http\Requests\FileFormRequest;
 use TypiCMS\Modules\Core\Models\File;
-use TypiCMS\Modules\Core\Services\FileUploader;
 
 final class FilesAdminController extends BaseAdminController
 {
@@ -26,22 +23,7 @@ final class FilesAdminController extends BaseAdminController
 
     public function edit(File $file): View
     {
-        return view('admin.files.edit', ['model' => $file]);
-    }
-
-    public function update(File $file, FileFormRequest $request): RedirectResponse
-    {
-        $attributes = $request->validated();
-        unset($attributes['file']);
-        $file->fill($attributes);
-
-        if ($request->hasFile('file')) {
-            new FileUploader()->replace($file, $request->file('file'));
-        }
-
-        $file->save();
-
-        return $this->redirect($request, $file);
+        return view('admin.files.index', ['file' => $file]);
     }
 
     public function crop(File $file, Request $request): JsonResponse
