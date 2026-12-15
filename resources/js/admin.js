@@ -16,6 +16,9 @@ import { createI18n } from 'vue-i18n';
 import en from '../../lang/en.json';
 import es from '../../lang/es.json';
 import fr from '../../lang/fr.json';
+import coreEn from '../../vendor/typicms/core/lang/en.json';
+import coreEs from '../../vendor/typicms/core/lang/es.json';
+import coreFr from '../../vendor/typicms/core/lang/fr.json';
 
 import enableCheckboxesPermissions from './admin/enable-checkboxes-permissions.ts';
 import enableSidebarPanelCollapse from './admin/enable-sidebar-panel-collapse.ts';
@@ -49,7 +52,11 @@ window.browserSupportsWebAuthn = browserSupportsWebAuthn;
 window.startAuthentication = startAuthentication;
 window.startRegistration = startRegistration;
 
-const messages = { fr, en, es };
+const messages = {
+    en: { ...coreEn, ...en },
+    es: { ...coreEs, ...es },
+    fr: { ...coreFr, ...fr },
+};
 const i18n = new createI18n({
     legacy: false,
     locale: window.TypiCMS?.locale ?? document.documentElement.lang,
