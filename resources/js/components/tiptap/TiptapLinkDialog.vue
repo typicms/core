@@ -146,7 +146,7 @@ watch(link, (link) => {
     if (href) {
         try {
             href = decodeURIComponent(href);
-        } catch (e) {
+        } catch {
             // If decoding fails, use the original href
         }
     }

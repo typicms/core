@@ -301,7 +301,7 @@ if (sessionStorage.getItem('folder')) {
 }
 
 const url = computed(() => {
-    let url = urlBase.value;
+    const url = urlBase.value;
     const params = new URLSearchParams();
 
     if (searchString.value) {

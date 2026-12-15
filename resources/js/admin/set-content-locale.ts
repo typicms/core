@@ -1,5 +1,4 @@
-// @ts-ignore
-import fetcher from './fetcher';
+import fetcher from './fetcher.ts';
 import toast from './toast.ts';
 
 /**

@@ -49,10 +49,10 @@ export default class Slug {
     }
 
     private convertToSlug(text: string): string {
-        let opts = {
-                separator: '-',
-            },
-            chars: { [key: string]: string } = this.latin_map(),
+        const opts = {
+            separator: '-',
+        };
+        let chars: { [key: string]: string } = this.latin_map(),
             slug: string = '';
 
         chars = Object.assign(chars, this.greek_map());

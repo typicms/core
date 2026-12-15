@@ -21,7 +21,7 @@
 <script setup>
 import { autocompletion, closeBrackets } from '@codemirror/autocomplete';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
-import { html } from '@codemirror/lang-html';
+import { html as htmlLanguage } from '@codemirror/lang-html';
 import { defaultHighlightStyle, indentOnInput, indentUnit, syntaxHighlighting } from '@codemirror/language';
 import { searchKeymap } from '@codemirror/search';
 import { EditorState } from '@codemirror/state';
@@ -82,7 +82,7 @@ function initializeEditor() {
             closeBrackets(),
             autocompletion(),
             keymap.of([...defaultKeymap, ...searchKeymap, ...historyKeymap, indentWithTab]),
-            html({
+            htmlLanguage({
                 matchClosingTags: false,
             }),
             EditorView.lineWrapping,

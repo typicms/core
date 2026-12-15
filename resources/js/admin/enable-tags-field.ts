@@ -1,7 +1,7 @@
-// @ts-ignore
+// @ts-expect-error tom-select's package exports declare no types.
 import TomSelect from 'tom-select';
 
-import fetcher from './fetcher';
+import fetcher from './fetcher.ts';
 import toast from './toast.ts';
 
 interface Tag {

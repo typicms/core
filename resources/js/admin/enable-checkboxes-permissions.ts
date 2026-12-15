@@ -2,7 +2,7 @@ export default () => {
     // Create a heading checkbox.
     const labels = document.querySelectorAll<HTMLLabelElement>('.permissions-modules-item-title');
     labels.forEach((label, index) => {
-        let wrapper = document.createElement('div');
+        const wrapper = document.createElement('div');
         wrapper.classList.add('form-field');
         label.parentNode?.insertBefore(wrapper, label);
         wrapper.appendChild(label);

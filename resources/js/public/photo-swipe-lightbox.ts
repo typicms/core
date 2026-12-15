@@ -17,7 +17,7 @@ export default (): void => {
                 lightbox.pswp?.on('change', () => {
                     const currSlideElement = lightbox.pswp?.currSlide?.data.element;
                     let captionHTML: string = '';
-                    let content: string = currSlideElement?.querySelector('.hidden-caption-content')?.innerHTML as string;
+                    const content: string = currSlideElement?.querySelector('.hidden-caption-content')?.innerHTML as string;
                     if (currSlideElement && content) {
                         captionHTML = '<div class="pswp__custom-caption-content">';
                         captionHTML += content;
