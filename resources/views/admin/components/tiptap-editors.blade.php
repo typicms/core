@@ -1,4 +1,4 @@
-@props(['model', 'name', 'label' => null])
+@props(['model', 'name', 'label' => null, 'toolbar' => 'full'])
 
 @foreach (locales() as $locale)
     <tiptap-editor
@@ -7,6 +7,7 @@
         init-content="{{ old("{$name}.{$locale}", $model->getTranslation($name, $locale)) }}"
         :label="'{{ $label }}'"
         :text-align="false"
+        toolbar="{{ $toolbar }}"
         :heading-levels="[2, 3, 4, 5]"
     ></tiptap-editor>
 @endforeach

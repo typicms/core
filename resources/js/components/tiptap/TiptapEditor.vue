@@ -2,6 +2,7 @@
     <div ref="root" class="tiptap-editor mb-5 form-group-translation">
         <p v-if="label" class="form-label">{{ label }} ({{ locale }})</p>
         <div v-if="editor" class="tiptap-toolbar">
+            <template v-if="toolbar === 'full'">
             <div>
                 <button
                     class="btn tiptap-button text-start d-flex justify-content-between align-items-center"
@@ -114,6 +115,7 @@
                 </ul>
             </div>
             <div class="tiptap-separator"></div>
+            </template>
             <button
                 v-tooltip
                 type="button"
@@ -262,6 +264,7 @@
             <button v-tooltip type="button" class="btn tiptap-button" :title="t('Unset Link')" :disabled="editor.isActive('image')" @click="editor.chain().focus().unsetLink().run()">
                 <link2-off-icon size="18" stroke-width="1.5" />
             </button>
+            <template v-if="toolbar === 'full'">
             <div class="tiptap-separator"></div>
             <button
                 v-tooltip
@@ -446,6 +449,7 @@
             <button v-tooltip type="button" class="btn tiptap-button" :title="t('Edit Source Code')" @click="openSourceCodeDialog">
                 <file-code-icon size="18" stroke-width="1.5" />
             </button>
+            </template>
         </div>
         <bubble-menu v-if="editor" :editor="editor" :append-to="() => root" class="tiptap-bubble-menu">
             <div class="bubble-menu btn-group shadow">
@@ -641,6 +645,11 @@ const props = defineProps({
     textAlign: {
         type: Boolean,
         default: false,
+    },
+    toolbar: {
+        type: String,
+        default: 'full',
+        validator: (value) => ['full', 'basic'].includes(value),
     },
     headingLevels: {
         type: Array,
