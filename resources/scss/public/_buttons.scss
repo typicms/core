@@ -87,39 +87,39 @@
 
     .arrow-right-btn {
         flex-direction: row-reverse;
-        &:before {
+        &::before {
             @extend .lucide-icon;
             @extend .icon-arrow-right;
             @include transition(transform 0.25s ease-out);
             line-height: 1;
             font-size: 1.5rem;
         }
-        &:hover:before {
+        &:hover::before {
             transform: translateX(0.25rem);
         }
     }
 
     .arrow-left-btn {
         flex-direction: row;
-        &:before {
+        &::before {
             @extend .lucide-icon;
             @extend .icon-arrow-left;
             @include transition(transform 0.25s ease-out);
             line-height: 1;
             font-size: 1.5rem;
         }
-        &:hover:before {
+        &:hover::before {
             transform: translateX(-0.25rem);
         }
     }
 
     .new-tab-btn {
-        &:after {
+        &::after {
             @extend .lucide-icon;
             @extend .icon-external-link;
             font-size: 1.25rem;
         }
-        &:hover:after {
+        &:hover::after {
             transform: none;
         }
     }

@@ -8,6 +8,6 @@
         --swiper-pagination-color: #666;
     }
     .swiper-slide {
-        -webkit-transform: translate3d(0, 0, 0); // Safari
+        transform: translate3d(0, 0, 0); // Safari
     }
 }

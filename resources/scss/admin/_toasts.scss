@@ -3,7 +3,7 @@
         &.theme-success,
         &.theme-danger {
             --toast-bg: var(--theme-bg-subtle);
-            --btn-close-color: currentColor;
+            --btn-close-color: currentcolor;
             --btn-close-opacity: 0.75;
         }
         &-content {

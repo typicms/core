@@ -5,9 +5,9 @@
     background-color: var(--bg-1);
     @if $position == top {
         border-radius: $outer-radius $outer-radius $inner-radius $inner-radius;
-        margin: 0.25rem 0.25rem 0 0.25rem;
+        margin: 0.25rem 0.25rem 0;
     } @else if $position == bottom {
         border-radius: $inner-radius $inner-radius $outer-radius $outer-radius;
-        margin: 0 0.25rem 0.25rem 0.25rem;
+        margin: 0 0.25rem 0.25rem;
     }
 }

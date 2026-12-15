@@ -90,7 +90,7 @@
         background-color: var(--gray-100);
         font-size: inherit;
         quotes: '\201C' '\201D' '\2018' '\2019';
-        &:before {
+        &::before {
             color: #ccc;
             content: open-quote;
             font-size: 4em;

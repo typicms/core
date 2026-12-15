@@ -3,7 +3,7 @@
 
 @layer custom {
     .hamburger {
-        @include transition();
+        @include transition;
         padding: 0;
         z-index: 3000;
         position: relative;
@@ -18,9 +18,9 @@
         @include media-breakpoint-up(lg) {
             display: none;
         }
-        &:before,
-        &:after {
-            @include transition();
+        &::before,
+        &::after {
+            @include transition;
             left: calc(50% - 13px);
             position: absolute;
             content: '';
@@ -29,10 +29,10 @@
             height: 2px;
             width: 26px;
         }
-        &:before {
+        &::before {
             top: 20px;
         }
-        &:after {
+        &::after {
             bottom: 20px;
         }
         &-open {
@@ -40,11 +40,11 @@
             &:focus-visible {
                 @include focus-ring(true);
             }
-            &:before {
+            &::before {
                 top: 24px;
                 transform: rotate(-180deg);
             }
-            &:after {
+            &::after {
                 bottom: 24px;
                 transform: rotate(90deg);
             }

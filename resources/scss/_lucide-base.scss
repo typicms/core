@@ -1,11 +1,11 @@
 @layer custom {
     @font-face {
-        font-family: 'lucide';
+        font-family: lucide;
         src: url('../fonts/lucide-subset.woff2?t=1795780917000') format('woff2');
     }
 
     .lucide-icon {
-        font-family: 'lucide' !important;
+        font-family: lucide !important;
         font-size: inherit;
         font-style: normal;
         -webkit-font-smoothing: antialiased;

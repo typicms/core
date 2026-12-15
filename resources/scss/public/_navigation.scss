@@ -2,7 +2,7 @@
 
 @layer custom {
     .navigation {
-        @include transition();
+        @include transition;
         background-color: var(--gray-100);
         flex-grow: 1;
         right: 0;

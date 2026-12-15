@@ -19,7 +19,7 @@
             display: block;
         }
         &-icon {
-            @include transition();
+            @include transition;
             display: block;
             width: 2rem;
             height: 2rem;

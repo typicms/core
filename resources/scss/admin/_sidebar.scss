@@ -24,7 +24,7 @@
             }
         }
         &-menu {
-            @include list-unstyled();
+            @include list-unstyled;
             margin-bottom: 0;
             width: 100%;
             padding: 1rem;
@@ -45,7 +45,7 @@
                 text-transform: uppercase;
             }
             &-collapse {
-                @include list-unstyled();
+                @include list-unstyled;
                 margin-bottom: 0;
             }
         }

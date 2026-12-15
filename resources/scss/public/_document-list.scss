@@ -4,7 +4,7 @@
 @layer custom {
     .document-list {
         &-list {
-            @include list-unstyled();
+            @include list-unstyled;
             display: flex;
             flex-direction: column;
             gap: 1rem;
@@ -17,7 +17,7 @@
                 align-items: center;
                 white-space: normal;
                 line-height: var(--line-height-sm);
-                word-wrap: break-word;
+                overflow-wrap: break-word;
             }
 
             &-info {
@@ -35,7 +35,7 @@
             &-meta {
                 font-size: 0.875rem;
                 color: var(--gray-600);
-                @include transition();
+                @include transition;
             }
 
             &-link:hover &-meta {

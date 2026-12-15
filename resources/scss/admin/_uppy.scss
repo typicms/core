@@ -40,7 +40,7 @@
             &-progress {
                 width: 100%;
                 &-bar {
-                    @include transition();
+                    @include transition;
                     background-color: var(--bg-2);
                     position: absolute;
                     height: 100%;
