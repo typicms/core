@@ -447,7 +447,7 @@
                 <file-code-icon size="18" stroke-width="1.5" />
             </button>
         </div>
-        <bubble-menu v-if="editor" :editor="editor">
+        <bubble-menu v-if="editor" :editor="editor" class="tiptap-bubble-menu">
             <div class="bubble-menu btn-group shadow">
                 <button
                     v-if="!editor.isActive('image')"
