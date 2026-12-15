@@ -1,5 +1,5 @@
 <template>
-    <div class="mb-5 form-group-translation">
+    <div ref="root" class="tiptap-editor mb-5 form-group-translation">
         <p v-if="label" class="form-label">{{ label }} ({{ locale }})</p>
         <div v-if="editor" class="tiptap-toolbar">
             <div>
@@ -447,7 +447,7 @@
                 <file-code-icon size="18" stroke-width="1.5" />
             </button>
         </div>
-        <bubble-menu v-if="editor" :editor="editor" class="tiptap-bubble-menu">
+        <bubble-menu v-if="editor" :editor="editor" :append-to="() => root" class="tiptap-bubble-menu">
             <div class="bubble-menu btn-group shadow">
                 <button
                     v-if="!editor.isActive('image')"
@@ -597,6 +597,8 @@ import TiptapLinkDialog from './TiptapLinkDialog.vue';
 import TiptapSourceCodeDialog from './TiptapSourceCodeDialog.vue';
 
 const { t } = useI18n();
+
+const root = ref(null);
 
 const link = ref({});
 const linkDialogOpened = ref(false);
