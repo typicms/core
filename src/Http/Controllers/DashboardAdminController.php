@@ -7,6 +7,7 @@ namespace TypiCMS\Modules\Core\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\IpUtils;
 use TypiCMS\Modules\Core\Support\HtmlSanitizer;
 
 final class DashboardAdminController extends BaseAdminController
@@ -35,13 +36,15 @@ final class DashboardAdminController extends BaseAdminController
             return $fallback;
         }
 
-        $body = rescue(fn () => Http::timeout(2)->get($url)->body());
+        $response = rescue(fn () => Http::timeout(2)
+            ->withoutRedirecting()
+            ->get($url));
 
-        if ($body !== null) {
-            return $sanitizer->sanitize($body);
+        if ($response === null || ! $response->successful()) {
+            return $fallback;
         }
 
-        return $fallback;
+        return $sanitizer->sanitize($response->body());
     }
 
     private function isAllowedUrl(string $url): bool
@@ -58,6 +61,10 @@ final class DashboardAdminController extends BaseAdminController
 
         $ip = gethostbyname($parsed['host']);
 
-        return filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+            return false;
+        }
+
+        return ! IpUtils::isPrivateIp($ip);
     }
 }
