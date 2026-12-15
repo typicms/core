@@ -524,7 +524,7 @@ function loadPublicCss() {
             const style = document.createElement('style');
             style.setAttribute('data-tiptap-public-css', '');
             const scopedCss = cssText.replace(/:root/g, ':scope');
-            style.textContent = `@scope (.rich-content-container) { ${scopedCss} }`;
+            style.textContent = `@layer public { @scope (.rich-content-container) { ${scopedCss} } }`;
             document.body.appendChild(style);
         })
         .catch((error) => {
